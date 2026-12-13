@@ -6,297 +6,636 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12263a">
 <title>Administration — Les Ozabris</title>
+
 <style>
 :root{
- --bleu:#12263a;--or:#c5a880;--fond:#f4f0e9;
- --vert:#247a50;--rouge:#a83d3d
+ --bleu:#12263a;
+ --or:#c5a880;
+ --fond:#f4f0e9;
+ --vert:#247a50;
+ --rouge:#a83d3d
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--fond);color:var(--bleu);
+ margin:0;
+ background:var(--fond);
+ color:var(--bleu);
  font-family:Arial,Helvetica,sans-serif
 }
 header{
- text-align:center;background:var(--bleu);color:white;
- padding:22px 14px;border-bottom:5px solid var(--or)
+ text-align:center;
+ background:var(--bleu);
+ color:white;
+ padding:22px 14px;
+ border-bottom:5px solid var(--or)
 }
 .logo{
- width:95px;height:95px;object-fit:cover;
- border-radius:50%;border:3px solid var(--or)
+ width:95px;
+ height:95px;
+ object-fit:cover;
+ border-radius:50%;
+ border:3px solid var(--or)
 }
 h1{font-size:27px;margin:12px 0 5px}
 header p{color:#e7d8c3}
 header a{color:white}
-main{max-width:1000px;margin:auto;padding:20px 13px}
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:20px 13px
+}
 .panel{
- background:white;padding:20px;margin-bottom:18px;
- border-radius:15px;box-shadow:0 3px 12px #0001
+ background:white;
+ padding:20px;
+ margin-bottom:18px;
+ border-radius:15px;
+ box-shadow:0 3px 12px #0001
 }
 h2{font-size:21px;margin:0 0 15px}
 h3{font-size:18px;margin:0 0 9px}
-label{display:block;font-weight:bold;margin:12px 0 7px}
+label{
+ display:block;
+ font-weight:bold;
+ margin:12px 0 7px
+}
 input,select{
- width:100%;padding:12px;border:2px solid #ddd;
- border-radius:10px;font-size:16px;background:white;
+ width:100%;
+ padding:12px;
+ border:2px solid #ddd;
+ border-radius:10px;
+ font-size:16px;
+ background:white;
  color:var(--bleu)
 }
 button,.btn{
- display:inline-block;border:0;border-radius:10px;
- padding:12px 15px;font-size:15px;font-weight:bold;
- cursor:pointer;text-decoration:none;text-align:center
+ display:inline-block;
+ border:0;
+ border-radius:10px;
+ padding:12px 15px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ text-decoration:none;
+ text-align:center
 }
-button:disabled{opacity:.5;cursor:wait}
+button:disabled,select:disabled,input:disabled{
+ opacity:.5;
+ cursor:wait
+}
 .gold{background:var(--or);color:var(--bleu)}
 .blue{background:var(--bleu);color:white}
 .red{background:var(--rouge);color:white}
 .green{background:var(--vert);color:white}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:13px 0
+}
 .actions>*{flex:1 1 150px}
 .message{
- padding:12px;margin:12px 0;border-radius:10px;
- background:#edf2f6;line-height:1.5
+ padding:12px;
+ margin:12px 0;
+ border-radius:10px;
+ background:#edf2f6;
+ line-height:1.5
 }
 .error{background:#fff0f0;color:#a83d3d}
 .success{background:#eaf7ee;color:#17613b}
-.small{font-size:13px;color:#666;line-height:1.5}
+.small{
+ font-size:13px;
+ color:#666;
+ line-height:1.5
+}
 .hidden{display:none!important}
 .conseil{
- border:1px solid #e4e0da;border-radius:12px;
- padding:14px;margin:12px 0
+ border:1px solid #e4e0da;
+ border-radius:12px;
+ padding:14px;
+ margin:12px 0
 }
-.conseil-top{display:flex;gap:13px;align-items:flex-start}
+.conseil-top{
+ display:flex;
+ gap:13px;
+ align-items:flex-start
+}
 .conseil img{
- width:85px;height:85px;object-fit:cover;
- border-radius:10px;flex-shrink:0
+ width:85px;
+ height:85px;
+ object-fit:cover;
+ border-radius:10px;
+ flex-shrink:0
 }
 .conseil-info{flex:1;min-width:0}
-.conseil p{font-size:14px;line-height:1.5}
-.tag{
- display:inline-block;padding:5px 9px;
- border-radius:20px;background:#eee;font-size:12px
+.conseil p{
+ font-size:14px;
+ line-height:1.5;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere
 }
-.linkbox{
- overflow-wrap:anywhere;background:#f4f0e9;
- padding:12px;border-radius:9px;font-size:14px
+.tag{
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:20px;
+ background:#eee;
+ font-size:12px
+}
+.tag-active{
+ background:#eaf7ee;
+ color:var(--vert)
+}
+.tag-future{
+ background:#f4ead9;
+ color:#795b31
+}
+.tag-past{
+ background:#eee;
+ color:#777
 }
 .center{text-align:center}
-#loginPanel{max-width:430px;margin:35px auto}
-footer{text-align:center;padding:20px;color:#777}
+#loginPanel{
+ max-width:430px;
+ margin:35px auto
+}
+#loginBtn{
+ width:100%;
+ margin-top:15px
+}
+.reservation-box{
+ background:var(--fond);
+ padding:16px;
+ border-radius:12px;
+ margin-top:15px
+}
+.detail{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:11px 0;
+ border-bottom:1px solid #ded8ce;
+ font-size:14px
+}
+.detail:last-child{border-bottom:0}
+.detail strong{text-align:right}
+.radio-row{
+ display:flex;
+ gap:12px;
+ margin:12px 0
+}
+.radio-choice{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ background:#f4f0e9;
+ border-radius:10px;
+ padding:13px;
+ cursor:pointer
+}
+.radio-choice input{
+ width:20px;
+ height:20px;
+ accent-color:var(--bleu)
+}
+.radio-choice label{
+ margin:0;
+ cursor:pointer
+}
+.notice{
+ background:#edf2f6;
+ border-left:4px solid var(--or);
+ padding:13px;
+ border-radius:8px;
+ line-height:1.5;
+ font-size:14px;
+ margin:15px 0
+}
+.full{width:100%;margin-top:14px}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#777
+}
 @media(max-width:550px){
  .panel{padding:15px}
  .conseil img{width:70px;height:70px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<img class="logo" src="images/logo.jpeg" alt="Les Ozabris">
+<img class="logo"
+ src="images/logo.jpeg"
+ alt="Les Ozabris">
+
 <h1>Administration Les Ozabris</h1>
 <p>Recommandations et séjours personnalisés</p>
-<a id="back" href="index.html">← Retour à l'accueil</a>
+
+<a id="back" href="index.html">
+← Retour à l'accueil
+</a>
 </header>
 
 <main>
-<section id="tvBlock" class="panel hidden center">
+
+<section id="tvBlock"
+ class="panel hidden center">
 <h2>Administration indisponible en mode TV</h2>
 </section>
 
-<section id="loginPanel" class="panel hidden center">
+<section id="loginPanel"
+ class="panel hidden center">
+
 <h2>🔐 Accès administrateur</h2>
 <p>Saisis ton code personnel à six chiffres.</p>
+
 <form id="loginForm">
+
 <label for="pin">Code administrateur</label>
-<input id="pin" type="password" inputmode="numeric"
- maxlength="6" pattern="[0-9]{6}" required>
-<button id="loginBtn" class="gold" type="submit">
+
+<input id="pin"
+ type="password"
+ inputmode="numeric"
+ autocomplete="off"
+ maxlength="6"
+ pattern="[0-9]{6}"
+ required>
+
+<button id="loginBtn"
+ class="gold"
+ type="submit">
 Se connecter
 </button>
+
 </form>
-<div id="loginMessage" class="message hidden"></div>
+
+<div id="loginMessage"
+ class="message hidden"
+ role="status"></div>
+
 </section>
 
 <div id="adminPanel" class="hidden">
+
 <div class="actions">
-<button id="logout" class="red">🔒 Se déconnecter</button>
+<button id="logout" class="red">
+🔒 Se déconnecter
+</button>
 </div>
 
+<!-- CHOIX DU GITE -->
+
 <section class="panel">
-<h2>Choisir le gîte</h2>
+
+<h2>🏡 Choisir le gîte</h2>
+
 <label for="gite">Gîte à administrer</label>
+
 <select id="gite">
 <option value="ptitzabris">Ptitzabris</option>
 <option value="grandzabris">Grandzabris</option>
 </select>
+
 </section>
 
+<!-- RESERVATIONS -->
+
 <section class="panel">
-<h2>📅 Créer un séjour personnalisé</h2>
+
+<h2>📅 Gestion des voyageurs</h2>
+
 <p class="small">
-Crée un séjour pour attribuer des recommandations
-à des voyageurs précis.
+Les voyageurs sont récupérés automatiquement
+depuis le tableau original des réservations.
+Aucune nouvelle saisie n'est nécessaire.
 </p>
-<form id="stayForm">
-<label for="stayName">Prénoms des voyageurs</label>
-<input id="stayName" required maxlength="150"
- placeholder="Ex. Ronan et Béatrice">
 
-<label for="stayEnd">Date de fin des conseils</label>
-<input id="stayEnd" type="date" required>
+<label for="reservationFilter">
+Afficher les réservations
+</label>
 
-<button class="gold" type="submit">
-+ Créer ce séjour
+<select id="reservationFilter">
+<option value="current">
+En cours et à venir
+</option>
+<option value="all">
+Toutes les réservations
+</option>
+</select>
+
+<label for="reservation">
+Choisir les voyageurs
+</label>
+
+<select id="reservation">
+<option value="">
+Sélectionner une réservation
+</option>
+</select>
+
+<div id="reservationEmpty"
+ class="notice hidden">
+Aucune réservation correspondant à ce filtre.
+</div>
+
+<div id="reservationDetails" class="hidden">
+
+<div class="reservation-box">
+
+<h3 id="guestName"></h3>
+
+<span id="guestStatus" class="tag"></span>
+
+<div class="detail">
+<span>📅 Arrivée</span>
+<strong id="guestArrival"></strong>
+</div>
+
+<div class="detail">
+<span>📅 Départ</span>
+<strong id="guestDeparture"></strong>
+</div>
+
+<div class="detail">
+<span>📺 Activation TV</span>
+<strong id="guestTVStart"></strong>
+</div>
+
+<div class="detail">
+<span>📺 Fin de l'accueil TV</span>
+<strong id="guestTVEnd"></strong>
+</div>
+
+<div class="detail">
+<span>📱 Fin actuelle des conseils</span>
+<strong id="guestMobileEnd"></strong>
+</div>
+
+<div class="detail">
+<span>🌍 Langue</span>
+<strong id="guestLanguage"></strong>
+</div>
+
+</div>
+
+<form id="extensionForm">
+
+<h3 style="margin-top:23px">
+Prolonger les conseils sur mobile ?
+</h3>
+
+<div class="radio-row">
+
+<div class="radio-choice">
+<input type="radio"
+ id="extendYes"
+ name="extension"
+ value="yes">
+<label for="extendYes">Oui</label>
+</div>
+
+<div class="radio-choice">
+<input type="radio"
+ id="extendNo"
+ name="extension"
+ value="no"
+ checked>
+<label for="extendNo">Non</label>
+</div>
+
+</div>
+
+<div id="extensionDateBox" class="hidden">
+
+<label for="extensionDate">
+Date de fin des conseils
+</label>
+
+<input id="extensionDate" type="date">
+
+<p class="small">
+Les voyageurs conserveront leur accès mobile
+jusqu'à la fin de la journée sélectionnée,
+avec leur code PIN habituel.
+</p>
+
+</div>
+
+<div class="notice">
+📺 La prolongation concerne uniquement
+les conseils sur mobile.
+L'accueil personnalisé sur la télévision
+se termine toujours à midi le jour du départ.
+</div>
+
+<button class="gold full" type="submit">
+Enregistrer la fin des conseils
 </button>
+
 </form>
+
+</div>
+
+<div id="reservationMessage"
+ class="message hidden"
+ role="status"></div>
+
 </section>
 
-<section class="panel">
-<h2>🔗 Liens des séjours</h2>
-<p class="small">
-Ces liens sont personnels. Transmets-les uniquement
-aux voyageurs concernés.
-</p>
-<div id="stays"></div>
-</section>
+<!-- RECOMMANDATIONS -->
 
 <section class="panel">
+
 <h2>Ajouter une recommandation</h2>
+
 <a class="btn gold"
  href="https://forms.gle/w77k6We9HrzRxERy7"
- target="_blank" rel="noopener noreferrer">
+ target="_blank"
+ rel="noopener noreferrer">
 + Ajouter une recommandation
 </a>
+
 </section>
 
 <section class="panel">
+
 <h2>Recommandations</h2>
+
 <p class="small">
-Pour chaque recommandation, choisis :
-permanente ou réservée à un séjour.
+Chaque recommandation peut être permanente
+ou réservée à des voyageurs précis.
+L'activation reste indépendante pour chaque gîte.
 </p>
+
+<div id="selectedGuestNotice"
+ class="notice hidden"></div>
+
 <div class="actions">
-<button id="refresh" class="blue">↻ Actualiser</button>
+
+<button id="refresh" class="blue">
+↻ Actualiser
+</button>
+
 <button id="disableAll" class="red">
 Tout désactiver pour ce gîte
 </button>
+
 </div>
-<div id="message" class="message">
+
+<div id="message"
+ class="message"
+ role="status">
 Chargement…
 </div>
+
 <div id="advices"></div>
+
 </section>
+
 </div>
 </main>
 
-<footer>Les Ozabris — Administration privée</footer>
+<footer>
+Les Ozabris — Administration privée
+</footer>
 
 <script>
 (function(){
 'use strict';
 
-const API='https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
+const API=
+'https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
+
 const $=id=>document.getElementById(id);
+
 const params=new URLSearchParams(location.search);
 const isTV=params.get('tv')==='1';
-const validGites=['ptitzabris','grandzabris'];
+
+const validGites=[
+ 'ptitzabris',
+ 'grandzabris'
+];
 
 let session='';
 let conseils=[];
+let reservations=[];
 let sejours=[];
+let selectedId='';
 let busy=false;
+let loading=false;
+let dirty=false;
 let requestNumber=0;
 
 const initial=params.get('gite');
-if(validGites.includes(initial))$('gite').value=initial;
 
-function gite(){return $('gite').value}
+if(validGites.includes(initial)){
+ $('gite').value=initial;
+}
+
+function gite(){
+ return $('gite').value;
+}
 
 function backLink(){
- $('back').href='index.html?gite='+gite()+
+ $('back').href=
+ 'index.html?gite='+gite()+
  (isTV?'&tv=1':'');
 }
 
-function msg(text,error){
- $('message').textContent=text;
- $('message').className='message'+
- (error?' error':'');
+function show(id,value){
+ $(id).classList.toggle('hidden',!value);
+}
+
+function message(id,text,error,success){
+ const el=$(id);
+ el.textContent=text;
+ el.className='message'+
+ (error?' error':success?' success':'');
+}
+
+function msg(text,error,success){
+ message('message',text,error,success);
+}
+
+function reservationMsg(text,error,success){
+ message(
+ 'reservationMessage',
+ text,error,success
+ );
 }
 
 function loginMsg(text,error){
- $('loginMessage').textContent=text;
- $('loginMessage').className='message'+
- (error?' error':'');
+ message('loginMessage',text,error,false);
 }
 
 function wait(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
+ return new Promise(resolve=>
+ setTimeout(resolve,ms));
 }
 
 function nonce(){
  const bytes=new Uint8Array(32);
  crypto.getRandomValues(bytes);
+
  return Array.from(bytes,b=>
- b.toString(16).padStart(2,'0')).join('');
+ b.toString(16).padStart(2,'0')
+ ).join('');
 }
 
-async function getData(){
- const url=API+'?type=adminData&gite='+
- encodeURIComponent(gite())+
- '&session='+encodeURIComponent(session)+
- '&t='+Date.now();
- const response=await fetch(url,{cache:'no-store'});
- if(!response.ok)throw Error('Erreur serveur');
- const data=await response.json();
- if(!data.ok)throw Error(data.error||'Session invalide');
- return data;
+function dateFR(value){
+ if(!value)return '—';
+
+ const m=String(value).match(
+ /^(\d{4})-(\d{2})-(\d{2})$/
+ );
+
+ return m
+ ? m[3]+'/'+m[2]+'/'+m[1]
+ : String(value);
 }
 
-async function post(action,extra){
- const body=new URLSearchParams({
- action:action,session:session,gite:gite(),...extra
- });
- await fetch(API,{
- method:'POST',mode:'no-cors',body:body
- });
+function nextDate(value){
+ const d=new Date(value+'T12:00:00Z');
+
+ if(isNaN(d.getTime()))return '';
+
+ d.setUTCDate(d.getUTCDate()+1);
+
+ return d.toISOString().slice(0,10);
 }
 
-async function verify(test){
- for(let i=0;i<7;i++){
- await wait(i===0?1400:1700);
- const data=await getData();
- if(test(data))return data;
+function today(){
+ return new Intl.DateTimeFormat(
+ 'en-CA',{
+ timeZone:'Indian/Reunion',
+ year:'numeric',
+ month:'2-digit',
+ day:'2-digit'
+ }).format(new Date());
+}
+
+function guest(){
+ return reservations.find(
+ r=>r.id===selectedId
+ )||null;
+}
+
+function statusText(r){
+ if(r.actifTV)return 'Séjour en cours';
+
+ if(r.conseilsProlonges){
+ return 'Conseils prolongés';
  }
- throw Error('Modification non confirmée par Google Sheets');
-}
 
-function lock(value){
- busy=value;
- document.querySelectorAll(
- '#adminPanel button,#adminPanel select,#adminPanel input'
- ).forEach(el=>el.disabled=value);
-}
+ if(r.validite==='A venir'){
+ return 'À venir';
+ }
 
-async function update(action,extra,test){
- if(busy)return;
- lock(true);
- msg('Enregistrement dans Google Sheets…');
- try{
- await post(action,extra);
- const data=await verify(test);
- conseils=data.conseils;
- sejours=data.sejours;
- render();
- msg('Modification enregistrée.',false);
- $('message').className='message success';
- }catch(e){
- msg(e.message,true);
- try{
- const data=await getData();
- conseils=data.conseils;
- sejours=data.sejours;
- render();
- }catch(_){}
- }finally{lock(false)}
+ return 'Séjour terminé';
 }
 
 function active(c){
@@ -306,118 +645,427 @@ function active(c){
 }
 
 function applicable(c){
- return c.target==='both'||c.target===gite();
+ return c.target==='both'||
+ c.target===gite();
 }
 
-function stayUrl(s){
- return new URL(
- 'conseils.html?gite='+encodeURIComponent(gite())+
- '&sejour='+encodeURIComponent(s.id),
- location.href
- ).href;
+/* COMMUNICATION AVEC GOOGLE */
+
+async function getData(){
+
+ const url=new URL(API);
+
+ url.searchParams.set(
+ 'type','adminData'
+ );
+
+ url.searchParams.set('gite',gite());
+ url.searchParams.set('session',session);
+ url.searchParams.set('t',Date.now());
+
+ const response=await fetch(
+ url.href,{cache:'no-store'}
+ );
+
+ if(!response.ok){
+ throw Error('Erreur serveur');
+ }
+
+ const data=await response.json();
+
+ if(!data.ok){
+ throw Error(
+ data.error||'Session invalide'
+ );
+ }
+
+ if(!Array.isArray(data.reservations)){
+ throw Error(
+ 'API V2 non disponible : réservations absentes.'
+ );
+ }
+
+ return data;
 }
 
-function tvUrl(s){
- return new URL(
- 'conseils.html?gite='+encodeURIComponent(gite())+
- '&tv=1&sejour='+encodeURIComponent(s.id),
- location.href
- ).href;
+async function post(action,extra){
+
+ const body=new URLSearchParams({
+ action:action,
+ session:session,
+ gite:gite(),
+ ...extra
+ });
+
+ await fetch(API,{
+ method:'POST',
+ mode:'no-cors',
+ body:body
+ });
 }
 
-function addButton(parent,label,cls,callback){
+async function verify(test){
+
+ for(let i=0;i<7;i++){
+
+ await wait(i===0?1400:1700);
+
+ const data=await getData();
+
+ if(test(data))return data;
+
+ }
+
+ throw Error(
+ 'Modification non confirmée par Google Sheets'
+ );
+}
+
+function applyData(data){
+
+ conseils=Array.isArray(data.conseils)
+ ? data.conseils:[];
+
+ reservations=data.reservations;
+
+ sejours=Array.isArray(data.sejours)
+ ? data.sejours:[];
+
+}
+
+function lock(value){
+
+ busy=value;
+
+ document.querySelectorAll(
+ '#adminPanel button,'+
+ '#adminPanel select,'+
+ '#adminPanel input'
+ ).forEach(el=>{
+ el.disabled=value;
+ });
+
+}
+
+async function update(
+ action,extra,test,area
+){
+
+ if(busy||loading||!session)return false;
+
+ requestNumber++;
+
+ const target=area==='reservation'
+ ? reservationMsg:msg;
+
+ lock(true);
+
+ target(
+ 'Enregistrement dans Google Sheets…'
+ );
+
+ try{
+
+ await post(action,extra);
+
+ const data=await verify(test);
+
+ applyData(data);
+
+ if(area==='reservation'){
+ dirty=false;
+ }
+
+ render(dirty);
+
+ target(
+ 'Modification enregistrée.',
+ false,true
+ );
+
+ return true;
+
+ }catch(e){
+
+ target(e.message,true);
+
+ try{
+
+ const data=await getData();
+
+ applyData(data);
+
+ render(dirty);
+
+ }catch(_){}
+
+ return false;
+
+ }finally{
+
+ lock(false);
+
+ }
+
+}
+
+/* LISTE DES RESERVATIONS */
+
+function addOption(parent,value,label){
+
+ const option=document.createElement('option');
+
+ option.value=value;
+ option.textContent=label;
+
+ parent.appendChild(option);
+
+ return option;
+
+}
+
+function renderReservations(preserve){
+
+ const select=$('reservation');
+
+ const previous=selectedId;
+
+ const all=$('reservationFilter').value
+ ==='all';
+
+ const list=reservations.filter(r=>
+ all||
+ r.actifTV||
+ r.actifMobile||
+ r.validite==='A venir'||
+ r.depart>=today()
+ );
+
+ list.sort((a,b)=>
+ a.arrivee.localeCompare(b.arrivee)
+ );
+
+ select.replaceChildren();
+
+ addOption(
+ select,'',
+ 'Sélectionner une réservation'
+ );
+
+ list.forEach(r=>{
+
+ addOption(
+ select,r.id,
+ r.nom+' — '+
+ dateFR(r.arrivee)+' au '+
+ dateFR(r.depart)+' — '+
+ statusText(r)
+ );
+
+ });
+
+ selectedId=list.some(
+ r=>r.id===previous
+ )?previous:'';
+
+ select.value=selectedId;
+
+ show(
+ 'reservationEmpty',
+ list.length===0
+ );
+
+ renderGuest(
+ preserve&&previous===selectedId
+ );
+
+}
+
+function renderGuest(preserve){
+
+ const r=guest();
+
+ show('reservationDetails',!!r);
+ show('selectedGuestNotice',!!r);
+
+ if(!r)return;
+
+ $('guestName').textContent=r.nom;
+
+ const status=$('guestStatus');
+
+ status.textContent=statusText(r);
+
+ status.className='tag '+(
+ r.actifTV||r.actifMobile
+ ?'tag-active'
+ :r.validite==='A venir'
+ ?'tag-future'
+ :'tag-past'
+ );
+
+ $('guestArrival').textContent=
+ dateFR(r.arrivee);
+
+ $('guestDeparture').textContent=
+ dateFR(r.depart);
+
+ $('guestTVStart').textContent=
+ dateFR(r.arrivee)+' à 00 h 00';
+
+ $('guestTVEnd').textContent=
+ dateFR(r.depart)+' à 12 h 00';
+
+ const extended=
+ !!r.finConseils&&
+ r.finConseils>r.depart;
+
+ $('guestMobileEnd').textContent=
+ extended
+ ?dateFR(r.finConseils)+' à 23 h 59'
+ :dateFR(r.depart)+' à 12 h 00';
+
+ $('guestLanguage').textContent=
+ r.langue||'Français';
+
+ $('extensionDate').min=
+ nextDate(r.depart);
+
+ if(!preserve){
+
+ $('extendYes').checked=extended;
+ $('extendNo').checked=!extended;
+
+ $('extensionDate').value=
+ extended?r.finConseils:'';
+
+ }
+
+ toggleExtension();
+
+ $('selectedGuestNotice').textContent=
+ 'Voyageurs sélectionnés : '+r.nom+
+ '. Tu peux leur affecter des conseils '+
+ 'depuis les listes ci-dessous.';
+
+}
+
+function toggleExtension(){
+
+ const yes=$('extendYes').checked;
+
+ show('extensionDateBox',yes);
+
+ $('extensionDate').required=yes;
+
+}
+
+/* RECOMMANDATIONS */
+
+function addButton(
+ parent,label,cls,callback
+){
+
  const b=document.createElement('button');
+
  b.type='button';
  b.className=cls;
  b.textContent=label;
+
  b.addEventListener('click',callback);
+
  parent.appendChild(b);
+
  return b;
-}
 
-function renderStays(){
- const root=$('stays');
- root.innerHTML='';
- if(!sejours.length){
- const p=document.createElement('p');
- p.className='small';
- p.textContent='Aucun séjour personnalisé pour ce gîte.';
- root.appendChild(p);
- return;
- }
- sejours.slice().reverse().forEach(s=>{
- const box=document.createElement('div');
- box.className='conseil';
- const h=document.createElement('h3');
- h.textContent=s.nom;
- box.appendChild(h);
- const p=document.createElement('p');
- p.textContent='Fin de validité : '+s.fin;
- box.appendChild(p);
- const link=document.createElement('div');
- link.className='linkbox';
- link.textContent=stayUrl(s);
- box.appendChild(link);
- const actions=document.createElement('div');
- actions.className='actions';
-
- addButton(actions,'Copier le lien voyageurs','gold',()=>{
- navigator.clipboard.writeText(stayUrl(s))
- .then(()=>msg('Lien copié.'));
- });
-
- addButton(actions,'Copier le lien TV','blue',()=>{
- navigator.clipboard.writeText(tvUrl(s))
- .then(()=>msg('Lien TV copié.'));
- });
-
- box.appendChild(actions);
- root.appendChild(box);
- });
 }
 
 function renderAdvices(){
+
  const root=$('advices');
- root.innerHTML='';
+
+ root.replaceChildren();
+
+ if(!conseils.length){
+
+ const p=document.createElement('p');
+
+ p.className='small';
+ p.textContent='Aucune recommandation.';
+
+ root.appendChild(p);
+
+ return;
+
+ }
 
  conseils.forEach(c=>{
+
  if(!c.title)return;
 
  const card=document.createElement('article');
  card.className='conseil';
+
  const top=document.createElement('div');
  top.className='conseil-top';
 
  const img=document.createElement('img');
+
  img.alt=c.title;
+ img.loading='lazy';
+
  const sources=[
- c.photoDrive,c.imgLegacy,c.img,'images/logo.jpeg'
+ c.photoDrive,
+ c.imgLegacy,
+ c.img,
+ 'images/logo.jpeg'
  ].filter(Boolean);
+
  let position=0;
+
  img.onerror=()=>{
+
  position++;
- if(position<sources.length)img.src=sources[position];
- else img.onerror=null;
+
+ if(position<sources.length){
+ img.src=sources[position];
+ }else{
+ img.onerror=null;
+ }
+
  };
- img.src=sources[0]||'images/logo.jpeg';
+
+ img.src=sources[0]||
+ 'images/logo.jpeg';
 
  const info=document.createElement('div');
  info.className='conseil-info';
+
  const title=document.createElement('h3');
  title.textContent=c.title;
+
  const text=document.createElement('p');
  text.textContent=c.text||'';
+
  const tag=document.createElement('span');
- tag.className='tag';
+
+ tag.className='tag'+
+ (active(c)?' tag-active':'');
+
  tag.textContent=!applicable(c)
- ? 'Non destiné à ce gîte'
- : active(c)?'● Activée':'○ Désactivée';
+ ?'Non destiné à ce gîte'
+ :active(c)
+ ?'● Activée'
+ :'○ Désactivée';
 
  info.append(title,text,tag);
+
  top.append(img,info);
+
  card.appendChild(top);
 
  if(applicable(c)){
+
  const actions=document.createElement('div');
  actions.className='actions';
 
@@ -426,187 +1074,550 @@ function renderAdvices(){
  active(c)?'Désactiver':'Activer',
  active(c)?'red':'green',
  ()=>{
+
  const newState=!active(c);
- update('setAdvice',{
+
+ update(
+ 'setAdvice',{
  index:String(c.index),
  active:String(newState)
- },data=>{
- const item=data.conseils.find(x=>x.index===c.index);
- return item && (
+ },
+ data=>{
+
+ const item=data.conseils.find(
+ x=>x.index===c.index
+ );
+
+ return item&&(
  gite()==='ptitzabris'
- ? item.activePtit===newState
- : item.activeGrand===newState
+ ?item.activePtit===newState
+ :item.activeGrand===newState
  );
+
  });
- }
- );
+
+ });
 
  card.appendChild(actions);
 
  const label=document.createElement('label');
- label.textContent='Visibilité de ce conseil';
+
+ label.textContent=
+ 'Visibilité de ce conseil';
+
  card.appendChild(label);
 
  const select=document.createElement('select');
- const general=document.createElement('option');
- general.value='';
- general.textContent='Permanent — tous les voyageurs';
- select.appendChild(general);
+
+ select.setAttribute(
+ 'aria-label',
+ 'Visibilité : '+c.title
+ );
+
+ addOption(
+ select,'',
+ 'Permanent — tous les voyageurs'
+ );
+
+ const group=document.createElement('optgroup');
+
+ group.label='Réservations originales';
+
+ reservations.slice().sort((a,b)=>
+ b.arrivee.localeCompare(a.arrivee)
+ ).forEach(r=>{
+
+ addOption(
+ group,r.id,
+ r.nom+' — '+
+ dateFR(r.arrivee)+' au '+
+ dateFR(r.depart)
+ );
+
+ });
+
+ select.appendChild(group);
+
+ /* Conserver les anciennes affectations. */
+
+ if(sejours.length){
+
+ const oldGroup=
+ document.createElement('optgroup');
+
+ oldGroup.label='Anciens séjours';
 
  sejours.forEach(s=>{
- const option=document.createElement('option');
- option.value=s.id;
- option.textContent='Séjour : '+s.nom+' (fin '+s.fin+')';
- select.appendChild(option);
+
+ addOption(
+ oldGroup,s.id,
+ s.nom+' — fin '+dateFR(s.fin)
+ );
+
  });
 
- select.value=c.sejourId||'';
+ select.appendChild(oldGroup);
+
+ }
+
+ const assigned=c.sejourId||'';
+
+ if(assigned&&
+ !Array.from(select.options).some(
+ o=>o.value===assigned
+ )){
+
+ addOption(
+ select,assigned,
+ 'Ancienne affectation non retrouvée'
+ );
+
+ }
+
+ select.value=assigned;
+
  select.addEventListener('change',()=>{
+
  const newValue=select.value;
- update('assignAdvice',{
+
+ update(
+ 'assignAdvice',{
  index:String(c.index),
  sejourId:newValue
- },data=>{
- const item=data.conseils.find(x=>x.index===c.index);
- return item && (item.sejourId||'')===newValue;
+ },
+ data=>{
+
+ const item=data.conseils.find(
+ x=>x.index===c.index
+ );
+
+ return item&&
+ (item.sejourId||'')===newValue;
+
  });
+
  });
+
  card.appendChild(select);
+
+ const r=guest();
+
+ if(r&&assigned!==r.id){
+
+ const quick=document.createElement('div');
+
+ quick.className='actions';
+
+ addButton(
+ quick,
+ 'Réserver à '+r.nom,
+ 'gold',
+ ()=>{
+
+ if(!confirm(
+ 'Affecter ce conseil uniquement à '+
+ r.nom+' ?'
+ ))return;
+
+ update(
+ 'assignAdvice',{
+ index:String(c.index),
+ sejourId:r.id
+ },
+ data=>{
+
+ const item=data.conseils.find(
+ x=>x.index===c.index
+ );
+
+ return item&&
+ item.sejourId===r.id;
+
+ });
+
+ });
+
+ card.appendChild(quick);
+
+ }
+
  }
 
  root.appendChild(card);
+
  });
+
 }
 
-function render(){
- renderStays();
+function render(preserve){
+
+ renderReservations(preserve);
  renderAdvices();
+
 }
+
+/* CHARGEMENT */
 
 async function load(silent){
- if(!session||busy)return;
+
+ if(!session||busy||loading)return;
+
+ if(silent&&dirty)return;
+
  const n=++requestNumber;
- if(!silent)msg('Chargement des recommandations…');
- try{
- const data=await getData();
- if(n!==requestNumber)return;
- conseils=data.conseils;
- sejours=data.sejours;
- render();
- if(!silent)msg('Recommandations chargées.');
- }catch(e){
- if(n===requestNumber)msg(e.message,true);
+
+ loading=true;
+
+ if(!silent){
+ msg('Chargement des réservations et conseils…');
  }
+
+ try{
+
+ const data=await getData();
+
+ if(n!==requestNumber)return;
+
+ applyData(data);
+
+ render(dirty);
+
+ if(!silent){
+
+ msg(
+ reservations.length+
+ ' réservation(s) reconnue(s) pour ce gîte.',
+ false,true
+ );
+
+ }
+
+ }catch(e){
+
+ if(n===requestNumber){
+
+ msg(e.message,true);
+
+ if(/session/i.test(e.message)){
+ logout();
+ loginMsg(
+ 'Session expirée. Reconnecte-toi.',
+ true
+ );
+ }
+
+ }
+
+ }finally{
+
+ loading=false;
+
+ }
+
 }
 
-$('loginForm').addEventListener('submit',async event=>{
+/* CONNEXION ADMINISTRATEUR */
+
+$('loginForm').addEventListener(
+ 'submit',async event=>{
+
  event.preventDefault();
+
  const pin=$('pin').value.trim();
+
  if(!/^\d{6}$/.test(pin))return;
+
  $('loginBtn').disabled=true;
+
  loginMsg('Vérification du code…');
+
  try{
+
  const n=nonce();
+
  const body=new URLSearchParams({
- action:'verifierAdmin',pin:pin,nonce:n
+ action:'verifierAdmin',
+ pin:pin,
+ nonce:n
  });
+
  await fetch(API,{
- method:'POST',mode:'no-cors',body:body
+ method:'POST',
+ mode:'no-cors',
+ body:body
  });
 
  let result=null;
+
  for(let i=0;i<12;i++){
+
  await wait(700);
+
  const response=await fetch(
  API+'?type=statutAdmin&nonce='+n+
- '&t='+Date.now(),{cache:'no-store'}
+ '&t='+Date.now(),
+ {cache:'no-store'}
  );
+
  result=await response.json();
+
  if(result.etat!=='attente')break;
+
  }
 
- if(!result||result.etat!=='valide'||!result.session){
- throw Error('Code incorrect ou connexion impossible.');
+ if(!result||
+ result.etat!=='valide'||
+ !result.session){
+
+ throw Error(
+ 'Code incorrect ou connexion impossible.'
+ );
+
  }
 
  session=result.session;
- $('pin').value='';
- $('loginPanel').classList.add('hidden');
- $('adminPanel').classList.remove('hidden');
- load(false);
- }catch(e){
- loginMsg(e.message,true);
- }finally{
- $('loginBtn').disabled=false;
- }
-});
 
-$('logout').addEventListener('click',()=>{
+ $('pin').value='';
+
+ show('loginPanel',false);
+ show('adminPanel',true);
+
+ load(false);
+
+ }catch(e){
+
+ loginMsg(e.message,true);
+
+ }finally{
+
+ $('loginBtn').disabled=false;
+
+ }
+
+ });
+
+function logout(){
+
  session='';
  conseils=[];
+ reservations=[];
  sejours=[];
- requestNumber++;
- $('adminPanel').classList.add('hidden');
- $('loginPanel').classList.remove('hidden');
-});
+ selectedId='';
+ dirty=false;
 
-$('gite').addEventListener('change',()=>{
  requestNumber++;
+
+ $('advices').replaceChildren();
+
+ $('reservation').replaceChildren();
+
+ show('reservationDetails',false);
+ show('reservationMessage',false);
+ show('adminPanel',false);
+ show('loginPanel',true);
+ show('loginMessage',false);
+
+}
+
+$('logout').addEventListener(
+ 'click',logout
+);
+
+/* CHANGEMENT DE GITE */
+
+$('gite').addEventListener(
+ 'change',async()=>{
+
+ requestNumber++;
+
  backLink();
+
  const url=new URL(location.href);
+
  url.searchParams.set('gite',gite());
+
  history.replaceState(null,'',url.href);
+
  conseils=[];
+ reservations=[];
  sejours=[];
- render();
+ selectedId='';
+ dirty=false;
+
+ show('reservationMessage',false);
+
+ render(false);
+
+ while(loading){
+ await wait(100);
+ }
+
  load(false);
-});
 
-$('stayForm').addEventListener('submit',event=>{
- event.preventDefault();
- const nom=$('stayName').value.trim();
- const fin=$('stayEnd').value;
- if(!nom||!fin)return;
-
- update('createStay',{nom:nom,fin:fin},data=>
- data.sejours.some(s=>s.nom===nom&&s.fin===fin)
- ).then(()=>{
- $('stayName').value='';
- $('stayEnd').value='';
  });
-});
 
-$('refresh').addEventListener('click',()=>load(false));
+/* SELECTION DES VOYAGEURS */
 
-$('disableAll').addEventListener('click',()=>{
- if(!confirm('Désactiver toutes les recommandations pour '+
- gite()+' ?'))return;
- update('setAllAdvice',{active:'false'},data=>
- data.conseils.every(c=>
+$('reservationFilter').addEventListener(
+ 'change',()=>{
+
+ dirty=false;
+
+ render(false);
+
+ show('reservationMessage',false);
+
+ });
+
+$('reservation').addEventListener(
+ 'change',()=>{
+
+ selectedId=$('reservation').value;
+
+ dirty=false;
+
+ show('reservationMessage',false);
+
+ renderGuest(false);
+ renderAdvices();
+
+ });
+
+$('extendYes').addEventListener(
+ 'change',()=>{
+
+ dirty=true;
+ toggleExtension();
+
+ });
+
+$('extendNo').addEventListener(
+ 'change',()=>{
+
+ dirty=true;
+ toggleExtension();
+
+ });
+
+$('extensionDate').addEventListener(
+ 'input',()=>{
+
+ dirty=true;
+
+ });
+
+/* ENREGISTREMENT COLONNE R */
+
+$('extensionForm').addEventListener(
+ 'submit',async event=>{
+
+ event.preventDefault();
+
+ const r=guest();
+
+ if(!r||busy||loading)return;
+
+ const extend=$('extendYes').checked;
+
+ const fin=extend
+ ?$('extensionDate').value
+ :'';
+
+ if(extend&&(!fin||fin<=r.depart)){
+
+ reservationMsg(
+ 'Choisis une date après le départ.',
+ true
+ );
+
+ return;
+
+ }
+
+ if(!extend&&r.finConseils){
+
+ if(!confirm(
+ 'Supprimer la prolongation pour '+
+ r.nom+' ?'
+ ))return;
+
+ }
+
+ const id=r.id;
+
+ await update(
+ 'setFinConseils',{
+ reservationId:id,
+ fin:fin
+ },
+ data=>{
+
+ const item=data.reservations.find(
+ x=>x.id===id
+ );
+
+ return item&&
+ (item.finConseils||'')===fin;
+
+ },
+ 'reservation'
+ );
+
+ });
+
+/* ACTUALISATION */
+
+$('refresh').addEventListener(
+ 'click',()=>load(false)
+);
+
+$('disableAll').addEventListener(
+ 'click',()=>{
+
+ if(!confirm(
+ 'Désactiver toutes les recommandations pour '+
+ gite()+' ?'
+ ))return;
+
+ update(
+ 'setAllAdvice',
+ {active:'false'},
+ data=>data.conseils.every(c=>
  !applicable(c)||
  (gite()==='ptitzabris'
- ? c.activePtit!==true
- : c.activeGrand!==true)
+ ?c.activePtit!==true
+ :c.activeGrand!==true)
  )
  );
-});
+
+ });
 
 backLink();
 
 if(isTV){
- $('tvBlock').classList.remove('hidden');
+
+ show('tvBlock',true);
+
 }else{
- $('loginPanel').classList.remove('hidden');
+
+ show('loginPanel',true);
+
 }
 
 setInterval(()=>{
- if(session&&!busy&&!isTV&&
+
+ if(session&&!busy&&!loading&&
+ !dirty&&!isTV&&
  document.visibilityState==='visible'){
+
  load(true);
+
  }
+
 },30000);
 
 })();
 </script>
+
 </body>
 </html>
