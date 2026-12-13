@@ -319,13 +319,26 @@ Afficher les réservations
 </label>
 
 <select id="reservationFilter">
-<option value="current">
+
+<option value="current" selected>
 En cours et à venir
 </option>
+
+<option value="30">
+Séjours terminés — 30 derniers jours
+</option>
+
+<option value="90">
+Séjours terminés — 90 derniers jours
+</option>
+
 <option value="all">
 Toutes les réservations
 </option>
+
 </select>
+
+<p id="reservationCount" class="small"></p>
 
 <label for="reservation">
 Choisir les voyageurs
@@ -500,7 +513,7 @@ Chargement…
 </main>
 
 <footer>
-Les Ozabris — Administration privée
+Les Ozabris — Administration privée — V2.1
 </footer>
 
 <script>
@@ -608,14 +621,38 @@ function nextDate(value){
  return d.toISOString().slice(0,10);
 }
 
+/* DATE LOCALE DE LA REUNION */
+
 function today(){
- return new Intl.DateTimeFormat(
+
+ const parts=new Intl.DateTimeFormat(
  'en-CA',{
  timeZone:'Indian/Reunion',
  year:'numeric',
  month:'2-digit',
  day:'2-digit'
- }).format(new Date());
+ }).formatToParts(new Date());
+
+ const get=type=>
+ parts.find(p=>p.type===type).value;
+
+ return get('year')+'-'+
+ get('month')+'-'+get('day');
+
+}
+
+function daysAgo(days){
+
+ const d=new Date(
+ today()+'T12:00:00Z'
+ );
+
+ d.setUTCDate(
+ d.getUTCDate()-days
+ );
+
+ return d.toISOString().slice(0,10);
+
 }
 
 function guest(){
@@ -647,6 +684,95 @@ function active(c){
 function applicable(c){
  return c.target==='both'||
  c.target===gite();
+}
+
+/* FILTRAGE ET CLASSEMENT V2.1 */
+
+function reservationRank(r){
+
+ if(r.actifTV)return 0;
+
+ if(r.validite==='A venir')return 1;
+
+ return 2;
+
+}
+
+function compareReservations(a,b){
+
+ const rankA=reservationRank(a);
+ const rankB=reservationRank(b);
+
+ if(rankA!==rankB){
+ return rankA-rankB;
+ }
+
+ const arrivalA=String(a.arrivee||'');
+ const arrivalB=String(b.arrivee||'');
+
+ const departureA=String(a.depart||'');
+ const departureB=String(b.depart||'');
+
+ /* Séjours en cours et à venir :
+    les arrivées les plus proches en premier. */
+
+ if(rankA===0||rankA===1){
+
+ return arrivalA.localeCompare(arrivalB)||
+ departureA.localeCompare(departureB)||
+ String(a.nom||'').localeCompare(
+ String(b.nom||'')
+ );
+
+ }
+
+ /* Séjours terminés :
+    les départs les plus récents en premier. */
+
+ return departureB.localeCompare(departureA)||
+ arrivalB.localeCompare(arrivalA)||
+ String(a.nom||'').localeCompare(
+ String(b.nom||'')
+ );
+
+}
+
+function filteredReservations(){
+
+ const filter=$('reservationFilter').value;
+
+ const localToday=today();
+
+ const cutoff=
+ filter==='30'?daysAgo(30):
+ filter==='90'?daysAgo(90):'';
+
+ return reservations.filter(r=>{
+
+ if(filter==='all')return true;
+
+ if(filter==='current'){
+
+ return r.actifTV||
+ r.actifMobile||
+ r.validite==='A venir';
+
+ }
+
+ if(filter==='30'||filter==='90'){
+
+ return !r.actifTV&&
+ r.validite!=='A venir'&&
+ !!r.depart&&
+ r.depart>=cutoff&&
+ r.depart<=localToday;
+
+ }
+
+ return false;
+
+ }).sort(compareReservations);
+
 }
 
 /* COMMUNICATION AVEC GOOGLE */
@@ -824,26 +950,68 @@ function addOption(parent,value,label){
 
 }
 
+function reservationLabel(r){
+
+ return r.nom+' — '+
+ dateFR(r.arrivee)+' au '+
+ dateFR(r.depart)+' — '+
+ statusText(r);
+
+}
+
+function appendReservationGroups(parent,list){
+
+ const groups=[
+ {
+ label:'Séjours en cours',
+ rank:0
+ },
+ {
+ label:'Prochaines arrivées',
+ rank:1
+ },
+ {
+ label:'Séjours terminés',
+ rank:2
+ }
+ ];
+
+ groups.forEach(group=>{
+
+ const items=list.filter(
+ r=>reservationRank(r)===group.rank
+ );
+
+ if(!items.length)return;
+
+ const optgroup=
+ document.createElement('optgroup');
+
+ optgroup.label=group.label;
+
+ items.forEach(r=>{
+
+ addOption(
+ optgroup,
+ r.id,
+ reservationLabel(r)
+ );
+
+ });
+
+ parent.appendChild(optgroup);
+
+ });
+
+}
+
 function renderReservations(preserve){
 
  const select=$('reservation');
 
  const previous=selectedId;
 
- const all=$('reservationFilter').value
- ==='all';
-
- const list=reservations.filter(r=>
- all||
- r.actifTV||
- r.actifMobile||
- r.validite==='A venir'||
- r.depart>=today()
- );
-
- list.sort((a,b)=>
- a.arrivee.localeCompare(b.arrivee)
- );
+ const list=filteredReservations();
 
  select.replaceChildren();
 
@@ -852,17 +1020,11 @@ function renderReservations(preserve){
  'Sélectionner une réservation'
  );
 
- list.forEach(r=>{
+ appendReservationGroups(select,list);
 
- addOption(
- select,r.id,
- r.nom+' — '+
- dateFR(r.arrivee)+' au '+
- dateFR(r.depart)+' — '+
- statusText(r)
- );
-
- });
+ $('reservationCount').textContent=
+ list.length+' réservation(s) affichée(s) sur '+
+ reservations.length;
 
  selectedId=list.some(
  r=>r.id===previous
@@ -999,6 +1161,9 @@ function renderAdvices(){
 
  }
 
+ const visibleReservations=
+ filteredReservations();
+
  conseils.forEach(c=>{
 
  if(!c.title)return;
@@ -1119,48 +1284,74 @@ function renderAdvices(){
  'Permanent — tous les voyageurs'
  );
 
- const group=document.createElement('optgroup');
+ /* Même filtre et même ordre que la liste
+    principale des réservations. */
 
- group.label='Réservations originales';
-
- reservations.slice().sort((a,b)=>
- b.arrivee.localeCompare(a.arrivee)
- ).forEach(r=>{
-
- addOption(
- group,r.id,
- r.nom+' — '+
- dateFR(r.arrivee)+' au '+
- dateFR(r.depart)
+ appendReservationGroups(
+ select,
+ visibleReservations
  );
 
- });
+ const assigned=c.sejourId||'';
 
- select.appendChild(group);
+ /* Conserver une affectation existante,
+    même si elle est hors du filtre. */
 
- /* Conserver les anciennes affectations. */
+ if(assigned&&
+ !Array.from(select.options).some(
+ o=>o.value===assigned
+ )){
+
+ const existing=reservations.find(
+ r=>r.id===assigned
+ );
+
+ if(existing){
+
+ addOption(
+ select,
+ existing.id,
+ 'Affectation actuelle : '+
+ reservationLabel(existing)
+ );
+
+ }
+
+ }
+
+ /* Conserver les anciens séjours personnalisés. */
 
  if(sejours.length){
 
  const oldGroup=
  document.createElement('optgroup');
 
- oldGroup.label='Anciens séjours';
+ oldGroup.label='Anciens séjours personnalisés';
 
- sejours.forEach(s=>{
+ sejours.slice().sort((a,b)=>
+ String(b.fin||'').localeCompare(
+ String(a.fin||'')
+ )
+ ).forEach(s=>{
+
+ if(!Array.from(select.options).some(
+ o=>o.value===s.id
+ )){
 
  addOption(
  oldGroup,s.id,
  s.nom+' — fin '+dateFR(s.fin)
  );
 
- });
-
- select.appendChild(oldGroup);
-
  }
 
- const assigned=c.sejourId||'';
+ });
+
+ if(oldGroup.children.length){
+ select.appendChild(oldGroup);
+ }
+
+ }
 
  if(assigned&&
  !Array.from(select.options).some(
@@ -1411,6 +1602,10 @@ function logout(){
 
  $('reservation').replaceChildren();
 
+ $('reservationCount').textContent='';
+
+ $('reservationFilter').value='current';
+
  show('reservationDetails',false);
  show('reservationMessage',false);
  show('adminPanel',false);
@@ -1443,6 +1638,8 @@ $('gite').addEventListener(
  sejours=[];
  selectedId='';
  dirty=false;
+
+ $('reservationFilter').value='current';
 
  show('reservationMessage',false);
 
