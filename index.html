@@ -34,6 +34,7 @@ a:focus-visible,button:focus-visible{
 /* NAVIGATION TV */
 html.tv{
   scroll-behavior:auto!important;
+  scroll-padding-bottom:125px;
 }
 .tv a:focus,.tv button:focus{
   outline:5px solid #ffcb56!important;
@@ -614,6 +615,9 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+<!-- BARRE PERMANENTE DE DIVERTISSEMENTS -->
+<script src="ozabris-divertissements.js"></script>
+
 <script>
 (function(){
 'use strict';
@@ -1049,7 +1053,7 @@ adviceBusy=false;
 }
 }
 
-/* NOUVELLE NAVIGATION TÉLÉCOMMANDE */
+/* NAVIGATION TÉLÉCOMMANDE AVEC BARRE PERMANENTE */
 function tvKeys(){
 
 if(!tv)return;
@@ -1057,12 +1061,17 @@ if(!tv)return;
 const menu=$('sommaire');
 const notice=$('notification');
 const home=$('haut');
+const tvBar=$('ozabris-tv-bar');
 
 let currentZone=home;
 let lastMenu=menu.querySelector('a');
 let previousFocus=null;
 let noticeWasOpen=false;
 let lastFocus=lastMenu;
+
+/* MÉMOIRE DE LA RUBRIQUE AVANT LA BARRE */
+let zoneBeforeBar=home;
+let focusBeforeBar=null;
 
 function visible(el){
 return !!(
@@ -1079,7 +1088,7 @@ if(!visible(el))return;
 
 el.focus({preventScroll:true});
 
-if(scroll){
+if(scroll&&!(tvBar&&tvBar.contains(el))){
 el.scrollIntoView({
 block:'nearest',
 inline:'nearest',
@@ -1094,11 +1103,13 @@ lastFocus=el;
 
 function zoneControls(zone){
 
+if(!zone)return [];
+
 const list=Array.from(
 zone.querySelectorAll('a[href],button')
 );
 
-if(zone!==home&&zone!==notice){
+if(zone!==home&&zone!==notice&&zone!==tvBar){
 const next=zone.nextElementSibling;
 
 if(next&&next.matches('a.back')){
@@ -1118,6 +1129,10 @@ notice.hidden?currentZone:notice
 function firstControl(){
 if(!notice.hidden){
 return $('notificationLink');
+}
+
+if(tvBar&&currentZone===tvBar){
+return zoneControls(tvBar)[0];
 }
 
 if(currentZone===home){
@@ -1169,6 +1184,54 @@ focusOn(zoneControls(target)[0]);
 }
 }
 
+/* ACCÈS À LA BARRE PERMANENTE */
+function enterBar(){
+
+if(!tvBar||!notice.hidden)return;
+
+const buttons=zoneControls(tvBar);
+
+if(!buttons.length)return;
+
+zoneBeforeBar=currentZone;
+focusBeforeBar=document.activeElement;
+
+const previousRect=focusBeforeBar.getBoundingClientRect();
+const previousX=previousRect.left+previousRect.width/2;
+
+let nearest=buttons[0];
+let distance=Infinity;
+
+buttons.forEach(button=>{
+const rect=button.getBoundingClientRect();
+const x=rect.left+rect.width/2;
+const d=Math.abs(x-previousX);
+
+if(d<distance){
+distance=d;
+nearest=button;
+}
+});
+
+currentZone=tvBar;
+focusOn(nearest,false);
+}
+
+/* RETOUR DEPUIS LA BARRE */
+function leaveBar(){
+
+currentZone=zoneBeforeBar||home;
+
+const list=zoneControls(currentZone);
+
+focusOn(
+visible(focusBeforeBar)&&list.includes(focusBeforeBar)
+?focusBeforeBar
+:firstControl()
+);
+
+}
+
 function rectCenter(el){
 
 const r=el.getBoundingClientRect();
@@ -1189,6 +1252,29 @@ if(!list.length)return;
 
 const current=document.activeElement;
 
+/* NAVIGATION DANS LA BARRE PERMANENTE */
+if(notice.hidden&&tvBar&&currentZone===tvBar){
+
+if(direction==='ArrowUp'){
+leaveBar();
+return;
+}
+
+if(direction==='ArrowDown'){
+return;
+}
+
+const index=list.indexOf(current);
+const step=direction==='ArrowRight'?1:-1;
+
+const next=index<0?0:
+(index+step+list.length)%list.length;
+
+focusOn(list[next],false);
+return;
+}
+
+/* NAVIGATION ORIGINALE PAR ZONES */
 if(!list.includes(current)){
 focusOn(firstControl()||list[0]);
 return;
@@ -1265,6 +1351,8 @@ best=el;
 
 if(best){
 focusOn(best);
+}else if(direction==='ArrowDown'&&notice.hidden){
+enterBar();
 }
 
 }
@@ -1341,6 +1429,13 @@ e.stopPropagation();
 
 closeNotice();
 
+}else if(tvBar&&currentZone===tvBar){
+
+e.preventDefault();
+e.stopPropagation();
+
+leaveBar();
+
 }else if(currentZone!==home){
 
 e.preventDefault();
@@ -1388,6 +1483,25 @@ enterZone(target);
 }
 
 });
+
+/* SYNCHRONISATION DU FOCUS DE LA BARRE */
+if(tvBar){
+
+tvBar.addEventListener('focusin',e=>{
+
+if(!notice.hidden)return;
+
+if(currentZone!==tvBar){
+zoneBeforeBar=currentZone;
+focusBeforeBar=lastFocus;
+currentZone=tvBar;
+}
+
+lastFocus=e.target;
+
+});
+
+}
 
 /* GESTION DU FOCUS DES NOTIFICATIONS */
 function syncNotice(){
