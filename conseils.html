@@ -6,23 +6,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12263a">
 <title>Les conseils — Les Ozabris</title>
+
 <style>
 :root{
- --bleu:#12263a;--bleu2:#25465f;
- --or:#c5a880;--creme:#f6f1e8
+ --bleu:#12263a;
+ --bleu2:#25465f;
+ --or:#c5a880;
+ --creme:#f6f1e8
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
  margin:0;min-height:100vh;
- font-family:Arial,Helvetica,sans-serif;color:var(--bleu);
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--bleu);
  background:linear-gradient(
- rgba(246,241,232,.92),rgba(246,241,232,.95)
+ rgba(246,241,232,.92),
+ rgba(246,241,232,.95)
  ),url("fond_page.png") center/cover fixed
 }
 button,a{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible{
- outline:4px solid #e9aa31;outline-offset:3px
+button:focus-visible,a:focus-visible,input:focus-visible{
+ outline:4px solid #e9aa31;
+ outline-offset:3px
 }
 header{
  padding:22px 15px;text-align:center;
@@ -31,9 +37,13 @@ header{
 }
 .logo{
  width:95px;height:95px;border-radius:50%;
- border:3px solid var(--or);object-fit:cover;background:white
+ border:3px solid var(--or);
+ object-fit:cover;background:white
 }
-h1{font-size:clamp(27px,4vw,42px);margin:12px 0 6px}
+h1{
+ font-size:clamp(27px,4vw,42px);
+ margin:12px 0 6px
+}
 header p{color:#e9dac5}
 nav{
  display:flex;flex-wrap:wrap;gap:10px;
@@ -48,7 +58,10 @@ nav a,nav button{
 nav a:hover,nav button:hover{
  background:var(--or);color:var(--bleu)
 }
-main{max-width:1350px;margin:auto;padding:28px 16px 45px}
+main{
+ max-width:1350px;margin:auto;
+ padding:28px 16px 45px
+}
 .intro{text-align:center;margin-bottom:27px}
 .intro h2{font-size:clamp(24px,3vw,34px)}
 .intro p{font-size:17px;line-height:1.5}
@@ -92,6 +105,7 @@ main{max-width:1350px;margin:auto;padding:28px 16px 45px}
  text-decoration:none;cursor:pointer
 }
 .btn.gold{background:var(--or);color:var(--bleu)}
+.btn:disabled{opacity:.5;cursor:wait}
 .qr-panel{
  max-width:720px;margin:40px auto 0;padding:25px;
  background:white;border:2px solid var(--or);
@@ -137,6 +151,62 @@ footer{
  color:var(--bleu);font-weight:bold;text-decoration:none
 }
 .hidden{display:none!important}
+
+/* ESPACE VOYAGEURS MOBILE */
+
+.guest-panel{
+ max-width:620px;
+ margin:0 auto 28px;
+ padding:22px;
+ background:white;
+ border:2px solid var(--or);
+ border-radius:18px;
+ text-align:center;
+ box-shadow:0 5px 16px #0001
+}
+.guest-panel h2{margin:0 0 12px}
+.guest-panel p{line-height:1.5}
+.pin-input{
+ display:block;
+ width:100%;max-width:250px;
+ margin:15px auto;
+ padding:14px;
+ border:2px solid var(--or);
+ border-radius:12px;
+ text-align:center;
+ font-size:24px;
+ letter-spacing:8px;
+ color:var(--bleu)
+}
+.guest-panel .btn{
+ display:block;
+ width:100%;max-width:300px;
+ margin:12px auto
+}
+.guest-message{
+ padding:10px;
+ border-radius:10px;
+ background:#edf2f6;
+ line-height:1.5
+}
+.guest-message:empty{display:none}
+.guest-message.error{
+ background:#fff0f0;color:#a13535
+}
+.guest-expiration{
+ font-size:14px;
+ color:#526878
+}
+.language-choice{
+ margin:12px auto;
+ padding:8px;
+ border:1px solid var(--or);
+ border-radius:8px;
+ background:white;
+ color:var(--bleu);
+ font-size:15px
+}
+
 @media(min-width:1300px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .card-photo img{height:270px}
@@ -148,6 +218,7 @@ footer{
 }
 
 /* TELEVISION */
+
 .tv-layout{display:none}
 body.tv-mode{
  height:100vh;height:100dvh;min-height:0;
@@ -160,6 +231,7 @@ body.tv-mode{
 body.tv-mode header,
 body.tv-mode .intro,
 body.tv-mode #cards,
+body.tv-mode .guest-panel,
 body.tv-mode .qr-panel,
 body.tv-mode footer,
 body.tv-mode #status{display:none!important}
@@ -170,7 +242,8 @@ body.tv-mode main{
 }
 body.tv-mode .tv-layout{
  height:100%;display:flex;flex-direction:column;
- gap:8px;padding:9px 14px 11px;overflow:hidden
+ gap:8px;padding:9px 14px 100px;
+ overflow:hidden
 }
 .tv-top{
  display:flex;align-items:center;gap:15px;
@@ -226,7 +299,8 @@ body.tv-mode .tv-layout{
 }
 .tv-detail{
  flex:1 1 0;min-height:0;
- display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);
+ display:grid;
+ grid-template-columns:minmax(0,44%) minmax(0,56%);
  overflow:hidden;background:var(--creme);
  border:3px solid var(--or);border-radius:15px
 }
@@ -287,11 +361,40 @@ body.tv-mode .tv-layout{
  font-size:15px;color:var(--creme)
 }
 .tv-status:empty{display:none}
+
+/* QR PERMANENT VERS LE TELEPHONE */
+
+.tv-mobile{
+ display:flex;
+ flex:0 0 auto;
+ align-items:center;
+ gap:10px;
+ max-width:300px
+}
+.tv-mobile-qr{
+ flex-shrink:0;
+ width:100px;height:100px;
+ padding:5px;
+ background:white;
+ border:2px solid var(--or);
+ border-radius:7px
+}
+.tv-mobile-qr img,.tv-mobile-qr canvas{
+ width:100%!important;
+ height:100%!important
+}
+.tv-mobile-label{
+ font-size:clamp(12px,1.1vw,16px);
+ line-height:1.35;
+ color:var(--creme)
+}
 @media(max-height:540px){
  body.tv-mode .tv-layout{
- gap:4px;padding:5px 9px 7px
+ gap:4px;padding:5px 9px 85px
  }
- body.tv-mode .tv-top{min-height:32px;padding:2px 5px 4px}
+ body.tv-mode .tv-top{
+ min-height:32px;padding:2px 5px 4px
+ }
  .tv-home{min-height:36px;padding:5px 10px}
  .tv-item{min-height:37px;padding:4px 9px}
  .tv-detail-body{padding:6px 10px}
@@ -300,10 +403,13 @@ body.tv-mode .tv-layout{
  width:clamp(94px,18vh,124px);
  height:clamp(94px,18vh,124px)
  }
+ .tv-mobile-qr{width:80px;height:80px}
 }
 </style>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
+
 <body>
 
 <header>
@@ -311,6 +417,15 @@ body.tv-mode .tv-layout{
 <h1 id="title">Nos bonnes adresses</h1>
 <p id="cottage"></p>
 <p id="welcome"></p>
+
+<select id="languageChoice"
+ class="language-choice"
+ aria-label="Language">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+<option value="de">🇩🇪 Deutsch</option>
+</select>
+
 <nav>
 <a id="home" href="index.html">← Accueil</a>
 <a id="guide" href="guide.html">Guide du gîte</a>
@@ -320,6 +435,7 @@ body.tv-mode .tv-layout{
 </header>
 
 <main>
+
 <section class="intro">
 <h2 id="introTitle">Découvrez La Réunion</h2>
 <p id="introText">
@@ -327,93 +443,224 @@ Nos coups de cœur pour profiter de votre séjour.
 </p>
 </section>
 
-<div id="status" class="status" role="status"
- aria-live="polite">Chargement des recommandations…</div>
+<!-- CONNEXION MOBILE -->
+
+<section id="guestPanel" class="guest-panel">
+
+<div id="guestLogin">
+
+<h2 id="guestLoginTitle">
+🔐 Vos conseils personnalisés
+</h2>
+
+<p id="guestLoginText">
+Retrouvez les recommandations préparées pour votre séjour
+avec votre code PIN habituel.
+</p>
+
+<form id="guestForm">
+
+<label id="pinLabel" for="guestPin">
+Votre code à six chiffres
+</label>
+
+<input id="guestPin"
+ class="pin-input"
+ type="password"
+ inputmode="numeric"
+ autocomplete="off"
+ maxlength="6"
+ pattern="[0-9]{6}"
+ required>
+
+<button id="guestLoginButton"
+ class="btn gold" type="submit">
+Accéder à mes conseils
+</button>
+
+</form>
+
+</div>
+
+<div id="guestConnected" class="hidden">
+
+<h2 id="guestWelcome"></h2>
+
+<p id="guestConnectedText"></p>
+
+<p id="guestExpiration"
+ class="guest-expiration"></p>
+
+<button id="guestLogout"
+ class="btn" type="button">
+Se déconnecter
+</button>
+
+</div>
+
+<div id="guestMessage"
+ class="guest-message"
+ role="status"
+ aria-live="polite"></div>
+
+</section>
+
+<div id="status" class="status"
+ role="status" aria-live="polite">
+Chargement des recommandations…
+</div>
+
+<!-- INTERFACE TELEVISION -->
 
 <section id="tvLayout" class="tv-layout">
+
 <div class="tv-top">
+
 <a id="tvHome" class="tv-home" href="index.html">
 ⌂ Retour à l’accueil
 </a>
+
 <h1 id="tvWelcome" class="tv-welcome">
 🌴 Nos recommandations 🌴
 </h1>
+
+<div class="tv-mobile">
+
+<div id="tvMobileQr"
+ class="tv-mobile-qr"></div>
+
+<div id="tvMobileLabel"
+ class="tv-mobile-label">
+Vos conseils sur votre téléphone
 </div>
+
+</div>
+
+</div>
+
 <div class="tv-summary">
+
 <h2 id="tvMenuTitle" class="tv-menu-title">
 Choisissez une recommandation :
 </h2>
+
 <div id="tvMenu" class="tv-menu"></div>
+
 </div>
+
 <article id="tvDetail" class="tv-detail hidden">
+
 <div class="tv-photo-wrap">
 <img id="tvPhoto" class="tv-photo" alt="">
 </div>
+
 <div class="tv-detail-body">
+
 <h2 id="tvDetailTitle"></h2>
-<div id="tvDescription" class="tv-description"></div>
+
+<div id="tvDescription"
+ class="tv-description"></div>
+
 <div class="tv-bottom">
+
 <div id="tvQr" class="tv-qr"></div>
+
 <div>
 <p id="tvQrLabel" class="tv-qr-label"></p>
 <a id="tvWebsite" class="tv-link hidden"
  target="_blank" rel="noopener noreferrer"></a>
 </div>
+
 </div>
+
 </div>
+
 </article>
+
 <p id="tvStatus" class="tv-status"></p>
+
 </section>
 
 <section id="cards" class="grid"></section>
 
 <section class="qr-panel">
+
 <h2 id="pageQrTitle">
 Retrouvez nos conseils sur votre téléphone
 </h2>
+
 <p id="pageQrText">
 Scannez ce QR code pour ouvrir cette page.
 </p>
+
 <div id="pageQr" class="qr-holder"></div>
+
 </section>
+
 </main>
 
-<footer>Les Ozabris — La Réunion 🌴</footer>
+<footer>
+Les Ozabris — La Réunion 🌴
+</footer>
 
-<div id="modal" class="modal" role="dialog"
- aria-modal="true" aria-hidden="true">
+<div id="modal" class="modal"
+ role="dialog"
+ aria-modal="true"
+ aria-hidden="true">
+
 <div class="modal-box">
-<button id="closeModal" class="close" type="button">×</button>
+
+<button id="closeModal"
+ class="close" type="button">×</button>
+
 <img id="modalImage" class="modal-image" alt="">
+
 <h2 id="modalTitle"></h2>
-<p id="modalDescription" class="modal-description"></p>
+
+<p id="modalDescription"
+ class="modal-description"></p>
+
 <p id="modalQrLabel" class="hidden">
 Scannez pour visiter le site sur votre téléphone
 </p>
+
 <div id="modalQr" class="modal-qr"></div>
-<a id="modalWebsite" class="modal-website hidden"
- target="_blank" rel="noopener noreferrer">
+
+<a id="modalWebsite"
+ class="modal-website hidden"
+ target="_blank"
+ rel="noopener noreferrer">
 🌐 Visiter le site
 </a>
+
 </div>
 </div>
+
+<script src="ozabris-divertissements.js"></script>
 
 <script>
 (function(){
 'use strict';
 
-const API='https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
-const VOYAGEURS_API='https://script.google.com/macros/s/AKfycbx8IpsGljXVcaPPMIU54K9aCsQqdIK_KzsvelChbG4dMUpeVSHaAnKu2Ww8CAsl-2Qq/exec';
+const API=
+'https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
 
 const params=new URLSearchParams(location.search);
+
 const gite=params.get('gite')==='grandzabris'
  ?'grandzabris':'ptitzabris';
+
 const isTV=params.get('tv')==='1';
-const sejour=params.get('sejour')||'';
+
 const $=id=>document.getElementById(id);
+
 const LOGO='images/logo.jpeg';
 
+const STORAGE_KEY='ozabris_guest_session_'+gite;
+const LANGUAGE_KEY='ozabris_language_'+gite;
+
 const translations={
+
 fr:{
 title:'Nos bonnes adresses',
 home:'← Accueil',
@@ -435,8 +682,25 @@ tvHeading:'🌴 Nos recommandations',
 tvFor:'pour',
 tvMenu:'Choisissez une recommandation :',
 tvHome:'⌂ Retour à l’accueil',
-tvQr:'Scannez pour découvrir cette adresse sur votre téléphone'
+tvQr:'Scannez pour découvrir cette adresse sur votre téléphone',
+tvMobile:'Vos conseils sur mobile — scannez puis saisissez votre PIN.',
+guestLoginTitle:'🔐 Vos conseils personnalisés',
+guestLoginText:'Retrouvez les recommandations préparées pour votre séjour avec votre code PIN habituel.',
+pinLabel:'Votre code à six chiffres',
+guestLoginButton:'Accéder à mes conseils',
+guestLogout:'Se déconnecter',
+guestConnectedText:'Vous avez accès à vos recommandations personnalisées.',
+validUntil:'Accès valable jusqu’au',
+checking:'Vérification de votre code…',
+denied:'Code incorrect ou période de séjour non valide.',
+expired:'Votre session a expiré. Reconnectez-vous si votre accès est encore valable.',
+connected:'Connexion réussie.',
+retry:'Trop de tentatives. Patientez avant de réessayer.',
+loginError:'Connexion impossible. Veuillez réessayer.',
+disconnected:'Vous êtes déconnecté.',
+conflict:'Personnalisation momentanément indisponible.'
 },
+
 en:{
 title:'Our local recommendations',
 home:'← Home',
@@ -458,8 +722,25 @@ tvHeading:'🌴 Our recommendations',
 tvFor:'for',
 tvMenu:'Choose a recommendation:',
 tvHome:'⌂ Back to home',
-tvQr:'Scan to discover this place on your phone'
+tvQr:'Scan to discover this place on your phone',
+tvMobile:'Your mobile recommendations — scan and enter your PIN.',
+guestLoginTitle:'🔐 Your personal recommendations',
+guestLoginText:'Use your usual PIN to access recommendations prepared for your stay.',
+pinLabel:'Your six-digit PIN',
+guestLoginButton:'Access my recommendations',
+guestLogout:'Sign out',
+guestConnectedText:'Your personal recommendations are available.',
+validUntil:'Access valid until',
+checking:'Checking your PIN…',
+denied:'Incorrect PIN or your stay is not currently valid.',
+expired:'Your session has expired. Sign in again if your access is still valid.',
+connected:'Successfully signed in.',
+retry:'Too many attempts. Please wait before trying again.',
+loginError:'Unable to sign in. Please try again.',
+disconnected:'You have signed out.',
+conflict:'Personalisation temporarily unavailable.'
 },
+
 de:{
 title:'Unsere Empfehlungen',
 home:'← Startseite',
@@ -481,204 +762,719 @@ tvHeading:'🌴 Unsere Empfehlungen',
 tvFor:'für',
 tvMenu:'Wählen Sie eine Empfehlung:',
 tvHome:'⌂ Zur Startseite',
-tvQr:'Scannen Sie für weitere Informationen'
+tvQr:'Scannen Sie für weitere Informationen',
+tvMobile:'Empfehlungen auf dem Smartphone — scannen und PIN eingeben.',
+guestLoginTitle:'🔐 Ihre persönlichen Empfehlungen',
+guestLoginText:'Verwenden Sie Ihre gewohnte PIN für Ihre persönlichen Empfehlungen.',
+pinLabel:'Ihre sechsstellige PIN',
+guestLoginButton:'Meine Empfehlungen öffnen',
+guestLogout:'Abmelden',
+guestConnectedText:'Ihre persönlichen Empfehlungen sind verfügbar.',
+validUntil:'Zugang gültig bis',
+checking:'Ihre PIN wird überprüft…',
+denied:'Falsche PIN oder ungültiger Aufenthaltszeitraum.',
+expired:'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, falls Ihr Zugang noch gültig ist.',
+connected:'Erfolgreich angemeldet.',
+retry:'Zu viele Versuche. Bitte warten Sie.',
+loginError:'Anmeldung nicht möglich. Bitte erneut versuchen.',
+disconnected:'Sie wurden abgemeldet.',
+conflict:'Personalisierung vorübergehend nicht verfügbar.'
 }
+
 };
 
 let language='fr';
 let conseils=[];
 let loading=false;
+let loggingIn=false;
 let lastFocus=null;
 let voyageurPrenom='';
+let voyageur=null;
+let guestSession='';
 let tvSelected=0;
 let tvKey='';
+let expirationTimer=null;
+let generation=0;
 
-if(isTV)document.body.classList.add('tv-mode');
+function readStorage(key){
+ try{return localStorage.getItem(key)||''}
+ catch(_){return ''}
+}
+
+function writeStorage(key,value){
+ try{
+ if(value)localStorage.setItem(key,value);
+ else localStorage.removeItem(key);
+ }catch(_){}
+}
+
+if(isTV){
+
+ document.body.classList.add('tv-mode');
+
+}else{
+
+ guestSession=readStorage(STORAGE_KEY);
+
+ const savedLanguage=readStorage(LANGUAGE_KEY);
+
+ if(translations[savedLanguage]){
+ language=savedLanguage;
+ }
+
+}
 
 function t(key){
  return translations[language][key]||
  translations.fr[key]||key;
 }
-function setText(id,value){$(id).textContent=value}
+
+function setText(id,value){
+ $(id).textContent=value;
+}
+
+function show(id,value){
+ $(id).classList.toggle('hidden',!value);
+}
+
 function normalized(text){
  return String(text||'').toLowerCase()
- .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ .normalize('NFD')
+ .replace(/[\u0300-\u036f]/g,'');
 }
+
+function getLanguage(value){
+
+ const s=normalized(value).trim();
+
+ if(s.startsWith('de')||
+ s.startsWith('allem')||
+ s.startsWith('germ'))return 'de';
+
+ if(s.startsWith('en')||
+ s.startsWith('angl'))return 'en';
+
+ return 'fr';
+
+}
+
+function wait(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+function nonce(){
+ const bytes=new Uint8Array(32);
+ crypto.getRandomValues(bytes);
+ return Array.from(bytes,b=>
+ b.toString(16).padStart(2,'0')
+ ).join('');
+}
+
+function guestMessage(key,error){
+
+ const el=$('guestMessage');
+
+ el.textContent=key?t(key):'';
+
+ el.className='guest-message'+
+ (error?' error':'');
+
+}
+
+/* COMMUNICATION AVEC LE SERVEUR V2 */
+
+async function getApi(type,extra){
+
+ const url=new URL(API);
+
+ url.searchParams.set('type',type);
+ url.searchParams.set('gite',gite);
+ url.searchParams.set('t',Date.now());
+
+ Object.entries(extra||{}).forEach(([key,value])=>{
+ url.searchParams.set(key,value);
+ });
+
+ const response=await fetch(
+ url.href,{cache:'no-store'}
+ );
+
+ if(!response.ok){
+ throw Error('HTTP '+response.status);
+ }
+
+ return response.json();
+
+}
+
+/* PHOTOS */
+
 function localImage(advice){
+
  const title=normalized(advice.title);
- if(title.includes('super u'))return 'images/super u.jpeg';
- if(title.includes('vanille'))return 'images/vanille vallee.jpeg';
- if(title.includes('vortex'))return 'images/vortex.jpeg';
+
+ if(title.includes('super u'))
+ return 'images/super u.jpeg';
+
+ if(title.includes('vanille'))
+ return 'images/vanille vallee.jpeg';
+
+ if(title.includes('vortex'))
+ return 'images/vortex.jpeg';
+
  if(title.includes('marche')&&title.includes('paul'))
  return 'images/marche st paul.jpeg';
+
  if(title.includes('ermitage')||title.includes('hermitage'))
  return 'images/plage hermitage.jpeg';
- if(title.includes('maido'))return 'images/maido.jpeg';
+
+ if(title.includes('maido'))
+ return 'images/maido.jpeg';
+
  if(title.includes('anse des cascades'))
  return 'images/ansedescascade.jpeg';
- if(title.includes('volcan'))return 'images/volcan.jpeg';
- if(title.includes('salazie'))return 'images/salazie.jpeg';
- if(title.includes('papangue'))return 'images/papangue.jpeg';
+
+ if(title.includes('volcan'))
+ return 'images/volcan.jpeg';
+
+ if(title.includes('salazie'))
+ return 'images/salazie.jpeg';
+
+ if(title.includes('papangue'))
+ return 'images/papangue.jpeg';
+
  return '';
+
 }
+
 function sourcesPhoto(advice){
+
  const sources=[];
+
  function add(url){
  const s=String(url||'').trim();
- if(s&&s!==LOGO&&!sources.includes(s))sources.push(s);
+ if(s&&s!==LOGO&&!sources.includes(s)){
+ sources.push(s);
  }
+ }
+
  add(advice.photoDrive);
  add(localImage(advice));
  add(advice.imgLegacy);
  add(advice.img);
+
  sources.push(LOGO);
+
  return sources;
+
 }
+
 function installerPhoto(el,advice){
+
  const sources=sourcesPhoto(advice);
  let i=0;
+
  el.onerror=()=>{
  i++;
- if(i<sources.length)el.src=sources[i];
- else{el.onerror=null;el.src=LOGO}
+ if(i<sources.length){
+ el.src=sources[i];
+ }else{
+ el.onerror=null;
+ el.src=LOGO;
+ }
  };
+
  el.src=sources[0]||LOGO;
+
 }
+
 function validWebsite(value){
+
  try{
+
  const u=new URL(String(value||'').trim());
- return ['http:','https:'].includes(u.protocol)?u.href:'';
+
+ return ['http:','https:'].includes(u.protocol)
+ ?u.href:'';
+
  }catch(_){return ''}
+
 }
+
+/* QR CODES */
+
 function createQr(container,url,size){
- container.innerHTML='';
+
+ container.replaceChildren();
+
  if(!url)return;
+
  if(typeof QRCode==='undefined'){
+
  const a=document.createElement('a');
- a.href=url;a.textContent=url;
+
+ a.href=url;
+ a.textContent=url;
  a.target='_blank';
  a.rel='noopener noreferrer';
+
  container.appendChild(a);
+
  return;
+
  }
+
  new QRCode(container,{
- text:url,width:size,height:size,
+ text:url,
+ width:size,
+ height:size,
  colorDark:'#12263a',
  colorLight:'#ffffff',
  correctLevel:QRCode.CorrectLevel.M
  });
+
 }
 
-/* Le lien du sejour est conserve dans les QR codes */
+/* Aucun PIN ni jeton de session dans les QR codes. */
+
 function pageUrl(){
+
  const u=new URL(location.pathname,location.origin);
+
  u.searchParams.set('gite',gite);
- if(sejour)u.searchParams.set('sejour',sejour);
+ u.searchParams.set('lang',language);
+
  return u.href;
+
 }
 
 function configureLinks(){
+
  const suffix='?gite='+encodeURIComponent(gite)+
  (isTV?'&tv=1':'');
+
  $('home').href='index.html'+suffix;
  $('guide').href='guide.html'+suffix;
  $('admin').href='admin.html?gite='+gite;
  $('tvHome').href='index.html'+suffix;
- if(isTV)$('admin').classList.add('hidden');
+
+ if(isTV)show('admin',false);
+
  createQr($('pageQr'),pageUrl(),160);
+
+ if(isTV){
+ createQr($('tvMobileQr'),pageUrl(),180);
+ }
+
 }
 
+/* TRADUCTIONS */
+
 function updateTvHeading(){
- setText('tvWelcome',t('tvHeading')+
- (voyageurPrenom?' '+t('tvFor')+' '+voyageurPrenom:'')+
- ' 🌴');
+
+ setText(
+ 'tvWelcome',
+ t('tvHeading')+
+ (voyageurPrenom
+ ?' '+t('tvFor')+' '+voyageurPrenom
+ :'')+' 🌴'
+ );
+
 }
 
 function translatePage(){
+
  document.documentElement.lang=language;
- ['title','home','guide','admin','refresh',
- 'introTitle','introText'].forEach(id=>setText(id,t(id)));
+
+ $('languageChoice').value=language;
+
+ [
+ 'title','home','guide','admin','refresh',
+ 'introTitle','introText',
+ 'guestLoginTitle','guestLoginText',
+ 'pinLabel','guestLoginButton',
+ 'guestLogout','guestConnectedText'
+ ].forEach(id=>setText(id,t(id)));
+
  setText('pageQrTitle',t('qrTitle'));
  setText('pageQrText',t('qrText'));
- setText('cottage',gite==='grandzabris'
- ?'Grandzabris':'Ptitzabris');
+
+ setText('cottage',
+ gite==='grandzabris'
+ ?'Grandzabris':'Ptitzabris'
+ );
+
  setText('tvMenuTitle',t('tvMenu'));
  setText('tvHome',t('tvHome'));
- updateTvHeading();
- if(conseils.length)renderConseils();
-}
+ setText('tvMobileLabel',t('tvMobile'));
 
-function dateValue(value){
- if(!value)return null;
- const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
- if(m)return new Date(+m[1],+m[2]-1,+m[3]);
- const d=new Date(value);
- return isNaN(d.getTime())?null:d;
-}
-
-async function loadVoyageur(){
- try{
- const response=await fetch(
- VOYAGEURS_API+'?t='+Date.now(),
- {cache:'no-store'}
+ setText(
+ 'welcome',
+ voyageurPrenom
+ ?t('welcome')+' '+voyageurPrenom+' !'
+ :''
  );
- if(!response.ok)return;
- const data=await response.json();
- const voyageurs=Array.isArray(data)?data:
- Array.isArray(data.rows)?data.rows:
- Array.isArray(data.data)?data.data:[];
- const now=new Date();
- now.setHours(0,0,0,0);
- const actifs=voyageurs.filter(v=>{
- const cottage=normalized(v.cottage).replace(/\s+/g,'');
- if(!cottage.includes(gite))return false;
- const arrivee=dateValue(v.arrivee||v.dateArrivee);
- const depart=dateValue(v.depart||v.dateDepart);
- return arrivee&&depart&&arrivee<=now&&now<=depart;
- });
- if(!actifs.length)return;
- const v=actifs[actifs.length-1];
- const lang=String(v.langue||'fr')
- .toLowerCase().substring(0,2);
- language=translations[lang]?lang:'fr';
- voyageurPrenom=String(v.prenom||'').trim();
- translatePage();
- if(voyageurPrenom){
- setText('welcome',t('welcome')+' '+voyageurPrenom+' !');
- }
- }catch(_){}
+
+ updateTvHeading();
+
+ renderGuest();
+
 }
+
+function formatExpiration(value){
+
+ const d=new Date(value);
+
+ if(isNaN(d.getTime()))return '';
+
+ const locale=
+ language==='de'?'de-DE':
+ language==='en'?'en-GB':'fr-FR';
+
+ return new Intl.DateTimeFormat(locale,{
+ timeZone:'Indian/Reunion',
+ day:'2-digit',
+ month:'2-digit',
+ year:'numeric',
+ hour:'2-digit',
+ minute:'2-digit',
+ hourCycle:'h23'
+ }).format(d)+' (Réunion)';
+
+}
+
+/* GESTION DE LA SESSION MOBILE */
+
+function renderGuest(){
+
+ if(isTV)return;
+
+ const connected=!!guestSession&&!!voyageur;
+
+ show('guestLogin',!connected);
+ show('guestConnected',connected);
+
+ if(connected){
+
+ setText(
+ 'guestWelcome',
+ t('welcome')+' '+voyageurPrenom+' !'
+ );
+
+ setText(
+ 'guestExpiration',
+ t('validUntil')+' '+
+ formatExpiration(voyageur.expirationMobile)
+ );
+
+ }else{
+
+ setText('guestWelcome','');
+ setText('guestExpiration','');
+
+ }
+
+}
+
+function clearModalContent(){
+
+ closeModal();
+
+ setText('modalTitle','');
+ setText('modalDescription','');
+
+ $('modalImage').removeAttribute('src');
+ $('modalWebsite').removeAttribute('href');
+ $('modalQr').replaceChildren();
+
+}
+
+function clearAdvice(){
+
+ conseils=[];
+ tvKey='';
+ tvSelected=0;
+
+ clearModalContent();
+
+ $('cards').replaceChildren();
+ $('tvMenu').replaceChildren();
+ $('tvPhoto').removeAttribute('src');
+ $('tvQr').replaceChildren();
+ $('tvWebsite').removeAttribute('href');
+
+ setText('tvDetailTitle','');
+ setText('tvDescription','');
+
+ show('tvDetail',false);
+
+}
+
+function clearIdentity(){
+
+ voyageur=null;
+ voyageurPrenom='';
+
+ if(expirationTimer){
+ clearTimeout(expirationTimer);
+ expirationTimer=null;
+ }
+
+ clearAdvice();
+
+ translatePage();
+
+}
+
+function clearSession(){
+
+ guestSession='';
+
+ writeStorage(STORAGE_KEY,'');
+
+ clearIdentity();
+
+}
+
+function applyGuest(data){
+
+ voyageur=data;
+
+ voyageurPrenom=String(
+ data.prenom||data.nom||''
+ ).trim();
+
+ language=getLanguage(data.langue);
+
+ translatePage();
+
+ configureLinks();
+
+ scheduleExpiration(data.expirationMobile);
+
+}
+
+function scheduleExpiration(value){
+
+ if(expirationTimer){
+ clearTimeout(expirationTimer);
+ expirationTimer=null;
+ }
+
+ const expires=Date.parse(value);
+
+ if(!Number.isFinite(expires))return;
+
+ const delay=expires-Date.now();
+
+ expirationTimer=setTimeout(()=>{
+
+ if(Date.now()<expires){
+
+ scheduleExpiration(value);
+ return;
+
+ }
+
+ generation++;
+
+ if(isTV){
+
+ clearIdentity();
+
+ language='fr';
+
+ translatePage();
+
+ configureLinks();
+
+ }else{
+
+ clearSession();
+
+ guestMessage('expired',true);
+
+ }
+
+ reloadAfterCurrent();
+
+ },Math.min(Math.max(delay,0),2147480000));
+
+}
+
+async function reloadAfterCurrent(){
+
+ while(loading)await wait(100);
+
+ return loadConseils();
+
+}
+
+/* CONNEXION VOYAGEUR */
+
+$('guestForm').addEventListener(
+ 'submit',async event=>{
+
+ event.preventDefault();
+
+ if(isTV||loggingIn)return;
+
+ const pin=$('guestPin').value.trim();
+
+ if(!/^\d{6}$/.test(pin))return;
+
+ loggingIn=true;
+
+ $('guestLoginButton').disabled=true;
+
+ guestMessage('checking');
+
+ try{
+
+ const n=nonce();
+
+ const body=new URLSearchParams({
+ action:'verifierVoyageur',
+ gite:gite,
+ pin:pin,
+ nonce:n
+ });
+
+ await fetch(API,{
+ method:'POST',
+ mode:'no-cors',
+ body:body
+ });
+
+ let result=null;
+
+ for(let i=0;i<15;i++){
+
+ await wait(800);
+
+ result=await getApi(
+ 'statutVoyageur',{nonce:n}
+ );
+
+ if(result.etat!=='attente')break;
+
+ }
+
+ if(result&&result.etat==='patientez'){
+
+ guestMessage('retry',true);
+ return;
+
+ }
+
+ if(!result||
+ result.etat!=='valide'||
+ !result.session||
+ !result.voyageur){
+
+ guestMessage('denied',true);
+ return;
+
+ }
+
+ generation++;
+
+ clearAdvice();
+
+ guestSession=result.session;
+
+ writeStorage(STORAGE_KEY,guestSession);
+
+ $('guestPin').value='';
+
+ applyGuest(result.voyageur);
+
+ guestMessage('connected');
+
+ await reloadAfterCurrent();
+
+ }catch(e){
+
+ guestMessage('loginError',true);
+
+ console.warn('Connexion voyageurs :',e);
+
+ }finally{
+
+ loggingIn=false;
+
+ $('guestLoginButton').disabled=false;
+
+ }
+
+ });
+
+$('guestLogout').addEventListener(
+ 'click',async()=>{
+
+ generation++;
+
+ clearSession();
+
+ $('guestPin').value='';
+
+ guestMessage('disconnected');
+
+ await reloadAfterCurrent();
+
+ });
+
+/* RECOMMANDATIONS */
 
 function activeForGite(advice){
- const target=String(advice.target||'both').toLowerCase();
- if(target!=='both'&&target!==gite)return false;
+
+ const target=String(
+ advice.target||'both'
+ ).toLowerCase();
+
+ if(target!=='both'&&target!==gite){
+ return false;
+ }
+
  return gite==='ptitzabris'
  ?advice.activePtit===true
  :advice.activeGrand===true;
+
 }
 
 function createCard(advice){
+
  const card=document.createElement('article');
  card.className='card';
 
  const imageButton=document.createElement('button');
+
  imageButton.type='button';
  imageButton.className='card-photo';
+
  imageButton.setAttribute(
  'aria-label',t('photo')+' : '+advice.title
  );
 
  const img=document.createElement('img');
+
  img.alt=advice.title||'';
  img.loading='lazy';
+
  installerPhoto(img,advice);
+
  imageButton.appendChild(img);
- imageButton.addEventListener('click',()=>openModal(advice));
+
+ imageButton.addEventListener(
+ 'click',()=>openModal(advice)
+ );
 
  const body=document.createElement('div');
  body.className='card-body';
+
  const title=document.createElement('h3');
  title.textContent=advice.title||'';
+
  const description=document.createElement('p');
  description.textContent=advice.text||'';
 
@@ -686,347 +1482,933 @@ function createCard(advice){
  actions.className='actions';
 
  const photoButton=document.createElement('button');
+
  photoButton.type='button';
  photoButton.className='btn gold';
  photoButton.textContent=t('photo');
- photoButton.addEventListener('click',()=>openModal(advice));
+
+ photoButton.addEventListener(
+ 'click',()=>openModal(advice)
+ );
+
  actions.appendChild(photoButton);
 
  const website=validWebsite(advice.linkUrl);
+
  if(website){
+
  const a=document.createElement('a');
+
  a.className='btn';
  a.href=website;
  a.target='_blank';
  a.rel='noopener noreferrer';
  a.textContent=t('website');
+
  actions.appendChild(a);
+
  }
 
  body.append(title,description,actions);
  card.append(imageButton,body);
+
  return card;
+
 }
 
 function adviceKey(a){
- return String(a.index!==undefined?a.index:a.title||'');
+
+ return String(
+ a.index!==undefined?a.index:a.title||''
+ );
+
 }
 
 function showTvAdvice(advice){
+
  setText('tvDetailTitle',advice.title||'');
  setText('tvDescription',advice.text||'');
+
  $('tvDescription').scrollTop=0;
 
  const img=$('tvPhoto');
+
  img.alt=advice.title||'';
+
  installerPhoto(img,advice);
 
  const website=validWebsite(advice.linkUrl);
- createQr($('tvQr'),website||pageUrl(),150);
- setText('tvQrLabel',website?t('tvQr'):t('qrText'));
+
+ createQr($('tvQr'),website||pageUrl(),180);
+
+ setText(
+ 'tvQrLabel',
+ website?t('tvQr'):t('qrText')
+ );
 
  const link=$('tvWebsite');
+
  if(website){
+
  link.href=website;
  link.textContent=t('website');
- link.classList.remove('hidden');
+
+ show('tvWebsite',true);
+
  }else{
+
  link.removeAttribute('href');
- link.classList.add('hidden');
+
+ show('tvWebsite',false);
+
  }
- $('tvDetail').classList.remove('hidden');
+
+ show('tvDetail',true);
+
 }
 
 function selectTv(index,focus){
+
  const actifs=conseils.filter(activeForGite);
+
  if(!actifs.length)return;
 
  tvSelected=(index+actifs.length)%actifs.length;
+
  tvKey=adviceKey(actifs[tvSelected]);
 
  const buttons=Array.from(
  $('tvMenu').querySelectorAll('button')
  );
+
  buttons.forEach((button,i)=>{
- button.classList.toggle('selected',i===tvSelected);
- button.setAttribute('aria-pressed',String(i===tvSelected));
+
+ button.classList.toggle(
+ 'selected',i===tvSelected
+ );
+
+ button.setAttribute(
+ 'aria-pressed',String(i===tvSelected)
+ );
+
  });
 
  showTvAdvice(actifs[tvSelected]);
 
  const button=buttons[tvSelected];
+
  if(button){
- const menu=$('tvMenu');
- const left=button.offsetLeft-menu.offsetLeft;
- const right=left+button.offsetWidth;
- if(left<menu.scrollLeft)menu.scrollLeft=left;
- else if(right>menu.scrollLeft+menu.clientWidth)
- menu.scrollLeft=right-menu.clientWidth;
- if(focus)button.focus({preventScroll:true});
+
+ button.scrollIntoView({
+ block:'nearest',
+ inline:'nearest'
+ });
+
+ if(focus){
+ button.focus({preventScroll:true});
  }
+
+ }
+
 }
 
 function renderTv(actifs){
+
  const menu=$('tvMenu');
- menu.innerHTML='';
+
+ const hadFocus=menu.contains(
+ document.activeElement
+ );
+
+ const previousScroll=
+ $('tvDescription').scrollTop;
+
+ const previousKey=tvKey;
+
+ menu.replaceChildren();
+
  if(!actifs.length){
- $('tvDetail').classList.add('hidden');
+
+ show('tvDetail',false);
+
  setText('tvStatus',t('empty'));
+
+ if(hadFocus)$('tvHome').focus();
+
  return;
+
  }
+
  setText('tvStatus','');
+
  actifs.forEach((advice,i)=>{
+
  const button=document.createElement('button');
+
  button.type='button';
  button.className='tv-item';
- button.textContent=advice.title||('Recommandation '+(i+1));
- button.addEventListener('click',()=>selectTv(i,true));
+
+ button.textContent=
+ advice.title||('Recommandation '+(i+1));
+
+ button.addEventListener(
+ 'click',()=>selectTv(i,true)
+ );
+
  menu.appendChild(button);
+
  });
+
  const previous=actifs.findIndex(
- a=>adviceKey(a)===tvKey
+ a=>adviceKey(a)===previousKey
  );
+
  selectTv(
- previous>=0?previous:Math.min(tvSelected,actifs.length-1),
- false
+ previous>=0
+ ?previous
+ :Math.min(tvSelected,actifs.length-1),
+ hadFocus
  );
+
+ if(previous>=0){
+ $('tvDescription').scrollTop=previousScroll;
+ }
+
 }
 
 function renderConseils(){
+
  const root=$('cards');
- root.innerHTML='';
+
+ root.replaceChildren();
+
  const actifs=conseils.filter(activeForGite);
 
- if(!actifs.length){
- setText('status',t('empty'));
  $('status').className='status';
+
+ if(!actifs.length){
+
+ setText('status',t('empty'));
+
  if(isTV)renderTv([]);
+
  return;
+
  }
 
  setText('status','');
- $('status').className='status';
 
- if(isTV)renderTv(actifs);
- else actifs.forEach(a=>root.appendChild(createCard(a)));
+ if(isTV){
+
+ renderTv(actifs);
+
+ }else{
+
+ actifs.forEach(a=>
+ root.appendChild(createCard(a))
+ );
+
+ }
+
 }
 
+/* CHARGEMENT AUTOMATIQUE TV */
+
+async function loadTvData(currentGeneration){
+
+ const info=await getApi('tv');
+
+ if(currentGeneration!==generation)return null;
+
+ if(typeof info.actif!=='boolean'){
+ throw Error('TV : format incorrect');
+ }
+
+ if(info.actif){
+
+ const changed=
+ !voyageur||
+ voyageur.prenom!==info.prenom||
+ voyageur.arrivee!==info.arrivee||
+ voyageur.depart!==info.depart;
+
+ if(changed)clearAdvice();
+
+ voyageur=info;
+
+ voyageurPrenom=String(info.prenom||'').trim();
+
+ language=getLanguage(info.langue);
+
+ scheduleExpiration(info.expirationTV);
+
+ }else{
+
+ if(voyageur)clearIdentity();
+
+ voyageur=null;
+ voyageurPrenom='';
+ language='fr';
+
+ }
+
+ translatePage();
+
+ configureLinks();
+
+ const data=await getApi(
+ info.actif?'conseilsTV':'conseils'
+ );
+
+ if(currentGeneration!==generation)return null;
+
+ if(!Array.isArray(data)){
+ throw Error('Conseils TV : format incorrect');
+ }
+
+ /* Nouvelle verification de la reservation
+    apres le chargement des conseils. */
+
+ if(info.actif){
+
+ const check=await getApi('tv');
+
+ if(currentGeneration!==generation)return null;
+
+ if(!check.actif||
+ check.prenom!==info.prenom||
+ check.arrivee!==info.arrivee||
+ check.depart!==info.depart){
+
+ clearIdentity();
+
+ language='fr';
+
+ translatePage();
+
+ configureLinks();
+
+ return getApi('conseils');
+
+ }
+
+ }
+
+ return data;
+
+}
+
+/* CHARGEMENT AUTOMATIQUE MOBILE */
+
+async function loadMobileData(currentGeneration){
+
+ if(guestSession){
+
+ const token=guestSession;
+
+ const data=await getApi(
+ 'conseilsMobile',
+ {session:token}
+ );
+
+ if(currentGeneration!==generation||
+ token!==guestSession)return null;
+
+ if(data.ok===true&&
+ data.voyageur&&
+ Array.isArray(data.conseils)){
+
+ applyGuest(data.voyageur);
+
+ return data.conseils;
+
+ }
+
+ if(data.ok===false&&
+ data.error==='Acces expire ou non autorise'){
+
+ clearSession();
+
+ guestMessage('expired',true);
+
+ }else{
+
+ throw Error('Conseils mobile : format incorrect');
+
+ }
+
+ }
+
+ return getApi('conseils');
+
+}
+
+/* ACTUALISATION GENERALE */
+
 async function loadConseils(){
+
  if(loading)return;
+
  loading=true;
 
+ const currentGeneration=generation;
+
  if(!conseils.length){
+
  setText('status',t('loading'));
- if(isTV)setText('tvStatus',t('loading'));
+
+ if(isTV){
+ setText('tvStatus',t('loading'));
+ }
+
  }
 
  try{
- const url=new URL(API);
- url.searchParams.set('type','conseils');
- url.searchParams.set('gite',gite);
- if(sejour)url.searchParams.set('sejour',sejour);
- url.searchParams.set('t',Date.now());
 
- const response=await fetch(
- url.href,{cache:'no-store'}
- );
- if(!response.ok)throw Error('HTTP '+response.status);
+ const data=isTV
+ ?await loadTvData(currentGeneration)
+ :await loadMobileData(currentGeneration);
 
- const data=await response.json();
- if(!Array.isArray(data))throw Error('Format incorrect');
+ if(currentGeneration!==generation)return;
+
+ if(!Array.isArray(data)){
+ throw Error('Format incorrect');
+ }
+
+ const changed=
+ JSON.stringify(data)!==JSON.stringify(conseils);
 
  conseils=data;
+
+ if(changed||!conseils.length||
+ (isTV&&$('tvMenu').children.length===0)||
+ (!isTV&&$('cards').children.length===0)){
+
+ clearModalContent();
+
  renderConseils();
+
+ }else{
+
+ setText('status','');
+
+ $('status').className='status';
+
+ }
 
  }catch(e){
- // Ne pas conserver d'anciens conseils personnalises
- // si la verification serveur echoue.
- conseils=[];
- renderConseils();
+
+ if(currentGeneration!==generation)return;
+
+ clearIdentity();
+
+ if(isTV){
+
+ language='fr';
+
+ translatePage();
+
+ configureLinks();
+
+ }
+
  setText('status',t('error'));
+
  $('status').className='status error';
- if(isTV)setText('tvStatus',t('error'));
+
+ if(isTV){
+ setText('tvStatus',t('error'));
+ }
+
  console.warn('Conseils :',e);
- }finally{loading=false}
+
+ }finally{
+
+ loading=false;
+
+ }
+
 }
 
+/* AGRANDISSEMENT DES PHOTOS */
+
 function openModal(advice){
+
  lastFocus=document.activeElement;
+
  setText('modalTitle',advice.title||'');
  setText('modalDescription',advice.text||'');
 
  const img=$('modalImage');
+
  img.alt=advice.title||'';
+
  installerPhoto(img,advice);
 
  const website=validWebsite(advice.linkUrl);
+
  const link=$('modalWebsite');
- const qrLabel=$('modalQrLabel');
 
  if(website){
+
  link.href=website;
  link.textContent=t('website');
- link.classList.remove('hidden');
- qrLabel.textContent=t('qrWebsite');
- qrLabel.classList.remove('hidden');
+
+ show('modalWebsite',true);
+
+ setText('modalQrLabel',t('qrWebsite'));
+
+ show('modalQrLabel',true);
+
  createQr($('modalQr'),website,170);
+
  }else{
+
  link.removeAttribute('href');
- link.classList.add('hidden');
- qrLabel.classList.add('hidden');
- $('modalQr').innerHTML='';
+
+ show('modalWebsite',false);
+ show('modalQrLabel',false);
+
+ $('modalQr').replaceChildren();
+
  }
 
  $('modal').classList.add('open');
- $('modal').setAttribute('aria-hidden','false');
+
+ $('modal').setAttribute(
+ 'aria-hidden','false'
+ );
+
  document.body.style.overflow='hidden';
+
  $('closeModal').focus();
+
 }
 
 function closeModal(){
+
+ const wasOpen=$('modal').classList.contains('open');
+
  $('modal').classList.remove('open');
- $('modal').setAttribute('aria-hidden','true');
+
+ $('modal').setAttribute(
+ 'aria-hidden','true'
+ );
+
  document.body.style.overflow='';
- if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+
+ if(wasOpen&&lastFocus&&
+ document.contains(lastFocus)){
+
+ lastFocus.focus();
+
+ }
+
+ lastFocus=null;
+
 }
 
-/* NAVIGATION TV */
+/* NAVIGATION TV ET BARRE DIVERTISSEMENTS */
+
 function setupTvNavigation(){
+
  if(!isTV)return;
 
  const home=$('tvHome');
  const menu=$('tvMenu');
 
+ let previousFocus=null;
+
  function items(){
- return Array.from(menu.querySelectorAll('button'));
+
+ return Array.from(
+ menu.querySelectorAll('button')
+ );
+
  }
+
+ function barButtons(){
+
+ const bar=$('ozabris-tv-bar');
+
+ if(!bar)return [];
+
+ return Array.from(
+ bar.querySelectorAll('button,a[href]')
+ ).filter(el=>
+ !el.disabled&&el.getClientRects().length
+ );
+
+ }
+
  function focusHome(){
+
  home.focus({preventScroll:true});
+
  }
+
  function focusSelected(){
+
  const buttons=items();
- if(!buttons.length)return;
+
+ if(!buttons.length){
+
+ focusHome();
+
+ return;
+
+ }
+
  (buttons[tvSelected]||buttons[0])
  .focus({preventScroll:true});
+
  }
+
+ function enterBar(){
+
+ const buttons=barButtons();
+
+ if(!buttons.length)return false;
+
+ previousFocus=document.activeElement;
+
+ const r=previousFocus.getBoundingClientRect();
+
+ const center=r.left+r.width/2;
+
+ buttons.sort((a,b)=>{
+
+ const ra=a.getBoundingClientRect();
+ const rb=b.getBoundingClientRect();
+
+ return Math.abs(ra.left+ra.width/2-center)-
+ Math.abs(rb.left+rb.width/2-center);
+
+ });
+
+ buttons[0].focus({preventScroll:true});
+
+ return true;
+
+ }
+
+ function leaveBar(){
+
+ if(previousFocus&&
+ document.contains(previousFocus)){
+
+ previousFocus.focus({preventScroll:true});
+
+ }else{
+
+ focusSelected();
+
+ }
+
+ }
+
  function goHome(){
+
  location.assign(home.href);
+
  }
 
  home.tabIndex=0;
 
  document.addEventListener('keydown',event=>{
+
  if($('modal').classList.contains('open'))return;
 
  const key=event.key;
  const active=document.activeElement;
- const buttons=items();
- const inMenu=buttons.includes(active);
 
- if(key==='Escape'||key==='Backspace'||
- key==='BrowserBack'){
+ const buttons=items();
+ const bar=barButtons();
+
+ const inMenu=buttons.includes(active);
+ const inBar=bar.includes(active);
+
+ function consume(){
+
  event.preventDefault();
+ event.stopImmediatePropagation();
+
+ }
+
+ if(inBar){
+
+ if(key==='ArrowUp'||
+ key==='Escape'||
+ key==='Backspace'||
+ key==='BrowserBack'){
+
+ consume();
+ leaveBar();
+ return;
+
+ }
+
+ if(key==='ArrowLeft'||key==='ArrowRight'){
+
+ consume();
+
+ const i=bar.indexOf(active);
+
+ const step=key==='ArrowLeft'?-1:1;
+
+ bar[(i+step+bar.length)%bar.length]
+ .focus({preventScroll:true});
+
+ return;
+
+ }
+
+ if(key==='ArrowDown'){
+
+ consume();
+ return;
+
+ }
+
+ return;
+
+ }
+
+ if(key==='Escape'||
+ key==='Backspace'||
+ key==='BrowserBack'){
+
+ consume();
  goHome();
  return;
+
  }
 
  if(active===home){
+
  if(key==='Enter'||key===' '){
- event.preventDefault();goHome();return;
- }
- if(key==='ArrowDown'||key==='ArrowRight'){
- event.preventDefault();focusSelected();return;
- }
+
+ consume();
+ goHome();
  return;
+
+ }
+
+ if(key==='ArrowDown'||key==='ArrowRight'){
+
+ consume();
+
+ if(buttons.length)focusSelected();
+ else enterBar();
+
+ return;
+
+ }
+
+ return;
+
  }
 
  if(inMenu){
+
  if(key==='ArrowUp'){
- event.preventDefault();focusHome();return;
+
+ consume();
+ focusHome();
+ return;
+
  }
+
  if(key==='ArrowLeft'||key==='ArrowRight'){
- event.preventDefault();
- selectTv(tvSelected+
- (key==='ArrowLeft'?-1:1),true);
+
+ consume();
+
+ selectTv(
+ tvSelected+(key==='ArrowLeft'?-1:1),
+ true
+ );
+
  return;
+
  }
+
  if(key==='ArrowDown'){
- event.preventDefault();
- $('tvDescription').scrollTop+=100;
- return;
+
+ consume();
+
+ const desc=$('tvDescription');
+
+ const bottom=
+ desc.scrollTop+desc.clientHeight>=
+ desc.scrollHeight-3;
+
+ if(bottom){
+
+ enterBar();
+
+ }else{
+
+ desc.scrollTop+=100;
+
  }
+
+ return;
+
+ }
+
  if(key==='Enter'||key===' '){
- event.preventDefault();
+
+ consume();
+
  selectTv(tvSelected,true);
+
  return;
+
  }
+
  }
 
  if(['ArrowUp','ArrowLeft'].includes(key)){
- event.preventDefault();focusHome();return;
+
+ consume();
+ focusHome();
+ return;
+
  }
+
  if(['ArrowDown','ArrowRight'].includes(key)){
- event.preventDefault();focusSelected();
+
+ consume();
+ focusSelected();
+
  }
- });
+
+ },true);
 
  home.addEventListener('click',event=>{
- event.preventDefault();goHome();
+
+ event.preventDefault();
+ goHome();
+
  });
 
  setTimeout(()=>{
- if(document.activeElement===document.body)
+
+ if(document.activeElement===document.body){
+
  focusSelected();
+
+ }
+
  },800);
+
 }
 
-$('closeModal').addEventListener('click',closeModal);
+/* EVENEMENTS */
+
+$('closeModal').addEventListener(
+ 'click',closeModal
+);
+
 $('modal').addEventListener('click',event=>{
+
  if(event.target===$('modal'))closeModal();
+
 });
 
 document.addEventListener('keydown',event=>{
- if($('modal').classList.contains('open')){
- if(event.key==='Escape'||event.key==='Backspace'){
- event.preventDefault();closeModal();
- }
- return;
- }
- if(isTV)return;
- if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
- .includes(event.key))return;
 
- const controls=Array.from(document.querySelectorAll(
- 'nav a:not(.hidden),nav button,.card button,.card a'
- ));
- if(!controls.length)return;
- const current=controls.indexOf(document.activeElement);
+ if($('modal').classList.contains('open')){
+
+ if(event.key==='Escape'||event.key==='Backspace'){
+
  event.preventDefault();
- if(current<0)controls[0].focus();
- else{
- const step=['ArrowLeft','ArrowUp'].includes(event.key)
- ?-1:1;
- controls[(current+step+controls.length)%
- controls.length].focus();
+
+ closeModal();
+
  }
+
+ }
+
 });
 
-$('refresh').addEventListener('click',loadConseils);
+/* Le clavier mobile reste libre pour saisir le PIN. */
+
+$('languageChoice').addEventListener(
+ 'change',()=>{
+
+ if(isTV)return;
+
+ const selected=$('languageChoice').value;
+
+ if(!translations[selected])return;
+
+ language=selected;
+
+ writeStorage(LANGUAGE_KEY,language);
+
+ translatePage();
+
+ configureLinks();
+
+ renderConseils();
+
+ });
+
+$('refresh').addEventListener(
+ 'click',loadConseils
+);
+
+/* INITIALISATION */
+
+const requestedLanguage=params.get('lang');
+
+if(!isTV&&translations[requestedLanguage]){
+
+ language=requestedLanguage;
+
+}
 
 configureLinks();
-translatePage();
-setupTvNavigation();
-loadConseils();
-loadVoyageur();
 
-/* Reverification reguliere, notamment pour les dates
- de fin des conseils personnalises. */
+translatePage();
+
+setupTvNavigation();
+
+loadConseils();
+
+/* Reverification toutes les 30 secondes. */
+
 setInterval(()=>{
- if(document.visibilityState==='visible')loadConseils();
-},60000);
+
+ if(isTV||
+ document.visibilityState==='visible'){
+
+ loadConseils();
+
+ }
+
+},30000);
+
+/* Reverification au retour sur la page. */
+
+document.addEventListener(
+ 'visibilitychange',()=>{
+
+ if(document.visibilityState==='visible'){
+
+ loadConseils();
+
+ }
+
+ });
+
+window.addEventListener(
+ 'pageshow',loadConseils
+);
 
 })();
 </script>
-<script src="ozabris-divertissements.js"></script>
+
 </body>
 </html>
