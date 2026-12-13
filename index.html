@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12263a">
-<meta name="apple-touch-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Les Ozabris">
 <link rel="apple-touch-icon" href="images/logo.jpeg">
 <title>Les Ozabris — Bienvenue</title>
@@ -36,6 +36,7 @@ html.tv{
   scroll-behavior:auto!important;
   scroll-padding-bottom:125px;
 }
+.tv body{padding-bottom:100px}
 .tv a:focus,.tv button:focus{
   outline:5px solid #ffcb56!important;
   outline-offset:3px;
@@ -48,6 +49,7 @@ html.tv{
   color:#12263a;
 }
 .tv #adminButton{display:none!important}
+[hidden]{display:none!important}
 
 /* BANDEAU PHOTOS */
 .hero{
@@ -181,6 +183,46 @@ html.tv{
   color:white;
   border:1px solid var(--gold);
 }
+
+/* QR VOYAGEURS PERSONNALISE */
+.guest-qr{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  max-width:620px;
+  margin:18px auto 0;
+  padding:15px;
+  background:#ffffff16;
+  border:1px solid var(--gold);
+  border-radius:14px;
+  text-align:left;
+}
+.guest-qr-image{
+  flex:0 0 auto;
+  background:white;
+  padding:8px;
+  border-radius:9px;
+}
+.guest-qr-image img,
+.guest-qr-image canvas{
+  display:block;
+  max-width:100%;
+}
+.guest-qr strong{
+  display:block;
+  color:#ffe0a0;
+  font-size:19px;
+}
+.guest-qr p{
+  margin:8px 0;
+  font-size:15px;
+}
+.guest-qr a{
+  margin:4px 0 0;
+  font-size:14px;
+}
+
 .sommaire{
   max-width:980px;
   margin:17px auto 0;
@@ -354,6 +396,10 @@ section{
   max-width:100%;
   height:auto;
 }
+.qrbox>div{
+  display:flex;
+  justify-content:center;
+}
 footer{
   text-align:center;
   background:var(--navy);
@@ -423,6 +469,10 @@ footer{
     flex-basis:220px;
     width:220px;
   }
+  .guest-qr{
+    flex-direction:column;
+    text-align:center;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   .feature img{transition:none}
@@ -455,30 +505,40 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 </div>
 
 <nav class="nav">
-<a class="guide-link" href="guide.html">📖 Guide</a>
-<a class="conseils-link" href="conseils.html">🌴 Conseils</a>
+<a class="guide-link" href="guide.html" data-i18n="navGuide">📖 Guide</a>
+<a class="conseils-link" href="conseils.html" data-i18n="navAdvice">🌴 Conseils</a>
 <button id="adminButton" type="button">⚙ Admin</button>
 </nav>
 </div>
 
 <div class="welcome">
-<small>VOTRE PARENTHÈSE À LA RÉUNION</small>
+<small data-i18n="welcomeSmall">VOTRE PARENTHÈSE À LA RÉUNION</small>
 <h1 id="welcomeTitle">Bienvenue aux Ozabris</h1>
-<p>Un séjour placé sous le signe de la douceur, de la découverte et de l'art de vivre réunionnais.</p>
-<a class="guide-link" href="guide.html">🏡 Guide du gîte</a>
-<a class="conseils-link secondary" href="conseils.html">🌴 Nos conseils</a>
+<p data-i18n="welcomeText">Un séjour placé sous le signe de la douceur, de la découverte et de l'art de vivre réunionnais.</p>
+<a class="guide-link" href="guide.html" data-i18n="guideButton">🏡 Guide du gîte</a>
+<a class="conseils-link secondary" href="conseils.html" data-i18n="adviceButton">🌴 Nos conseils</a>
+
+<div id="guestQrPanel" class="guest-qr" hidden>
+<div id="guestQr" class="guest-qr-image"></div>
+<div>
+<strong id="guestQrTitle">Vos conseils personnalisés</strong>
+<p data-i18n="guestQrText">Scannez ce QR code avec votre téléphone et saisissez votre code PIN à 6 chiffres.</p>
+<a id="guestQrLink" href="conseils.html" data-i18n="guestQrOpen">📱 Ouvrir mes conseils</a>
+</div>
+</div>
+
 </div>
 
 <nav class="sommaire" id="sommaire">
-<h2>Explorez votre séjour</h2>
+<h2 data-i18n="explore">Explorez votre séjour</h2>
 <div class="menu">
-<a href="#meteo"><span>🌤️</span><div>Météo et séjour<small>Aujourd'hui à La Réunion</small></div></a>
-<a href="#decouvrir"><span>🏡</span><div>Tout à portée de main<small>Votre hébergement</small></div></a>
-<a class="guide-link" href="guide.html"><span>📖</span><div>Guide du gîte<small>Wi-Fi et équipements</small></div></a>
-<a class="conseils-link" href="conseils.html"><span>🌴</span><div>Nos conseils<small>Bonnes adresses</small></div></a>
-<a href="#divertissements"><span>📺</span><div>Divertissements<small>Applications TV</small></div></a>
-<a href="#pratique"><span>ℹ️</span><div>Infos pratiques<small>Les essentiels</small></div></a>
-<a href="#qr-codes"><span>📱</span><div>QR codes<small>Votre guide sur mobile</small></div></a>
+<a href="#meteo"><span>🌤️</span><div><b data-i18n="menuWeather">Météo et séjour</b><small data-i18n="menuWeatherSub">Aujourd'hui à La Réunion</small></div></a>
+<a href="#decouvrir"><span>🏡</span><div><b data-i18n="menuDiscover">Tout à portée de main</b><small data-i18n="menuDiscoverSub">Votre hébergement</small></div></a>
+<a class="guide-link" href="guide.html"><span>📖</span><div><b data-i18n="menuGuide">Guide du gîte</b><small data-i18n="menuGuideSub">Wi-Fi et équipements</small></div></a>
+<a class="conseils-link" href="conseils.html"><span>🌴</span><div><b data-i18n="menuAdvice">Nos conseils</b><small data-i18n="menuAdviceSub">Bonnes adresses</small></div></a>
+<a href="#divertissements"><span>📺</span><div><b data-i18n="menuApps">Divertissements</b><small data-i18n="menuAppsSub">Applications TV</small></div></a>
+<a href="#pratique"><span>ℹ️</span><div><b data-i18n="menuPractical">Infos pratiques</b><small data-i18n="menuPracticalSub">Les essentiels</small></div></a>
+<a href="#qr-codes"><span>📱</span><div><b>QR codes</b><small data-i18n="menuQrSub">Votre guide sur mobile</small></div></a>
 </div>
 </nav>
 </div>
@@ -488,8 +548,8 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <strong id="notificationTitle">🌺 Nouveau conseil de Jean !</strong>
 <p id="notificationText"></p>
 <div class="notice-actions">
-<a id="notificationLink" class="conseils-link" href="conseils.html">🌴 Voir les recommandations</a>
-<button id="closeNotice" type="button">Fermer ✕</button>
+<a id="notificationLink" class="conseils-link" href="conseils.html" data-i18n="noticeOpen">🌴 Voir les recommandations</a>
+<button id="closeNotice" type="button" data-i18n="close">Fermer ✕</button>
 </div>
 </div>
 
@@ -497,120 +557,120 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <section id="meteo">
 <div class="grid">
 <article class="panel">
-<div>Aujourd'hui à La Réunion</div>
+<div data-i18n="today">Aujourd'hui à La Réunion</div>
 <h2 id="date">—</h2>
 <p id="time">—</p>
 </article>
 <article class="panel">
-<div>🌤️ Météo · Saint-Paul</div>
+<div data-i18n="weatherHeading">🌤️ Météo · Saint-Paul</div>
 <h2 id="temperature">—</h2>
 <p id="weather">Chargement de la météo…</p>
 <p id="weatherDetails"></p>
 </article>
 <article class="panel">
-<div>Votre séjour</div>
+<div data-i18n="yourStay">Votre séjour</div>
 <h2 id="giteName">Les Ozabris</h2>
 <p id="stayText">Profitez pleinement de votre séjour.</p>
 </article>
 </div>
-<a class="back" href="#sommaire">↑ Retour au sommaire</a>
+<a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
 </section>
 
 <section id="decouvrir">
 <div class="heading">
-<small>VOTRE SÉJOUR, EN TOUTE SIMPLICITÉ</small>
-<h2>Tout est à portée de main</h2>
-<p>Retrouvez les informations du gîte et nos recommandations pour découvrir l'île.</p>
+<small data-i18n="discoverSmall">VOTRE SÉJOUR, EN TOUTE SIMPLICITÉ</small>
+<h2 data-i18n="discoverTitle">Tout est à portée de main</h2>
+<p data-i18n="discoverText">Retrouvez les informations du gîte et nos recommandations pour découvrir l'île.</p>
 </div>
 
 <div class="features">
 <a class="feature guide-link" href="guide.html">
 <img id="guidePhoto" src="images/fond/flamboyant.jpeg" alt="Paysage de La Réunion">
 <div class="copy">
-<small>VOTRE HÉBERGEMENT</small>
-<h3>Le guide du gîte</h3>
-<p>Wi-Fi, équipements et informations utiles.</p>
-<strong>Découvrir le guide →</strong>
+<small data-i18n="featureGuideSmall">VOTRE HÉBERGEMENT</small>
+<h3 data-i18n="featureGuideTitle">Le guide du gîte</h3>
+<p data-i18n="featureGuideText">Wi-Fi, équipements et informations utiles.</p>
+<strong data-i18n="featureGuideOpen">Découvrir le guide →</strong>
 </div>
 </a>
 
 <a class="feature conseils-link" href="conseils.html">
 <img id="conseilsPhoto" src="images/fond/salazie.jpeg" alt="Découvrir La Réunion">
 <div class="copy">
-<small>NOS COUPS DE CŒUR</small>
-<h3>Les bonnes adresses</h3>
-<p>Plages, paysages, commerces et balades.</p>
-<strong>Explorer nos conseils →</strong>
+<small data-i18n="featureAdviceSmall">NOS COUPS DE CŒUR</small>
+<h3 data-i18n="featureAdviceTitle">Les bonnes adresses</h3>
+<p data-i18n="featureAdviceText">Plages, paysages, commerces et balades.</p>
+<strong data-i18n="featureAdviceOpen">Explorer nos conseils →</strong>
 </div>
 </a>
 </div>
-<a class="back" href="#sommaire">↑ Retour au sommaire</a>
+<a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
 </section>
 
 <section id="divertissements" class="dark">
-<small>VOTRE ESPACE DÉTENTE</small>
-<h2>Vos divertissements</h2>
-<p>Profitez de vos programmes préférés.</p>
+<small data-i18n="appsSmall">VOTRE ESPACE DÉTENTE</small>
+<h2 data-i18n="appsTitle">Vos divertissements</h2>
+<p data-i18n="appsText">Profitez de vos programmes préférés.</p>
 <div class="apps">
-<button data-app="Netflix">🔴 Netflix<small>Compte personnel</small></button>
-<button data-app="Orange TV">📺 Orange TV<small>Chaînes de télévision</small></button>
-<button data-app="Prime Video">🎬 Prime Video<small>Compte personnel</small></button>
-<button data-app="YouTube">▶️ YouTube<small>Vidéos et découvertes</small></button>
+<button data-app="Netflix">🔴 Netflix<small data-i18n="personalAccount">Compte personnel</small></button>
+<button data-app="Orange TV">📺 Orange TV<small data-i18n="tvChannels">Chaînes de télévision</small></button>
+<button data-app="Prime Video">🎬 Prime Video<small data-i18n="personalAccount">Compte personnel</small></button>
+<button data-app="YouTube">▶️ YouTube<small data-i18n="videos">Vidéos et découvertes</small></button>
 </div>
-<button class="launch" id="launcher" type="button">📺 Ouvrir toutes les applications</button>
+<button class="launch" id="launcher" type="button" data-i18n="launch">📺 Ouvrir toutes les applications</button>
 <p id="appStatus" role="status"></p>
-<p>Utilisez vos comptes personnels et déconnectez-vous avant votre départ.</p>
+<p data-i18n="logoutApps">Utilisez vos comptes personnels et déconnectez-vous avant votre départ.</p>
 </section>
-<a class="back" href="#sommaire">↑ Retour au sommaire</a>
+<a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
 
 <section id="pratique">
 <div class="heading">
-<small>LES ESSENTIELS</small>
-<h2>Pour un séjour sans souci</h2>
-<p>Les informations pratiques à tout moment.</p>
+<small data-i18n="practicalSmall">LES ESSENTIELS</small>
+<h2 data-i18n="practicalTitle">Pour un séjour sans souci</h2>
+<p data-i18n="practicalText">Les informations pratiques à tout moment.</p>
 </div>
 <div class="grid">
 <article class="panel">
 <h2>📶 Wi-Fi</h2>
-<p>Les informations de connexion sont dans le guide.</p>
-<a class="guide-link" href="guide.html">Voir le guide →</a>
+<p data-i18n="wifiText">Les informations de connexion sont dans le guide.</p>
+<a class="guide-link" href="guide.html" data-i18n="seeGuide">Voir le guide →</a>
 </article>
 <article class="panel">
-<h2>🏡 Vie dans le gîte</h2>
-<p>Équipements, consignes et bonnes pratiques.</p>
-<a class="guide-link" href="guide.html">Voir les informations →</a>
+<h2 data-i18n="lifeTitle">🏡 Vie dans le gîte</h2>
+<p data-i18n="lifeText">Équipements, consignes et bonnes pratiques.</p>
+<a class="guide-link" href="guide.html" data-i18n="seeInfo">Voir les informations →</a>
 </article>
 <article class="panel">
-<h2>♻️ Tri des déchets</h2>
-<p>Les consignes pour protéger notre île.</p>
-<a id="triLink" href="#">Voir les consignes →</a>
+<h2 data-i18n="wasteTitle">♻️ Tri des déchets</h2>
+<p data-i18n="wasteText">Les consignes pour protéger notre île.</p>
+<a id="triLink" href="#" data-i18n="seeRules">Voir les consignes →</a>
 </article>
 <article class="panel">
-<h2>🌋 Découvrir l'île</h2>
-<p>Nos idées de sorties et découvertes.</p>
-<a class="conseils-link" href="conseils.html">Nos recommandations →</a>
+<h2 data-i18n="islandTitle">🌋 Découvrir l'île</h2>
+<p data-i18n="islandText">Nos idées de sorties et découvertes.</p>
+<a class="conseils-link" href="conseils.html" data-i18n="seeAdvice">Nos recommandations →</a>
 </article>
 </div>
-<a class="back" href="#sommaire">↑ Retour au sommaire</a>
+<a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
 </section>
 
 <section id="qr-codes" class="dark">
-<h2>Emportez votre guide avec vous</h2>
-<p>Scannez ces QR codes avec votre téléphone.</p>
+<h2 data-i18n="qrTitle">Emportez votre guide avec vous</h2>
+<p data-i18n="qrText">Scannez ces QR codes avec votre téléphone.</p>
 <div class="qrgrid">
-<div class="qrbox"><h3>Accueil</h3><div id="qrHome"></div></div>
-<div class="qrbox"><h3>Guide du gîte</h3><div id="qrGuide"></div></div>
-<div class="qrbox"><h3>Nos conseils</h3><div id="qrConseils"></div></div>
+<div class="qrbox"><h3 data-i18n="qrHome">Accueil</h3><div id="qrHome"></div></div>
+<div class="qrbox"><h3 data-i18n="menuGuide">Guide du gîte</h3><div id="qrGuide"></div></div>
+<div class="qrbox"><h3 data-i18n="menuAdvice">Nos conseils</h3><div id="qrConseils"></div></div>
 <div class="qrbox"><h3>Sanibroyeur</h3><div id="qrSanibroyeur"></div></div>
-<div class="qrbox"><h3>Tri des déchets</h3><div id="qrTri"></div></div>
+<div class="qrbox"><h3 data-i18n="qrWaste">Tri des déchets</h3><div id="qrTri"></div></div>
 </div>
 </section>
-<a class="back" href="#sommaire">↑ Retour au sommaire</a>
+<a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
 </main>
 
 <footer>
 <h2>Les Ozabris</h2>
-<p>Votre maison de vacances à La Réunion 🌴</p>
+<p data-i18n="footer">Votre maison de vacances à La Réunion 🌴</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -622,13 +682,25 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 (function(){
 'use strict';
 
+/*
+ LES OZABRIS - ACCUEIL V3
+ 14 DECEMBRE 2026
+
+ API V2.1
+ Priorite aux sortants jusqu'a midi.
+ Accueil general hors reservation.
+ QR mobile permanent.
+ Aucun PIN dans la page.
+*/
+
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const gite=params.get('gite')==='grandzabris'?'grandzabris':'ptitzabris';
+const gite=params.get('gite')==='grandzabris'
+?'grandzabris':'ptitzabris';
 const tv=params.get('tv')==='1';
 
-const ADVICE_API='https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
-const GUEST_API='https://script.google.com/macros/s/AKfycbx8IpsGljXVcaPPMIU54K9aCsQqdIK_KzsvelChbG4dMUpeVSHaAnKu2Ww8CAsl-2Qq/exec';
+const API='https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
+
 const SAN='https://1drv.ms/b/c/b302293c3a107d46/IQDKMy1gsI-VT57f-TffvFLZAYGZgWF8Su3TW7D9aAyesKE';
 const TRI='https://1drv.ms/b/c/b302293c3a107d46/IQDZPE7hVWyzR6Je11v5GxJpAQHKVJVyvyy-wpi8A10WimU';
 
@@ -647,11 +719,308 @@ const names=[
 ];
 
 const photos=names.map(n=>'images/fond/'+n);
+
+/* TRADUCTIONS */
+
+const translations={
+fr:{
+navGuide:'📖 Guide',
+navAdvice:'🌴 Conseils',
+welcomeSmall:'VOTRE PARENTHÈSE À LA RÉUNION',
+welcomeText:"Un séjour placé sous le signe de la douceur, de la découverte et de l'art de vivre réunionnais.",
+generalWelcome:'Bienvenue aux Ozabris',
+guideButton:'🏡 Guide du gîte',
+adviceButton:'🌴 Nos conseils',
+guestQrTitle:'Vos conseils personnalisés',
+guestQrText:'Scannez ce QR code avec votre téléphone et saisissez votre code PIN à 6 chiffres.',
+guestQrOpen:'📱 Ouvrir mes conseils',
+explore:'Explorez votre séjour',
+menuWeather:'Météo et séjour',
+menuWeatherSub:"Aujourd'hui à La Réunion",
+menuDiscover:'Tout à portée de main',
+menuDiscoverSub:'Votre hébergement',
+menuGuide:'Guide du gîte',
+menuGuideSub:'Wi-Fi et équipements',
+menuAdvice:'Nos conseils',
+menuAdviceSub:'Bonnes adresses',
+menuApps:'Divertissements',
+menuAppsSub:'Applications TV',
+menuPractical:'Infos pratiques',
+menuPracticalSub:'Les essentiels',
+menuQrSub:'Votre guide sur mobile',
+noticeOpen:'🌴 Voir les recommandations',
+close:'Fermer ✕',
+today:"Aujourd'hui à La Réunion",
+weatherHeading:'🌤️ Météo · Saint-Paul',
+yourStay:'Votre séjour',
+generalStay:'Profitez pleinement de votre séjour.',
+personalStay:'Nous vous souhaitons un merveilleux séjour.',
+back:'↑ Retour au sommaire',
+discoverSmall:'VOTRE SÉJOUR, EN TOUTE SIMPLICITÉ',
+discoverTitle:'Tout est à portée de main',
+discoverText:"Retrouvez les informations du gîte et nos recommandations pour découvrir l'île.",
+featureGuideSmall:'VOTRE HÉBERGEMENT',
+featureGuideTitle:'Le guide du gîte',
+featureGuideText:'Wi-Fi, équipements et informations utiles.',
+featureGuideOpen:'Découvrir le guide →',
+featureAdviceSmall:'NOS COUPS DE CŒUR',
+featureAdviceTitle:'Les bonnes adresses',
+featureAdviceText:'Plages, paysages, commerces et balades.',
+featureAdviceOpen:'Explorer nos conseils →',
+appsSmall:'VOTRE ESPACE DÉTENTE',
+appsTitle:'Vos divertissements',
+appsText:'Profitez de vos programmes préférés.',
+personalAccount:'Compte personnel',
+tvChannels:'Chaînes de télévision',
+videos:'Vidéos et découvertes',
+launch:'📺 Ouvrir toutes les applications',
+logoutApps:'Utilisez vos comptes personnels et déconnectez-vous avant votre départ.',
+practicalSmall:'LES ESSENTIELS',
+practicalTitle:'Pour un séjour sans souci',
+practicalText:'Les informations pratiques à tout moment.',
+wifiText:'Les informations de connexion sont dans le guide.',
+seeGuide:'Voir le guide →',
+lifeTitle:'🏡 Vie dans le gîte',
+lifeText:'Équipements, consignes et bonnes pratiques.',
+seeInfo:'Voir les informations →',
+wasteTitle:'♻️ Tri des déchets',
+wasteText:'Les consignes pour protéger notre île.',
+seeRules:'Voir les consignes →',
+islandTitle:"🌋 Découvrir l'île",
+islandText:'Nos idées de sorties et découvertes.',
+seeAdvice:'Nos recommandations →',
+qrTitle:'Emportez votre guide avec vous',
+qrText:'Scannez ces QR codes avec votre téléphone.',
+qrHome:'Accueil',
+qrWaste:'Tri des déchets',
+footer:'Votre maison de vacances à La Réunion 🌴',
+clear:'Ciel dégagé',
+storm:'Orages',
+rain:'Pluie',
+cloud:'Ciel variable',
+humidity:'Humidité',
+wind:'Vent',
+weatherError:'Météo momentanément indisponible',
+androidOnly:'Cette fonction est destinée à la télévision Android.',
+opening:'Ouverture du lanceur d’applications…',
+noticeTitle:'🌺 Nouveau conseil de Jean !',
+noticePlural:'🌺 Nouvelles recommandations !',
+noticeMessage:'Découvrez nos nouvelles recommandations :'
+},
+en:{
+navGuide:'📖 Guide',
+navAdvice:'🌴 Recommendations',
+welcomeSmall:'YOUR REUNION ISLAND GETAWAY',
+welcomeText:'Enjoy a relaxing stay and discover the island and its way of life.',
+generalWelcome:'Welcome to Les Ozabris',
+guideButton:'🏡 Cottage guide',
+adviceButton:'🌴 Our recommendations',
+guestQrTitle:'Your personalised recommendations',
+guestQrText:'Scan this QR code with your phone and enter your six-digit PIN.',
+guestQrOpen:'📱 Open my recommendations',
+explore:'Explore your stay',
+menuWeather:'Weather and stay',
+menuWeatherSub:'Today on Reunion Island',
+menuDiscover:'Everything you need',
+menuDiscoverSub:'Your accommodation',
+menuGuide:'Cottage guide',
+menuGuideSub:'Wi-Fi and facilities',
+menuAdvice:'Our recommendations',
+menuAdviceSub:'Favourite places',
+menuApps:'Entertainment',
+menuAppsSub:'TV applications',
+menuPractical:'Practical information',
+menuPracticalSub:'The essentials',
+menuQrSub:'Your mobile guide',
+noticeOpen:'🌴 View recommendations',
+close:'Close ✕',
+today:'Today on Reunion Island',
+weatherHeading:'🌤️ Weather · Saint-Paul',
+yourStay:'Your stay',
+generalStay:'Enjoy your stay.',
+personalStay:'We wish you a wonderful stay.',
+back:'↑ Back to menu',
+discoverSmall:'MAKE THE MOST OF YOUR STAY',
+discoverTitle:'Everything you need',
+discoverText:'Find useful information and our favourite places to explore.',
+featureGuideSmall:'YOUR ACCOMMODATION',
+featureGuideTitle:'Cottage guide',
+featureGuideText:'Wi-Fi, facilities and useful information.',
+featureGuideOpen:'Explore the guide →',
+featureAdviceSmall:'OUR FAVOURITES',
+featureAdviceTitle:'Local recommendations',
+featureAdviceText:'Beaches, scenery, shops and walks.',
+featureAdviceOpen:'Explore our recommendations →',
+appsSmall:'YOUR RELAXATION SPACE',
+appsTitle:'Entertainment',
+appsText:'Enjoy your favourite programmes.',
+personalAccount:'Personal account',
+tvChannels:'Television channels',
+videos:'Videos and discoveries',
+launch:'📺 Open all applications',
+logoutApps:'Use your personal accounts and sign out before departure.',
+practicalSmall:'THE ESSENTIALS',
+practicalTitle:'Enjoy a carefree stay',
+practicalText:'Useful information at any time.',
+wifiText:'Connection details are in the guide.',
+seeGuide:'View guide →',
+lifeTitle:'🏡 Cottage information',
+lifeText:'Facilities, instructions and good practices.',
+seeInfo:'View information →',
+wasteTitle:'♻️ Waste sorting',
+wasteText:'Help us protect our island.',
+seeRules:'View instructions →',
+islandTitle:'🌋 Explore the island',
+islandText:'Ideas for outings and discoveries.',
+seeAdvice:'Our recommendations →',
+qrTitle:'Take your guide with you',
+qrText:'Scan these QR codes with your phone.',
+qrHome:'Home',
+qrWaste:'Waste sorting',
+footer:'Your holiday home on Reunion Island 🌴',
+clear:'Clear sky',
+storm:'Thunderstorms',
+rain:'Rain',
+cloud:'Partly cloudy',
+humidity:'Humidity',
+wind:'Wind',
+weatherError:'Weather temporarily unavailable',
+androidOnly:'This feature is intended for Android TV.',
+opening:'Opening applications…',
+noticeTitle:'🌺 A new recommendation from Jean!',
+noticePlural:'🌺 New recommendations!',
+noticeMessage:'Discover our new recommendations:'
+},
+de:{
+navGuide:'📖 Hausinformationen',
+navAdvice:'🌴 Empfehlungen',
+welcomeSmall:'IHRE AUSZEIT AUF LA RÉUNION',
+welcomeText:'Genießen Sie einen entspannten Aufenthalt und entdecken Sie unsere Insel.',
+generalWelcome:'Willkommen bei Les Ozabris',
+guideButton:'🏡 Hausinformationen',
+adviceButton:'🌴 Unsere Empfehlungen',
+guestQrTitle:'Ihre persönlichen Empfehlungen',
+guestQrText:'Scannen Sie diesen QR-Code und geben Sie Ihre sechsstellige PIN ein.',
+guestQrOpen:'📱 Meine Empfehlungen öffnen',
+explore:'Entdecken Sie Ihren Aufenthalt',
+menuWeather:'Wetter und Aufenthalt',
+menuWeatherSub:'Heute auf La Réunion',
+menuDiscover:'Alles auf einen Blick',
+menuDiscoverSub:'Ihre Unterkunft',
+menuGuide:'Hausinformationen',
+menuGuideSub:'WLAN und Ausstattung',
+menuAdvice:'Unsere Empfehlungen',
+menuAdviceSub:'Unsere Lieblingsorte',
+menuApps:'Unterhaltung',
+menuAppsSub:'TV-Anwendungen',
+menuPractical:'Praktische Informationen',
+menuPracticalSub:'Das Wichtigste',
+menuQrSub:'Ihr mobiler Reiseführer',
+noticeOpen:'🌴 Empfehlungen ansehen',
+close:'Schließen ✕',
+today:'Heute auf La Réunion',
+weatherHeading:'🌤️ Wetter · Saint-Paul',
+yourStay:'Ihr Aufenthalt',
+generalStay:'Genießen Sie Ihren Aufenthalt.',
+personalStay:'Wir wünschen Ihnen einen schönen Aufenthalt.',
+back:'↑ Zurück zum Menü',
+discoverSmall:'GENIESSEN SIE IHREN AUFENTHALT',
+discoverTitle:'Alles auf einen Blick',
+discoverText:'Informationen zur Unterkunft und unsere Empfehlungen für Ihre Entdeckungen.',
+featureGuideSmall:'IHRE UNTERKUNFT',
+featureGuideTitle:'Hausinformationen',
+featureGuideText:'WLAN, Ausstattung und nützliche Informationen.',
+featureGuideOpen:'Informationen ansehen →',
+featureAdviceSmall:'UNSERE LIEBLINGSORTE',
+featureAdviceTitle:'Unsere Empfehlungen',
+featureAdviceText:'Strände, Landschaften, Geschäfte und Wanderungen.',
+featureAdviceOpen:'Empfehlungen entdecken →',
+appsSmall:'IHR ENTSPANNUNGSBEREICH',
+appsTitle:'Unterhaltung',
+appsText:'Genießen Sie Ihre Lieblingssendungen.',
+personalAccount:'Persönliches Konto',
+tvChannels:'Fernsehsender',
+videos:'Videos und Entdeckungen',
+launch:'📺 Alle Anwendungen öffnen',
+logoutApps:'Nutzen Sie Ihre persönlichen Konten und melden Sie sich vor der Abreise ab.',
+practicalSmall:'DAS WICHTIGSTE',
+practicalTitle:'Ein sorgenfreier Aufenthalt',
+practicalText:'Praktische Informationen jederzeit.',
+wifiText:'Die Zugangsdaten finden Sie in den Hausinformationen.',
+seeGuide:'Informationen ansehen →',
+lifeTitle:'🏡 Ihre Unterkunft',
+lifeText:'Ausstattung, Hinweise und Empfehlungen.',
+seeInfo:'Informationen ansehen →',
+wasteTitle:'♻️ Mülltrennung',
+wasteText:'Helfen Sie uns, unsere Insel zu schützen.',
+seeRules:'Hinweise ansehen →',
+islandTitle:'🌋 Die Insel entdecken',
+islandText:'Ideen für Ausflüge und Entdeckungen.',
+seeAdvice:'Unsere Empfehlungen →',
+qrTitle:'Ihr Reiseführer für unterwegs',
+qrText:'Scannen Sie diese QR-Codes mit Ihrem Smartphone.',
+qrHome:'Startseite',
+qrWaste:'Mülltrennung',
+footer:'Ihr Ferienhaus auf La Réunion 🌴',
+clear:'Klarer Himmel',
+storm:'Gewitter',
+rain:'Regen',
+cloud:'Teilweise bewölkt',
+humidity:'Luftfeuchtigkeit',
+wind:'Wind',
+weatherError:'Wetter vorübergehend nicht verfügbar',
+androidOnly:'Diese Funktion ist für Android TV vorgesehen.',
+opening:'Anwendungen werden geöffnet…',
+noticeTitle:'🌺 Eine neue Empfehlung von Jean!',
+noticePlural:'🌺 Neue Empfehlungen!',
+noticeMessage:'Entdecken Sie unsere neuen Empfehlungen:'
+}
+};
+
 let language='fr';
+let currentGuest=null;
+let guestScope=null;
+let guestBusy=false;
+let adviceBusy=false;
+let previousStates=null;
+let expirationTimer=null;
+let weatherData=null;
+
+function t(key){
+return translations[language][key]||
+translations.fr[key]||key;
+}
 
 function setText(id,value){
 const el=$(id);
 if(el)el.textContent=value;
+}
+
+function norm(v){
+return String(v||'').toLowerCase()
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'')
+.replace(/[^a-z0-9]/g,'');
+}
+
+function getLanguage(value){
+const s=norm(value);
+if(s.startsWith('de')||
+s.startsWith('allemand')||
+s.startsWith('german'))return 'de';
+if(s.startsWith('en')||
+s.startsWith('anglais')||
+s.startsWith('english'))return 'en';
+return 'fr';
+}
+
+function translatePage(){
+document.documentElement.lang=language;
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+el.textContent=t(el.dataset.i18n);
+});
+clock();
+renderWeather();
 }
 
 function setLinks(){
@@ -662,25 +1031,40 @@ a.href='guide.html'+suffix;
 document.querySelectorAll('.conseils-link').forEach(a=>{
 a.href='conseils.html'+suffix;
 });
+$('guestQrLink').href='conseils.html?gite='+gite;
 $('adminButton').onclick=()=>{
 location.href='admin.html?gite='+gite;
 };
 $('triLink').href=TRI;
-setText('giteName',gite==='grandzabris'?'Grandzabris':'Ptitzabris');
+setText('giteName',
+gite==='grandzabris'?'Grandzabris':'Ptitzabris');
 }
 
-function qr(id,url){
+function mobileAdviceUrl(){
+return new URL(
+'conseils.html?gite='+gite,
+location.href
+).href;
+}
+
+function qr(id,url,size=116){
 const box=$(id);
 if(!box)return;
+box.innerHTML='';
+
 if(typeof QRCode!=='undefined'){
 new QRCode(box,{
-text:url,width:116,height:116,
-colorDark:'#12263a',colorLight:'#ffffff'
+text:url,
+width:size,
+height:size,
+colorDark:'#12263a',
+colorLight:'#ffffff',
+correctLevel:QRCode.CorrectLevel.M
 });
 }else{
 const a=document.createElement('a');
 a.href=url;
-a.textContent='Ouvrir le lien';
+a.textContent='QR / Link';
 box.appendChild(a);
 }
 }
@@ -689,12 +1073,14 @@ function initQR(){
 const base=location.href;
 qr('qrHome',new URL('index.html?gite='+gite,base).href);
 qr('qrGuide',new URL('guide.html?gite='+gite,base).href);
-qr('qrConseils',new URL('conseils.html?gite='+gite,base).href);
+qr('qrConseils',mobileAdviceUrl());
 qr('qrSanibroyeur',SAN);
 qr('qrTri',TRI);
+qr('guestQr',mobileAdviceUrl(),150);
 }
 
 /* PHOTOS CONTINUES */
+
 function startPhotos(){
 const track=$('track');
 if(!track||!photos.length)return;
@@ -733,7 +1119,10 @@ setInterval(()=>{
 if(document.hidden)return;
 featureIndex=(featureIndex+1)%photos.length;
 changeFeature('guidePhoto',photos[featureIndex]);
-changeFeature('conseilsPhoto',photos[(featureIndex+9)%photos.length]);
+changeFeature(
+'conseilsPhoto',
+photos[(featureIndex+9)%photos.length]
+);
 },120000);
 }
 
@@ -751,16 +1140,54 @@ img.style.opacity='1';
 preload.src=src;
 }
 
+/* HORLOGE REUNION */
+
 function clock(){
-const locale=language==='de'?'de-DE':language==='en'?'en-GB':'fr-FR';
+const locale=language==='de'?'de-DE':
+language==='en'?'en-GB':'fr-FR';
 const now=new Date();
+
 setText('date',new Intl.DateTimeFormat(locale,{
 timeZone:'Indian/Reunion',
-weekday:'long',day:'numeric',month:'long',year:'numeric'
+weekday:'long',
+day:'numeric',
+month:'long',
+year:'numeric'
 }).format(now));
+
 setText('time',new Intl.DateTimeFormat(locale,{
-timeZone:'Indian/Reunion',hour:'2-digit',minute:'2-digit'
+timeZone:'Indian/Reunion',
+hour:'2-digit',
+minute:'2-digit'
 }).format(now)+' · UTC+4');
+}
+
+/* METEO */
+
+function renderWeather(){
+if(!weatherData)return;
+
+const w=weatherData;
+const c=Number(w.weather_code);
+
+const icon=c===0?'☀️':
+[95,96,99].includes(c)?'⛈️':
+[51,53,55,61,63,65,80,81,82].includes(c)
+?'🌧️':'🌤️';
+
+setText('temperature',
+icon+' '+Math.round(w.temperature_2m)+' °C');
+
+setText('weather',
+c===0?t('clear'):
+[95,96,99].includes(c)?t('storm'):
+[51,53,55,61,63,65,80,81,82].includes(c)
+?t('rain'):t('cloud'));
+
+setText('weatherDetails',
+t('humidity')+' : '+w.relative_humidity_2m+
+' % · '+t('wind')+' : '+
+Math.round(w.wind_speed_10m)+' km/h');
 }
 
 async function weather(){
@@ -769,161 +1196,233 @@ const r=await fetch(
 'https://api.open-meteo.com/v1/forecast?latitude=-21.01&longitude=55.27&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Indian%2FReunion',
 {cache:'no-store'}
 );
-if(!r.ok)throw Error('Météo');
-const w=(await r.json()).current;
-const c=Number(w.weather_code);
-const icon=c===0?'☀️':
-[95,96,99].includes(c)?'⛈️':
-[51,53,55,61,63,65,80,81,82].includes(c)?'🌧️':'🌤️';
-setText('temperature',icon+' '+Math.round(w.temperature_2m)+' °C');
-setText('weather',c===0?'Ciel dégagé':
-[95,96,99].includes(c)?'Orages':
-[51,53,55,61,63,65,80,81,82].includes(c)?'Pluie':'Ciel variable');
-setText('weatherDetails',
-'Humidité : '+w.relative_humidity_2m+' % · Vent : '+
-Math.round(w.wind_speed_10m)+' km/h');
+
+if(!r.ok)throw Error('Meteo');
+
+weatherData=(await r.json()).current;
+renderWeather();
+
 }catch(e){
-setText('weather','Météo momentanément indisponible');
+setText('weather',t('weatherError'));
 }
 }
 
-function norm(v){
-return String(v||'').toLowerCase().normalize('NFD')
-.replace(/[\u0300-\u036f]/g,'')
-.replace(/[^a-z0-9]/g,'');
-}
+/* ACCUEIL PERSONNALISE V3 */
 
-function dateValue(v){
-if(!v)return null;
-const s=String(v);
-const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-if(m)return Number(m[1])*10000+Number(m[2])*100+Number(m[3]);
-const d=new Date(v);
-return isNaN(d.getTime())?null:
-d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
-}
-
-function todayReunion(){
-const parts=new Intl.DateTimeFormat('en-GB',{
-timeZone:'Indian/Reunion',
-year:'numeric',month:'2-digit',day:'2-digit'
-}).formatToParts(new Date());
-const x={};
-parts.forEach(a=>x[a.type]=a.value);
-return Number(x.year)*10000+Number(x.month)*100+Number(x.day);
-}
-
-/* ACCUEIL PERSONNALISÉ */
 function extractFirstNames(guest){
-const raw=String(
-guest.prenom||
-guest.firstName||
-guest.prenoms||
-guest.firstNames||
-guest.nom||
-''
-).trim();
-
+const raw=String(guest.prenom||'').trim();
 if(!raw)return [];
 
-const cleaned=raw
+return raw
 .replace(/\s+(?:et|and|und)\s+/gi,' & ')
-.replace(/\s*\+\s*/g,' & ')
-.replace(/\s*,\s*/g,' & ')
-.replace(/\s*\/\s*/g,' & ')
-.replace(/\s*&\s*/g,' & ');
-
-const result=cleaned.split(' & ')
+.replace(/\s*[+,/]\s*/g,' & ')
+.replace(/\s*&\s*/g,' & ')
+.split(' & ')
 .map(s=>s.trim())
 .filter(Boolean);
-
-const second=String(
-guest.prenom2||
-guest.prenom_2||
-guest.deuxiemePrenom||
-guest.secondFirstName||
-''
-).trim();
-
-if(second&&!result.some(n=>norm(n)===norm(second))){
-result.push(second);
 }
-return result;
+
+function guestIdentity(guest){
+if(!guest)return 'general';
+
+return String(
+guest.id||
+[guest.cottage,guest.arrivee,guest.depart,
+guest.prenom].join('|')
+);
+}
+
+function clearGuestTimer(){
+if(expirationTimer!==null){
+clearTimeout(expirationTimer);
+expirationTimer=null;
+}
+}
+
+function scheduleExpiration(){
+clearGuestTimer();
+
+if(!currentGuest)return;
+
+const end=Date.parse(currentGuest.expirationTV);
+
+if(!Number.isFinite(end))return;
+
+const remaining=end-Date.now();
+
+if(remaining<=0){
+applyGuest(null);
+return;
+}
+
+expirationTimer=setTimeout(()=>{
+expirationTimer=null;
+applyGuest(null);
+guests();
+},Math.min(remaining+100,2147483647));
+}
+
+function applyGuest(guest){
+const nextScope=guestIdentity(guest);
+const changed=guestScope!==nextScope;
+
+if(changed){
+closeNotice();
+previousStates=null;
+}
+
+currentGuest=guest;
+guestScope=nextScope;
+
+language=guest?getLanguage(guest.langue):'fr';
+
+translatePage();
+
+if(!guest){
+setText('welcomeTitle',t('generalWelcome'));
+setText('stayText',t('generalStay'));
+$('guestQrPanel').hidden=true;
+clearGuestTimer();
+return changed;
+}
+
+const firstNames=extractFirstNames(guest);
+const namesText=firstNames.join(' & ');
+
+let title=t('generalWelcome');
+
+if(firstNames.length){
+if(language==='de'){
+title='Willkommen, '+namesText+' !';
+}else if(language==='en'){
+title='Welcome, '+namesText+' !';
+}else if(firstNames.length>=2){
+title='Bienvenue à Zot, '+namesText+' !';
+}else{
+title='Bienvenue aou, '+namesText+' !';
+}
+}
+
+setText('welcomeTitle',title);
+setText('stayText',t('personalStay'));
+
+setText('guestQrTitle',
+t('guestQrTitle')+
+(namesText?' — '+namesText:''));
+
+$('guestQrPanel').hidden=!tv;
+
+scheduleExpiration();
+
+return changed;
+}
+
+async function apiGet(type){
+const url=new URL(API);
+url.searchParams.set('type',type);
+url.searchParams.set('gite',gite);
+url.searchParams.set('t',Date.now());
+
+const r=await fetch(url.href,{
+cache:'no-store'
+});
+
+if(!r.ok)throw Error('HTTP '+r.status);
+
+return await r.json();
 }
 
 async function guests(){
+
+/*
+ Le mobile conserve un accueil general.
+ L'identification personnelle se fait
+ dans conseils.html avec le PIN.
+*/
+
+if(!tv){
+if(guestScope===null)applyGuest(null);
+return true;
+}
+
+if(guestBusy)return false;
+guestBusy=true;
+
 try{
-const r=await fetch(GUEST_API+'?t='+Date.now(),{cache:'no-store'});
-if(!r.ok)return;
-const data=await r.json();
-const arr=Array.isArray(data)?data:
-Array.isArray(data.rows)?data.rows:
-Array.isArray(data.data)?data.data:
-Array.isArray(data.voyageurs)?data.voyageurs:[];
-const today=todayReunion();
-const guest=arr.find(v=>{
-const cottage=norm(v.cottage||v.gite||v.logement||v.hebergement);
-const start=dateValue(v.arrivee||v.dateArrivee||v.date_arrivee);
-const end=dateValue(v.depart||v.dateDepart||v.date_depart);
-return cottage.includes(gite)&&start!==null&&end!==null&&
-start<=today&&today<=end;
-});
-if(!guest)return;
 
-language=String(guest.langue||guest.language||'fr')
-.toLowerCase().slice(0,2);
+const data=await apiGet('tv');
 
-const firstNames=extractFirstNames(guest);
+if(!data||
+typeof data.actif!=='boolean'){
+throw Error('Reponse TV incorrecte');
+}
 
-if(firstNames.length){
-let title;
-if(language==='de'){
-title='Willkommen, '+firstNames.join(' & ')+' !';
-}else if(language==='en'){
-title='Welcome, '+firstNames.join(' & ')+' !';
-}else if(firstNames.length>=2){
-title='Bienvenue à Zot, '+firstNames.join(' & ')+' !';
+if(data.actif===true&&
+data.conflit!==true&&
+data.cottage===gite){
+
+const end=Date.parse(data.expirationTV);
+
+if(!Number.isFinite(end)||
+end<=Date.now()){
+applyGuest(null);
+return false;
+}
+
+applyGuest(data);
+
 }else{
-title='Bienvenue aou, '+firstNames[0]+' !';
-}
-setText('welcomeTitle',title);
+
+applyGuest(null);
+
+if(data.conflit){
+console.warn('Conflit de reservations : '+gite);
 }
 
-setText('stayText',
-language==='de'?'Wir wünschen Ihnen einen schönen Aufenthalt.':
-language==='en'?'We wish you a wonderful stay.':
-'Nous vous souhaitons un merveilleux séjour.');
-clock();
+}
+
+return true;
+
 }catch(e){
+
+/*
+ Ne pas conserver les noms si
+ la verification serveur echoue.
+*/
+
+applyGuest(null);
+
 console.warn('Voyageurs indisponibles',e);
+
+return false;
+
+}finally{
+guestBusy=false;
 }
 }
 
 /* APPLICATIONS TV */
+
 function launcher(){
 if(!/Android/i.test(navigator.userAgent)){
-setText('appStatus','Cette fonction est destinée à la télévision Android.');
+setText('appStatus',t('androidOnly'));
 return;
 }
-setText('appStatus','Ouverture du lanceur d’applications…');
+setText('appStatus',t('opening'));
 location.href='fully://launcher';
 }
 
 function apps(){
 document.querySelectorAll('[data-app]').forEach(b=>{
-b.addEventListener('click',()=>{
-setText('appStatus','Choisissez '+b.dataset.app+' dans le lanceur.');
-launcher();
-});
+b.addEventListener('click',launcher);
 });
 $('launcher').addEventListener('click',launcher);
 }
 
-/* NOTIFICATIONS DES RECOMMANDATIONS */
-const stateKey='ozabris_etats_conseils_v6_'+gite;
-const noticeKey='ozabris_notification_v6_'+gite;
-let previousStates=null;
-let adviceBusy=false;
+/* NOTIFICATIONS DES RECOMMANDATIONS V3 */
+
+const stateKey='ozabris_etats_conseils_v3_'+gite;
+const noticeKey='ozabris_notification_v3_'+gite;
 
 function active(v){
 return v===true||v===1||
@@ -935,7 +1434,9 @@ function readStored(key){
 try{
 const raw=localStorage.getItem(key);
 return raw===null?null:JSON.parse(raw);
-}catch(e){return null;}
+}catch(e){
+return null;
+}
 }
 
 function saveStored(key,value){
@@ -944,44 +1445,51 @@ localStorage.setItem(key,JSON.stringify(value));
 }catch(e){}
 }
 
+function closeNotice(){
+$('notification').hidden=true;
+try{
+localStorage.removeItem(noticeKey);
+}catch(e){}
+}
+
 function showNotice(titles){
 if(!titles||!titles.length)return;
 
-const count=titles.length;
-let heading;
-let message;
+const heading=t(
+titles.length===1?'noticeTitle':'noticePlural'
+);
 
-if(count===1){
-heading='🌺 Nouveau conseil de Jean !';
-message='Découvrez notre nouvelle recommandation : '+titles[0];
-}else{
-heading='🌺 '+count+' nouvelles recommandations !';
-message='Jean vient d’activer '+count+
-' recommandations pour votre séjour à '+
-(gite==='grandzabris'?'Grandzabris':'Ptitzabris')+'.';
-}
+const message=t('noticeMessage')+
+' '+titles.join(' · ');
 
 setText('notificationTitle',heading);
 setText('notificationText',message);
 $('notification').hidden=false;
-saveStored(noticeKey,{heading,message});
+
+saveStored(noticeKey,{
+scope:guestScope,
+heading:heading,
+message:message
+});
 }
 
 function restoreNotice(){
 const saved=readStored(noticeKey);
-if(!saved||!saved.heading||!saved.message)return;
+
+if(!saved||
+saved.scope!==guestScope||
+!saved.heading||
+!saved.message)return;
+
 setText('notificationTitle',saved.heading);
 setText('notificationText',saved.message);
 $('notification').hidden=false;
 }
 
-function closeNotice(){
-$('notification').hidden=true;
-try{localStorage.removeItem(noticeKey)}catch(e){}
-}
-
 function recommendationState(row){
-const flag=gite==='grandzabris'?row.activeGrand:row.activePtit;
+const flag=gite==='grandzabris'
+?row.activeGrand:row.activePtit;
+
 return active(flag);
 }
 
@@ -990,70 +1498,119 @@ if(adviceBusy)return;
 adviceBusy=true;
 
 try{
-const url=ADVICE_API+
-'?type=conseils&gite='+encodeURIComponent(gite)+
-'&t='+Date.now();
 
-const r=await fetch(url,{cache:'no-store'});
-if(!r.ok)throw Error('Erreur de chargement');
+const verified=await guests();
 
-const data=await r.json();
-const arr=Array.isArray(data)?data:
-Array.isArray(data.conseils)?data.conseils:
-Array.isArray(data.rows)?data.rows:
-null;
+if(!verified){
+closeNotice();
+return;
+}
 
-if(!arr)throw Error('Format de données inattendu');
+const scope=guestScope;
+
+const data=await apiGet(
+tv?'conseilsTV':'conseils'
+);
+
+if(!Array.isArray(data)){
+throw Error('Format conseils incorrect');
+}
+
+/*
+ Verifier a nouveau le voyageur TV.
+ Evite de melanger deux reservations
+ pendant le changement de midi.
+*/
+
+if(tv){
+const checked=await guests();
+
+if(!checked||scope!==guestScope){
+return;
+}
+}
+
+if(scope!==guestScope)return;
 
 const currentStates={};
 const currentTitles={};
 
-arr.forEach(row=>{
+data.forEach(row=>{
 if(!row||typeof row!=='object')return;
 
-const id=String(row.index??row.id??row.title??'').trim();
+const id=String(
+row.index??row.id??row.title??''
+).trim();
+
 if(!id)return;
 
 currentStates[id]=recommendationState(row);
-currentTitles[id]=String(row.title||'Nouvelle recommandation');
+
+currentTitles[id]=String(
+row.title||t('menuAdvice')
+);
 });
 
 if(previousStates===null){
+
 const stored=readStored(stateKey);
-if(stored&&typeof stored==='object'&&!Array.isArray(stored)){
-previousStates=stored;
+
+if(stored&&
+stored.scope===scope&&
+stored.states&&
+typeof stored.states==='object'){
+
+previousStates=stored.states;
+
 }else{
+
 previousStates={...currentStates};
+
 }
+
+restoreNotice();
 }
 
 const activated=[];
 
 Object.keys(currentStates).forEach(id=>{
+
 const wasActive=previousStates[id]===true;
 const isActive=currentStates[id]===true;
 
-if(!wasActive&&isActive&&
-Object.prototype.hasOwnProperty.call(previousStates,id)){
+if(!wasActive&&isActive){
 activated.push(currentTitles[id]);
 }
+
 });
 
 previousStates={...currentStates};
-saveStored(stateKey,previousStates);
+
+saveStored(stateKey,{
+scope:scope,
+states:previousStates
+});
 
 if(activated.length){
 showNotice(activated);
 }
 
 }catch(e){
-console.warn('Surveillance des recommandations :',e);
+
+closeNotice();
+
+console.warn(
+'Surveillance des recommandations :',e
+);
+
 }finally{
 adviceBusy=false;
 }
 }
 
-/* NAVIGATION TÉLÉCOMMANDE AVEC BARRE PERMANENTE */
+/* NAVIGATION TELECOMMANDE
+   AVEC BARRE PERMANENTE */
+
 function tvKeys(){
 
 if(!tv)return;
@@ -1069,7 +1626,6 @@ let previousFocus=null;
 let noticeWasOpen=false;
 let lastFocus=lastMenu;
 
-/* MÉMOIRE DE LA RUBRIQUE AVANT LA BARRE */
 let zoneBeforeBar=home;
 let focusBeforeBar=null;
 
@@ -1136,7 +1692,8 @@ return zoneControls(tvBar)[0];
 }
 
 if(currentZone===home){
-return lastMenu||menu.querySelector('a');
+return visible(lastMenu)
+?lastMenu:menu.querySelector('a');
 }
 
 if(currentZone.id==='divertissements'){
@@ -1184,7 +1741,8 @@ focusOn(zoneControls(target)[0]);
 }
 }
 
-/* ACCÈS À LA BARRE PERMANENTE */
+/* ACCES A LA BARRE PERMANENTE */
+
 function enterBar(){
 
 if(!tvBar||!notice.hidden)return;
@@ -1196,8 +1754,11 @@ if(!buttons.length)return;
 zoneBeforeBar=currentZone;
 focusBeforeBar=document.activeElement;
 
-const previousRect=focusBeforeBar.getBoundingClientRect();
-const previousX=previousRect.left+previousRect.width/2;
+const previousRect=
+focusBeforeBar.getBoundingClientRect();
+
+const previousX=
+previousRect.left+previousRect.width/2;
 
 let nearest=buttons[0];
 let distance=Infinity;
@@ -1217,7 +1778,6 @@ currentZone=tvBar;
 focusOn(nearest,false);
 }
 
-/* RETOUR DEPUIS LA BARRE */
 function leaveBar(){
 
 currentZone=zoneBeforeBar||home;
@@ -1252,7 +1812,6 @@ if(!list.length)return;
 
 const current=document.activeElement;
 
-/* NAVIGATION DANS LA BARRE PERMANENTE */
 if(notice.hidden&&tvBar&&currentZone===tvBar){
 
 if(direction==='ArrowUp'){
@@ -1274,7 +1833,6 @@ focusOn(list[next],false);
 return;
 }
 
-/* NAVIGATION ORIGINALE PAR ZONES */
 if(!list.includes(current)){
 focusOn(firstControl()||list[0]);
 return;
@@ -1357,7 +1915,8 @@ enterBar();
 
 }
 
-/* FLÈCHES ET BOUTON OK */
+/* FLECHES ET BOUTON OK */
+
 document.addEventListener('keydown',e=>{
 
 const legacy={
@@ -1414,7 +1973,6 @@ return;
 
 }
 
-/* RETOUR SI TRANSMIS PAR ANDROID */
 if(
 key==='Escape'||
 key==='BrowserBack'||
@@ -1450,6 +2008,7 @@ returnMenu();
 },true);
 
 /* OUVERTURE DES RUBRIQUES */
+
 document.addEventListener('click',e=>{
 
 const link=e.target.closest('a');
@@ -1484,7 +2043,8 @@ enterZone(target);
 
 });
 
-/* SYNCHRONISATION DU FOCUS DE LA BARRE */
+/* SYNCHRONISATION DE LA BARRE */
+
 if(tvBar){
 
 tvBar.addEventListener('focusin',e=>{
@@ -1503,7 +2063,8 @@ lastFocus=e.target;
 
 }
 
-/* GESTION DU FOCUS DES NOTIFICATIONS */
+/* FOCUS DES NOTIFICATIONS */
+
 function syncNotice(){
 
 const open=!notice.hidden;
@@ -1541,6 +2102,7 @@ attributeFilter:['hidden']
 );
 
 /* RESTAURATION DU FOCUS */
+
 document.addEventListener('visibilitychange',()=>{
 
 if(document.hidden)return;
@@ -1565,7 +2127,8 @@ controls().includes(lastFocus)
 
 });
 
-/* DÉMARRAGE TV */
+/* DEMARRAGE TV */
+
 requestAnimationFrame(()=>{
 
 if(!notice.hidden){
@@ -1600,25 +2163,74 @@ focusOn(lastMenu);
 }
 
 /* INITIALISATION */
+
+async function initialize(){
+
 setLinks();
 initQR();
 startPhotos();
+translatePage();
 clock();
 weather();
-guests();
 apps();
 tvKeys();
 
-restoreNotice();
-advice();
+$('closeNotice').addEventListener(
+'click',closeNotice
+);
 
-$('closeNotice').addEventListener('click',closeNotice);
-$('notificationLink').addEventListener('click',closeNotice);
+$('notificationLink').addEventListener(
+'click',closeNotice
+);
+
+await guests();
+await advice();
+
+}
+
+/* ACTUALISATIONS AUTOMATIQUES */
 
 setInterval(clock,30000);
 setInterval(weather,1800000);
-setInterval(guests,300000);
-setInterval(advice,60000);
+
+/*
+ Verification des voyageurs toutes
+ les 30 secondes.
+
+ Le minuteur d'expiration efface
+ egalement l'accueil a midi.
+*/
+
+setInterval(async()=>{
+if(document.hidden)return;
+await guests();
+},30000);
+
+setInterval(()=>{
+if(!document.hidden)advice();
+},60000);
+
+document.addEventListener(
+'visibilitychange',async()=>{
+
+if(document.hidden)return;
+
+await guests();
+await advice();
+
+});
+
+window.addEventListener(
+'pageshow',async event=>{
+
+if(event.persisted){
+await guests();
+await advice();
+}
+
+});
+
+initialize();
 
 })();
 </script>
