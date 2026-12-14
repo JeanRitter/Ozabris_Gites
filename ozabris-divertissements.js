@@ -2,17 +2,89 @@
 (function () {
   "use strict";
 
+  // Ô'Zabris - Divertissements V3.1
+
   if (document.getElementById("ozabris-tv-bar")) return;
 
   const apps = [
-    { name: "Netflix", icon: "🔴" },
-    { name: "Orange TV", icon: "📺" },
-    { name: "Prime Video", icon: "🎬" },
-    { name: "YouTube", icon: "▶️" }
+    {
+      name: "Netflix",
+      icon: "🔴",
+      package: "com.netflix.ninja",
+      component: "com.netflix.ninja/.MainActivity"
+    },
+    {
+      name: "Orange TV",
+      icon: "📺",
+      package: "com.orange.owtv.tv",
+      component: "com.orange.owtv.tv/com.orange.otvp.SplashScreen"
+    },
+    {
+      name: "Prime Video",
+      icon: "🎬",
+      package: "com.amazon.amazonvideo.livingroom"
+    },
+    {
+      name: "YouTube",
+      icon: "▶️",
+      package: "com.google.android.youtube.tv"
+    },
+    {
+      name: "ONYX",
+      icon: "💎",
+      package: "com.streamfr.app"
+    }
   ];
 
+  // LANCEMENT DIRECT DES APPLICATIONS
+
+  function launchApp(app) {
+
+    if (!/Android/i.test(navigator.userAgent)) {
+      alert(
+        app.name +
+        " est disponible sur la télévision du cottage."
+      );
+      return;
+    }
+
+    let intent =
+      "intent:#Intent;" +
+      "action=android.intent.action.MAIN;" +
+      "category=android.intent.category.LEANBACK_LAUNCHER;" +
+      "package=" + app.package + ";";
+
+    if (app.component) {
+      intent += "component=" + app.component + ";";
+    }
+
+    intent +=
+      "launchFlags=0x10000000;" +
+      "end";
+
+    window.location.href = intent;
+  }
+
+  // Fonction utilisable depuis les autres pages
+
+  window.ozabrisLaunchApp = function (name) {
+
+    const app = apps.find(function (item) {
+      return item.name.toLowerCase() ===
+        String(name).toLowerCase();
+    });
+
+    if (app) {
+      launchApp(app);
+    }
+  };
+
+  // STYLE DE LA BARRE PERMANENTE
+
   const style = document.createElement("style");
+
   style.textContent = `
+
     #ozabris-tv-bar {
       position: fixed;
       bottom: 0;
@@ -21,9 +93,9 @@
       z-index: 9000;
       background: #12263a;
       border-top: 2px solid #c5a880;
-      padding: 10px max(10px, env(safe-area-inset-right))
-               calc(10px + env(safe-area-inset-bottom))
-               max(10px, env(safe-area-inset-left));
+      padding: 10px;
+      padding-bottom:
+        calc(10px + env(safe-area-inset-bottom));
       box-shadow: 0 -5px 25px #0004;
     }
 
@@ -33,29 +105,47 @@
       font-size: 13px;
       margin-bottom: 8px;
       font-weight: bold;
+      letter-spacing: 1px;
     }
 
     #ozabris-tv-bar .tv-apps {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(5, minmax(0, 1fr));
       gap: 8px;
-      max-width: 850px;
+      max-width: 1050px;
       margin: auto;
     }
 
     #ozabris-tv-bar button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       min-width: 0;
-      min-height: 52px;
+      min-height: 55px;
+      padding: 8px;
       border: 1px solid #c5a880;
       border-radius: 12px;
       background: #ffffff18;
       color: white;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+      transition:
+        background .15s,
+        transform .15s;
     }
 
-    #ozabris-tv-bar button:focus-visible {
+    #ozabris-tv-bar .app-icon {
+      font-size: 23px;
+    }
+
+    #ozabris-tv-bar .app-name {
+      text-align: center;
+    }
+
+    #ozabris-tv-bar button:focus {
       outline: 4px solid #ffce55;
       outline-offset: 2px;
       background: #c5a880;
@@ -68,73 +158,186 @@
       color: #12263a;
     }
 
+    #ozabris-tv-bar button[data-app="Netflix"] {
+      background-color: #85151d;
+    }
+
+    #ozabris-tv-bar button[data-app="Orange TV"] {
+      background-color: #a64e08;
+    }
+
+    #ozabris-tv-bar button[data-app="Prime Video"] {
+      background-color: #075b99;
+    }
+
+    #ozabris-tv-bar button[data-app="YouTube"] {
+      background-color: #9c1515;
+    }
+
+    #ozabris-tv-bar button[data-app="ONYX"] {
+      background-color: #171717;
+      color: #e9c779;
+    }
+
+    #ozabris-tv-bar button[data-app]:focus {
+      background: #c5a880;
+      color: #12263a;
+    }
+
     body {
-      padding-bottom: 120px !important;
+      padding-bottom: 125px !important;
+    }
+
+    html {
+      scroll-padding-bottom: 125px;
     }
 
     @media (max-width: 600px) {
+
       #ozabris-tv-bar {
         padding-top: 8px;
       }
 
-      #ozabris-tv-bar button {
-        min-height: 48px;
+      #ozabris-tv-bar .tv-title {
         font-size: 11px;
+      }
+
+      #ozabris-tv-bar button {
+        flex-direction: column;
+        gap: 4px;
+        min-height: 55px;
+        font-size: 10px;
         padding: 6px 2px;
+      }
+
+      #ozabris-tv-bar .app-icon {
+        font-size: 19px;
       }
 
       #ozabris-tv-bar .tv-apps {
         gap: 5px;
       }
     }
+
   `;
+
   document.head.appendChild(style);
 
+  // CRÉATION DE LA BARRE
+
   const bar = document.createElement("nav");
+
   bar.id = "ozabris-tv-bar";
-  bar.setAttribute("aria-label", "Divertissements");
+
+  bar.setAttribute(
+    "aria-label",
+    "Divertissements"
+  );
 
   const title = document.createElement("div");
+
   title.className = "tv-title";
   title.textContent = "📺 VOS DIVERTISSEMENTS";
 
   const grid = document.createElement("div");
+
   grid.className = "tv-apps";
 
-  apps.forEach(app => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = app.icon + " " + app.name;
-    button.setAttribute("aria-label", "Ouvrir " + app.name);
+  // CRÉATION DES CINQ BOUTONS
 
-    button.addEventListener("click", () => {
-      if (/Android/i.test(navigator.userAgent)) {
-        window.location.href = "fully://launcher";
-      } else {
-        alert("Applications disponibles sur la télévision Android.");
-      }
+  apps.forEach(function (app) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.dataset.app = app.name;
+
+    button.setAttribute(
+      "aria-label",
+      "Ouvrir " + app.name
+    );
+
+    const icon = document.createElement("span");
+
+    icon.className = "app-icon";
+    icon.textContent = app.icon;
+
+    const name = document.createElement("span");
+
+    name.className = "app-name";
+    name.textContent = app.name;
+
+    button.appendChild(icon);
+    button.appendChild(name);
+
+    button.addEventListener("click", function () {
+      launchApp(app);
     });
 
     grid.appendChild(button);
+
   });
 
   bar.appendChild(title);
   bar.appendChild(grid);
+
   document.body.appendChild(bar);
 
-  grid.addEventListener("keydown", event => {
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  // NAVIGATION AVEC LA TÉLÉCOMMANDE
 
-    event.preventDefault();
-    event.stopPropagation();
+  grid.addEventListener("keydown", function (event) {
 
-    const buttons = Array.from(grid.querySelectorAll("button"));
-    const index = buttons.indexOf(document.activeElement);
-    const direction = event.key === "ArrowRight" ? 1 : -1;
-    const next = index < 0 ? 0 :
-      (index + direction + buttons.length) % buttons.length;
+    const key = event.key;
 
-    buttons[next].focus();
+    const buttons = Array.from(
+      grid.querySelectorAll("button")
+    );
+
+    const index = buttons.indexOf(
+      document.activeElement
+    );
+
+    if (
+      key === "ArrowLeft" ||
+      key === "ArrowRight"
+    ) {
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const direction =
+        key === "ArrowRight" ? 1 : -1;
+
+      const next = index < 0
+        ? 0
+        : (
+          index +
+          direction +
+          buttons.length
+        ) % buttons.length;
+
+      buttons[next].focus();
+
+      return;
+    }
+
+    if (
+      key === "Enter" ||
+      key === " " ||
+      key === "Select" ||
+      key === "OK" ||
+      event.keyCode === 23
+    ) {
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (index >= 0) {
+        buttons[index].click();
+      }
+
+    }
+
   });
-})();
 
+})();
