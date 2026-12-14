@@ -223,6 +223,7 @@ html.tv{
   font-size:14px;
 }
 
+/* SOMMAIRE */
 .sommaire{
   max-width:980px;
   margin:17px auto 0;
@@ -335,34 +336,6 @@ section{
   text-align:center;
 }
 .dark h2{font:36px Georgia,serif}
-.apps{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-.apps button{
-  min-height:120px;
-  background:#ffffff16;
-  color:white;
-  border:1px solid #e9d8b96e;
-  border-radius:12px;
-  font-weight:bold;
-  font-size:21px;
-}
-.apps button small{
-  display:block;
-  font-size:12px;
-  font-weight:normal;
-  margin-top:9px;
-}
-.launch{
-  margin:20px auto;
-  background:var(--gold);
-  border:0;
-  border-radius:10px;
-  padding:14px;
-  font-weight:bold;
-}
 .back{
   display:block;
   width:max-content;
@@ -532,13 +505,55 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <nav class="sommaire" id="sommaire">
 <h2 data-i18n="explore">Explorez votre séjour</h2>
 <div class="menu">
-<a href="#meteo"><span>🌤️</span><div><b data-i18n="menuWeather">Météo et séjour</b><small data-i18n="menuWeatherSub">Aujourd'hui à La Réunion</small></div></a>
-<a href="#decouvrir"><span>🏡</span><div><b data-i18n="menuDiscover">Tout à portée de main</b><small data-i18n="menuDiscoverSub">Votre hébergement</small></div></a>
-<a class="guide-link" href="guide.html"><span>📖</span><div><b data-i18n="menuGuide">Guide du gîte</b><small data-i18n="menuGuideSub">Wi-Fi et équipements</small></div></a>
-<a class="conseils-link" href="conseils.html"><span>🌴</span><div><b data-i18n="menuAdvice">Nos conseils</b><small data-i18n="menuAdviceSub">Bonnes adresses</small></div></a>
-<a href="#divertissements"><span>📺</span><div><b data-i18n="menuApps">Divertissements</b><small data-i18n="menuAppsSub">Applications TV</small></div></a>
-<a href="#pratique"><span>ℹ️</span><div><b data-i18n="menuPractical">Infos pratiques</b><small data-i18n="menuPracticalSub">Les essentiels</small></div></a>
-<a href="#qr-codes"><span>📱</span><div><b>QR codes</b><small data-i18n="menuQrSub">Votre guide sur mobile</small></div></a>
+
+<a href="#meteo">
+<span>🌤️</span>
+<div>
+<b data-i18n="menuWeather">Météo et séjour</b>
+<small data-i18n="menuWeatherSub">Aujourd'hui à La Réunion</small>
+</div>
+</a>
+
+<a href="#decouvrir">
+<span>🏡</span>
+<div>
+<b data-i18n="menuDiscover">Tout à portée de main</b>
+<small data-i18n="menuDiscoverSub">Votre hébergement</small>
+</div>
+</a>
+
+<a class="guide-link" href="guide.html">
+<span>📖</span>
+<div>
+<b data-i18n="menuGuide">Guide du gîte</b>
+<small data-i18n="menuGuideSub">Wi-Fi et équipements</small>
+</div>
+</a>
+
+<a class="conseils-link" href="conseils.html">
+<span>🌴</span>
+<div>
+<b data-i18n="menuAdvice">Nos conseils</b>
+<small data-i18n="menuAdviceSub">Bonnes adresses</small>
+</div>
+</a>
+
+<a href="#pratique">
+<span>ℹ️</span>
+<div>
+<b data-i18n="menuPractical">Infos pratiques</b>
+<small data-i18n="menuPracticalSub">Les essentiels</small>
+</div>
+</a>
+
+<a href="#qr-codes">
+<span>📱</span>
+<div>
+<b>QR codes</b>
+<small data-i18n="menuQrSub">Votre guide sur mobile</small>
+</div>
+</a>
+
 </div>
 </nav>
 </div>
@@ -554,6 +569,7 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 </div>
 
 <main>
+
 <section id="meteo">
 <div class="grid">
 <article class="panel">
@@ -561,18 +577,21 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <h2 id="date">—</h2>
 <p id="time">—</p>
 </article>
+
 <article class="panel">
 <div data-i18n="weatherHeading">🌤️ Météo · Saint-Paul</div>
 <h2 id="temperature">—</h2>
 <p id="weather">Chargement de la météo…</p>
 <p id="weatherDetails"></p>
 </article>
+
 <article class="panel">
 <div data-i18n="yourStay">Votre séjour</div>
 <h2 id="giteName">Les Ozabris</h2>
 <p id="stayText">Profitez pleinement de votre séjour.</p>
 </article>
 </div>
+
 <a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
 </section>
 
@@ -604,24 +623,9 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 </div>
 </a>
 </div>
-<a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
-</section>
 
-<section id="divertissements" class="dark">
-<small data-i18n="appsSmall">VOTRE ESPACE DÉTENTE</small>
-<h2 data-i18n="appsTitle">Vos divertissements</h2>
-<p data-i18n="appsText">Profitez de vos programmes préférés.</p>
-<div class="apps">
-<button data-app="Netflix">🔴 Netflix<small data-i18n="personalAccount">Compte personnel</small></button>
-<button data-app="Orange TV">📺 Orange TV<small data-i18n="tvChannels">Chaînes de télévision</small></button>
-<button data-app="Prime Video">🎬 Prime Video<small data-i18n="personalAccount">Compte personnel</small></button>
-<button data-app="YouTube">▶️ YouTube<small data-i18n="videos">Vidéos et découvertes</small></button>
-</div>
-<button class="launch" id="launcher" type="button" data-i18n="launch">📺 Ouvrir toutes les applications</button>
-<p id="appStatus" role="status"></p>
-<p data-i18n="logoutApps">Utilisez vos comptes personnels et déconnectez-vous avant votre départ.</p>
-</section>
 <a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
+</section>
 
 <section id="pratique">
 <div class="heading">
@@ -629,43 +633,73 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <h2 data-i18n="practicalTitle">Pour un séjour sans souci</h2>
 <p data-i18n="practicalText">Les informations pratiques à tout moment.</p>
 </div>
+
 <div class="grid">
+
 <article class="panel">
 <h2>📶 Wi-Fi</h2>
 <p data-i18n="wifiText">Les informations de connexion sont dans le guide.</p>
 <a class="guide-link" href="guide.html" data-i18n="seeGuide">Voir le guide →</a>
 </article>
+
 <article class="panel">
 <h2 data-i18n="lifeTitle">🏡 Vie dans le gîte</h2>
 <p data-i18n="lifeText">Équipements, consignes et bonnes pratiques.</p>
 <a class="guide-link" href="guide.html" data-i18n="seeInfo">Voir les informations →</a>
 </article>
+
 <article class="panel">
 <h2 data-i18n="wasteTitle">♻️ Tri des déchets</h2>
 <p data-i18n="wasteText">Les consignes pour protéger notre île.</p>
 <a id="triLink" href="#" data-i18n="seeRules">Voir les consignes →</a>
 </article>
+
 <article class="panel">
 <h2 data-i18n="islandTitle">🌋 Découvrir l'île</h2>
 <p data-i18n="islandText">Nos idées de sorties et découvertes.</p>
 <a class="conseils-link" href="conseils.html" data-i18n="seeAdvice">Nos recommandations →</a>
 </article>
+
 </div>
+
 <a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
 </section>
 
 <section id="qr-codes" class="dark">
 <h2 data-i18n="qrTitle">Emportez votre guide avec vous</h2>
 <p data-i18n="qrText">Scannez ces QR codes avec votre téléphone.</p>
+
 <div class="qrgrid">
-<div class="qrbox"><h3 data-i18n="qrHome">Accueil</h3><div id="qrHome"></div></div>
-<div class="qrbox"><h3 data-i18n="menuGuide">Guide du gîte</h3><div id="qrGuide"></div></div>
-<div class="qrbox"><h3 data-i18n="menuAdvice">Nos conseils</h3><div id="qrConseils"></div></div>
-<div class="qrbox"><h3>Sanibroyeur</h3><div id="qrSanibroyeur"></div></div>
-<div class="qrbox"><h3 data-i18n="qrWaste">Tri des déchets</h3><div id="qrTri"></div></div>
+<div class="qrbox">
+<h3 data-i18n="qrHome">Accueil</h3>
+<div id="qrHome"></div>
 </div>
+
+<div class="qrbox">
+<h3 data-i18n="menuGuide">Guide du gîte</h3>
+<div id="qrGuide"></div>
+</div>
+
+<div class="qrbox">
+<h3 data-i18n="menuAdvice">Nos conseils</h3>
+<div id="qrConseils"></div>
+</div>
+
+<div class="qrbox">
+<h3>Sanibroyeur</h3>
+<div id="qrSanibroyeur"></div>
+</div>
+
+<div class="qrbox">
+<h3 data-i18n="qrWaste">Tri des déchets</h3>
+<div id="qrTri"></div>
+</div>
+</div>
+
 </section>
+
 <a class="back" href="#sommaire" data-i18n="back">↑ Retour au sommaire</a>
+
 </main>
 
 <footer>
@@ -675,7 +709,7 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-<!-- BARRE PERMANENTE DE DIVERTISSEMENTS -->
+<!-- BARRE PERMANENTE DE DIVERTISSEMENTS V3.2 -->
 <script src="ozabris-divertissements.js"></script>
 
 <script>
@@ -683,7 +717,7 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 'use strict';
 
 /*
- LES OZABRIS - ACCUEIL V3
+ LES OZABRIS - ACCUEIL V3.3
  14 DECEMBRE 2026
 
  API V2.1
@@ -691,6 +725,11 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
  Accueil general hors reservation.
  QR mobile permanent.
  Aucun PIN dans la page.
+
+ Barre permanente V3.2.
+ Cinq applications en lancement direct.
+ Suppression de la rubrique en double.
+ Suppression de l'ancien lanceur.
 */
 
 const $=id=>document.getElementById(id);
@@ -743,8 +782,6 @@ menuGuide:'Guide du gîte',
 menuGuideSub:'Wi-Fi et équipements',
 menuAdvice:'Nos conseils',
 menuAdviceSub:'Bonnes adresses',
-menuApps:'Divertissements',
-menuAppsSub:'Applications TV',
 menuPractical:'Infos pratiques',
 menuPracticalSub:'Les essentiels',
 menuQrSub:'Votre guide sur mobile',
@@ -767,14 +804,6 @@ featureAdviceSmall:'NOS COUPS DE CŒUR',
 featureAdviceTitle:'Les bonnes adresses',
 featureAdviceText:'Plages, paysages, commerces et balades.',
 featureAdviceOpen:'Explorer nos conseils →',
-appsSmall:'VOTRE ESPACE DÉTENTE',
-appsTitle:'Vos divertissements',
-appsText:'Profitez de vos programmes préférés.',
-personalAccount:'Compte personnel',
-tvChannels:'Chaînes de télévision',
-videos:'Vidéos et découvertes',
-launch:'📺 Ouvrir toutes les applications',
-logoutApps:'Utilisez vos comptes personnels et déconnectez-vous avant votre départ.',
 practicalSmall:'LES ESSENTIELS',
 practicalTitle:'Pour un séjour sans souci',
 practicalText:'Les informations pratiques à tout moment.',
@@ -801,8 +830,6 @@ cloud:'Ciel variable',
 humidity:'Humidité',
 wind:'Vent',
 weatherError:'Météo momentanément indisponible',
-androidOnly:'Cette fonction est destinée à la télévision Android.',
-opening:'Ouverture du lanceur d’applications…',
 noticeTitle:'🌺 Nouveau conseil de Jean !',
 noticePlural:'🌺 Nouvelles recommandations !',
 noticeMessage:'Découvrez nos nouvelles recommandations :'
@@ -827,8 +854,6 @@ menuGuide:'Cottage guide',
 menuGuideSub:'Wi-Fi and facilities',
 menuAdvice:'Our recommendations',
 menuAdviceSub:'Favourite places',
-menuApps:'Entertainment',
-menuAppsSub:'TV applications',
 menuPractical:'Practical information',
 menuPracticalSub:'The essentials',
 menuQrSub:'Your mobile guide',
@@ -851,14 +876,6 @@ featureAdviceSmall:'OUR FAVOURITES',
 featureAdviceTitle:'Local recommendations',
 featureAdviceText:'Beaches, scenery, shops and walks.',
 featureAdviceOpen:'Explore our recommendations →',
-appsSmall:'YOUR RELAXATION SPACE',
-appsTitle:'Entertainment',
-appsText:'Enjoy your favourite programmes.',
-personalAccount:'Personal account',
-tvChannels:'Television channels',
-videos:'Videos and discoveries',
-launch:'📺 Open all applications',
-logoutApps:'Use your personal accounts and sign out before departure.',
 practicalSmall:'THE ESSENTIALS',
 practicalTitle:'Enjoy a carefree stay',
 practicalText:'Useful information at any time.',
@@ -885,8 +902,6 @@ cloud:'Partly cloudy',
 humidity:'Humidity',
 wind:'Wind',
 weatherError:'Weather temporarily unavailable',
-androidOnly:'This feature is intended for Android TV.',
-opening:'Opening applications…',
 noticeTitle:'🌺 A new recommendation from Jean!',
 noticePlural:'🌺 New recommendations!',
 noticeMessage:'Discover our new recommendations:'
@@ -911,8 +926,6 @@ menuGuide:'Hausinformationen',
 menuGuideSub:'WLAN und Ausstattung',
 menuAdvice:'Unsere Empfehlungen',
 menuAdviceSub:'Unsere Lieblingsorte',
-menuApps:'Unterhaltung',
-menuAppsSub:'TV-Anwendungen',
 menuPractical:'Praktische Informationen',
 menuPracticalSub:'Das Wichtigste',
 menuQrSub:'Ihr mobiler Reiseführer',
@@ -935,14 +948,6 @@ featureAdviceSmall:'UNSERE LIEBLINGSORTE',
 featureAdviceTitle:'Unsere Empfehlungen',
 featureAdviceText:'Strände, Landschaften, Geschäfte und Wanderungen.',
 featureAdviceOpen:'Empfehlungen entdecken →',
-appsSmall:'IHR ENTSPANNUNGSBEREICH',
-appsTitle:'Unterhaltung',
-appsText:'Genießen Sie Ihre Lieblingssendungen.',
-personalAccount:'Persönliches Konto',
-tvChannels:'Fernsehsender',
-videos:'Videos und Entdeckungen',
-launch:'📺 Alle Anwendungen öffnen',
-logoutApps:'Nutzen Sie Ihre persönlichen Konten und melden Sie sich vor der Abreise ab.',
 practicalSmall:'DAS WICHTIGSTE',
 practicalTitle:'Ein sorgenfreier Aufenthalt',
 practicalText:'Praktische Informationen jederzeit.',
@@ -969,8 +974,6 @@ cloud:'Teilweise bewölkt',
 humidity:'Luftfeuchtigkeit',
 wind:'Wind',
 weatherError:'Wetter vorübergehend nicht verfügbar',
-androidOnly:'Diese Funktion ist für Android TV vorgesehen.',
-opening:'Anwendungen werden geöffnet…',
 noticeTitle:'🌺 Eine neue Empfehlung von Jean!',
 noticePlural:'🌺 Neue Empfehlungen!',
 noticeMessage:'Entdecken Sie unsere neuen Empfehlungen:'
@@ -1207,7 +1210,7 @@ setText('weather',t('weatherError'));
 }
 }
 
-/* ACCUEIL PERSONNALISE V3 */
+/* ACCUEIL PERSONNALISE */
 
 function extractFirstNames(guest){
 const raw=String(guest.prenom||'').trim();
@@ -1401,25 +1404,7 @@ guestBusy=false;
 }
 }
 
-/* APPLICATIONS TV */
-
-function launcher(){
-if(!/Android/i.test(navigator.userAgent)){
-setText('appStatus',t('androidOnly'));
-return;
-}
-setText('appStatus',t('opening'));
-location.href='fully://launcher';
-}
-
-function apps(){
-document.querySelectorAll('[data-app]').forEach(b=>{
-b.addEventListener('click',launcher);
-});
-$('launcher').addEventListener('click',launcher);
-}
-
-/* NOTIFICATIONS DES RECOMMANDATIONS V3 */
+/* NOTIFICATIONS DES RECOMMANDATIONS */
 
 const stateKey='ozabris_etats_conseils_v3_'+gite;
 const noticeKey='ozabris_notification_v3_'+gite;
@@ -1609,7 +1594,7 @@ adviceBusy=false;
 }
 
 /* NAVIGATION TELECOMMANDE
-   AVEC BARRE PERMANENTE */
+   AVEC BARRE PERMANENTE V3.2 */
 
 function tvKeys(){
 
@@ -1683,6 +1668,7 @@ notice.hidden?currentZone:notice
 }
 
 function firstControl(){
+
 if(!notice.hidden){
 return $('notificationLink');
 }
@@ -1696,13 +1682,8 @@ return visible(lastMenu)
 ?lastMenu:menu.querySelector('a');
 }
 
-if(currentZone.id==='divertissements'){
-return document.querySelector(
-'[data-app="Orange TV"]'
-);
-}
-
 return zoneControls(currentZone)[0];
+
 }
 
 function returnMenu(){
@@ -1728,17 +1709,8 @@ block:'start',
 behavior:'auto'
 });
 
-if(target.id==='divertissements'){
-
-focusOn(
-document.querySelector('[data-app="Orange TV"]')
-);
-
-}else{
-
 focusOn(zoneControls(target)[0]);
 
-}
 }
 
 /* ACCES A LA BARRE PERMANENTE */
@@ -2172,7 +2144,6 @@ startPhotos();
 translatePage();
 clock();
 weather();
-apps();
 tvKeys();
 
 $('closeNotice').addEventListener(
