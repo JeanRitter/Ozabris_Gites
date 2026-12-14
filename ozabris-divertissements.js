@@ -2,7 +2,9 @@
 (function () {
   "use strict";
 
-  // Ô'Zabris - Divertissements V3.1
+  // Ô'Zabris - Divertissements V3.2
+  // Lancement direct via Fully Kiosk PLUS
+  // Correction du conflit avec index.html
 
   if (document.getElementById("ozabris-tv-bar")) return;
 
@@ -11,72 +13,95 @@
       name: "Netflix",
       icon: "🔴",
       package: "com.netflix.ninja",
-      component: "com.netflix.ninja/.MainActivity"
+      color: "#85151d"
     },
     {
       name: "Orange TV",
       icon: "📺",
       package: "com.orange.owtv.tv",
-      component: "com.orange.owtv.tv/com.orange.otvp.SplashScreen"
+      color: "#a64e08"
     },
     {
       name: "Prime Video",
       icon: "🎬",
-      package: "com.amazon.amazonvideo.livingroom"
+      package: "com.amazon.amazonvideo.livingroom",
+      color: "#075b99"
     },
     {
       name: "YouTube",
       icon: "▶️",
-      package: "com.google.android.youtube.tv"
+      package: "com.google.android.youtube.tv",
+      color: "#9c1515"
     },
     {
       name: "ONYX",
       icon: "💎",
-      package: "com.streamfr.app"
+      package: "com.streamfr.app",
+      color: "#171717"
     }
   ];
 
-  // LANCEMENT DIRECT DES APPLICATIONS
+  // LANCEMENT DIRECT VIA FULLY KIOSK
 
   function launchApp(app) {
 
-    if (!/Android/i.test(navigator.userAgent)) {
+    try {
+
+      if (
+        typeof fully !== "undefined" &&
+        typeof fully.startApplication === "function"
+      ) {
+
+        fully.startApplication(app.package);
+
+        return;
+
+      }
+
+      if (!/Android/i.test(navigator.userAgent)) {
+
+        alert(
+          app.name +
+          " est disponible sur la télévision du cottage."
+        );
+
+        return;
+
+      }
+
       alert(
-        app.name +
-        " est disponible sur la télévision du cottage."
+        "Interface Fully Kiosk indisponible.\n\n" +
+        "Vérifiez Enable JavaScript Interface (PLUS)."
       );
-      return;
+
+    } catch (error) {
+
+      alert(
+        "Impossible de lancer " +
+        app.name +
+        "\n\n" +
+        String(error)
+      );
+
     }
 
-    let intent =
-      "intent:#Intent;" +
-      "action=android.intent.action.MAIN;" +
-      "category=android.intent.category.LEANBACK_LAUNCHER;" +
-      "package=" + app.package + ";";
-
-    if (app.component) {
-      intent += "component=" + app.component + ";";
-    }
-
-    intent +=
-      "launchFlags=0x10000000;" +
-      "end";
-
-    window.location.href = intent;
   }
 
-  // Fonction utilisable depuis les autres pages
+  // FONCTION UTILISABLE DEPUIS LES AUTRES PAGES
 
   window.ozabrisLaunchApp = function (name) {
 
     const app = apps.find(function (item) {
+
       return item.name.toLowerCase() ===
         String(name).toLowerCase();
+
     });
 
     if (app) {
       launchApp(app);
     }
+
   };
 
   // STYLE DE LA BARRE PERMANENTE
@@ -127,7 +152,7 @@
       padding: 8px;
       border: 1px solid #c5a880;
       border-radius: 12px;
-      background: #ffffff18;
+      background: var(--app-color, #ffffff18);
       color: white;
       font-size: 15px;
       font-weight: bold;
@@ -145,41 +170,19 @@
       text-align: center;
     }
 
+    #ozabris-tv-bar button[data-tv-app="ONYX"] {
+      color: #e9c779;
+    }
+
     #ozabris-tv-bar button:focus {
-      outline: 4px solid #ffce55;
+      outline: 4px solid #ffce55 !important;
       outline-offset: 2px;
-      background: #c5a880;
-      color: #12263a;
+      background: #c5a880 !important;
+      color: #12263a !important;
       transform: scale(1.04);
     }
 
     #ozabris-tv-bar button:active {
-      background: #c5a880;
-      color: #12263a;
-    }
-
-    #ozabris-tv-bar button[data-app="Netflix"] {
-      background-color: #85151d;
-    }
-
-    #ozabris-tv-bar button[data-app="Orange TV"] {
-      background-color: #a64e08;
-    }
-
-    #ozabris-tv-bar button[data-app="Prime Video"] {
-      background-color: #075b99;
-    }
-
-    #ozabris-tv-bar button[data-app="YouTube"] {
-      background-color: #9c1515;
-    }
-
-    #ozabris-tv-bar button[data-app="ONYX"] {
-      background-color: #171717;
-      color: #e9c779;
-    }
-
-    #ozabris-tv-bar button[data-app]:focus {
       background: #c5a880;
       color: #12263a;
     }
@@ -217,13 +220,14 @@
       #ozabris-tv-bar .tv-apps {
         gap: 5px;
       }
+
     }
 
   `;
 
   document.head.appendChild(style);
 
-  // CRÉATION DE LA BARRE
+  // CREATION DE LA BARRE
 
   const bar = document.createElement("nav");
 
@@ -243,14 +247,25 @@
 
   grid.className = "tv-apps";
 
-  // CRÉATION DES CINQ BOUTONS
+  // CREATION DES CINQ BOUTONS
 
   apps.forEach(function (app) {
 
     const button = document.createElement("button");
 
     button.type = "button";
-    button.dataset.app = app.name;
+
+    // IMPORTANT :
+    // Ne pas utiliser data-app.
+    // Cet attribut est utilisé par index.html
+    // pour ouvrir le lanceur général.
+
+    button.dataset.tvApp = app.name;
+
+    button.style.setProperty(
+      "--app-color",
+      app.color
+    );
 
     button.setAttribute(
       "aria-label",
@@ -270,8 +285,14 @@
     button.appendChild(icon);
     button.appendChild(name);
 
-    button.addEventListener("click", function () {
+    button.addEventListener("click", function (event) {
+
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+
       launchApp(app);
+
     });
 
     grid.appendChild(button);
@@ -283,7 +304,7 @@
 
   document.body.appendChild(bar);
 
-  // NAVIGATION AVEC LA TÉLÉCOMMANDE
+  // NAVIGATION AVEC LA TELECOMMANDE
 
   grid.addEventListener("keydown", function (event) {
 
@@ -319,6 +340,7 @@
       buttons[next].focus();
 
       return;
+
     }
 
     if (
@@ -332,6 +354,8 @@
       event.preventDefault();
       event.stopPropagation();
 
+      if (event.repeat) return;
+
       if (index >= 0) {
         buttons[index].click();
       }
@@ -339,5 +363,9 @@
     }
 
   });
+
+  console.log(
+    "Ô'Zabris - Divertissements V3.2 chargé"
+  );
 
 })();
