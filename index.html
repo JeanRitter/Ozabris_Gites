@@ -276,7 +276,7 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <script>
 (function(){
 'use strict';
-/* LES OZABRIS - ACCUEIL V3.5 - 19 DECEMBRE 2026
+/* LES OZABRIS - ACCUEIL V3.5.1 - 20 DECEMBRE 2026
    API V2.4, accueil V3.3, barre permanente V3.2.
    La cle TV est configuree localement sur la TV, jamais dans le code ni l'URL.
 */
@@ -545,7 +545,7 @@ function renderLighting(){
 function renderLightingQR(){
  const lang=LIGHT_QR_IMAGES[language]?language:'fr';
  const url=LIGHT_QR_BASE+'&lang='+lang+'#eclairage';
- const box=$('lightQr');box.replaceChildren();
+ const box=$('lightQr');box.textContent='';
  const a=document.createElement('a');a.href=url;
  const img=document.createElement('img');img.src=LIGHT_QR_IMAGES[lang];
  img.alt=t('lightPhone');img.width=200;img.height=200;
@@ -561,7 +561,13 @@ function syncLighting(){
   $('eclairage').hidden=!paired;
   $('lightQrPanel').hidden=!(paired&&currentGuest);
   if(paired&&currentGuest&&lastQrLanguage!==language){
-   renderLightingQR();lastQrLanguage=language;
+   try{
+    renderLightingQR();lastQrLanguage=language;
+   }catch(error){
+    // Une erreur d'affichage du QR ne doit jamais effacer un sejour valide.
+    console.warn('QR eclairage indisponible',error);
+    $('lightQrPanel').hidden=true;
+   }
   }
  }
  renderLighting();
