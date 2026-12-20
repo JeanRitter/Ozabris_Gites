@@ -57,7 +57,7 @@ a:focus-visible {
       rgba(10,26,42,.70),
       rgba(10,26,42,.35)
     ),
-    url("images/ansedescascade.jpeg")
+    url("images/fond/ansedescascade.jpeg")
       center / cover;
   border-bottom: 5px solid var(--gold);
 }
@@ -552,58 +552,6 @@ footer {
   margin-top: 18px;
 }
 
-/* ADMIN */
-
-.admin-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: rgba(8,20,32,.94);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.admin-modal.open { display: flex; }
-
-.admin-box {
-  background: white;
-  width: min(420px,100%);
-  padding: 28px;
-  border-radius: 18px;
-  text-align: center;
-  border: 2px solid var(--gold);
-}
-
-.admin-box h2 {
-  font-family: Georgia, serif;
-  color: var(--navy);
-}
-
-.admin-box input {
-  width: 100%;
-  padding: 14px;
-  font-size: 22px;
-  letter-spacing: 4px;
-  text-align: center;
-  border-radius: 10px;
-  border: 2px solid #d5d5d5;
-  margin: 14px 0;
-}
-
-.admin-error {
-  color: #ae3535;
-  min-height: 22px;
-  font-size: 14px;
-}
-
-.admin-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
 /* ÉCRANS */
 
 @media (min-width: 1300px) {
@@ -650,6 +598,40 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* GUIDE V3.6 — harmonie avec l'accueil et QR Wi-Fi. */
+html{scroll-padding-top:12px;scroll-padding-bottom:20px}
+.hero{border-bottom:1px solid var(--gold);background-color:var(--navy)}
+.hero-inner{padding:18px 22px 24px}
+.hero-content{max-width:980px;margin:12px auto 0;padding:16px 21px;text-align:center;background:#0b203be0;border:1px solid #e9d8b98c;border-radius:19px}
+.hero h1{font-size:clamp(28px,3.8vw,48px);margin:7px 0;line-height:1.15}
+.hero h1 br{display:none}.hero h1 em:before{content:' '}.hero-description{font-size:16px;margin:8px auto;line-height:1.45}
+.hero .eyebrow{font-size:11px;margin-bottom:6px;letter-spacing:1.6px}.brand img{width:72px;height:72px}
+main{max-width:1250px;padding:20px 18px 50px}
+.wifi-section{margin:0 0 22px;scroll-margin-top:12px}
+.wifi-card{background:var(--navy);color:white;border:1px solid var(--gold);border-radius:20px}
+.wifi-card .card-body{padding:24px}.wifi-card h3{color:white;font-size:32px;margin:0 0 8px}
+.wifi-card .card-body p{color:#e9d8b9;margin:0 0 16px;flex:none;line-height:1.45}
+.wifi-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.wifi-row{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#ffffff12;color:white;border:1px solid #e9d8b98c;border-radius:14px;padding:16px;gap:12px;min-width:0}
+.wifi-row>div{min-width:0;width:100%}.wifi-network{color:#ffe0a0;font-size:19px;line-height:1.2}.wifi-password{color:white;font-size:15px;margin-top:8px}.wifi-row button{margin-top:12px}
+.wifi-qr{display:block;width:152px;height:152px;max-width:100%;object-fit:contain;flex:0 0 auto;background:white;border-radius:5px;image-rendering:pixelated}
+.wifi-nav{justify-content:center}.wifi-nav .action-button:not(.gold){background:#ffffff16;border:1px solid var(--gold)}
+.live-strip{margin-top:0;gap:12px}.live-card{border-radius:16px;padding:18px}.section{margin-top:30px}
+.qr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qr-holder{padding:7px;background:white}
+/* TV: no copy action (scan or read instead), avoid permanent bar overlap. */
+html.tv{scroll-behavior:auto!important;scroll-padding-bottom:var(--guide-bar-space,125px)}
+.tv body{padding-bottom:var(--guide-bar-space,125px)}
+.tv .hero-inner{padding:10px 18px 14px}.tv .brand img{width:54px;height:54px}.tv .brand-title{font-size:25px}
+.tv .hero-content{padding:10px;margin-top:10px}.tv .hero h1{font-size:clamp(26px,3vw,40px)}.tv .hero-description{font-size:14px;margin:6px auto}.tv .hero .eyebrow{display:none}
+.tv main{padding-top:12px}.tv .wifi-card .card-body{padding:16px}.tv .wifi-card h3{font-size:27px}.tv .wifi-card .card-body p{font-size:16px;margin-bottom:12px}
+.tv .wifi-row{padding:12px;gap:9px}.tv .wifi-nav{margin-top:0}.tv .wifi-row button{display:none}.tv .wifi-list{margin-bottom:12px}
+.tv a:focus,.tv button:focus{outline:5px solid #ffcb56!important;outline-offset:3px;background:#c5a880!important;color:#12263a!important;box-shadow:0 0 18px #ffcb5680!important}
+.tv .overlay{z-index:10001;padding-bottom:var(--guide-bar-space,125px)}.tv .overlay-card{max-height:calc(100vh - var(--guide-bar-space,125px) - 25px)}
+@media(min-width:1120px){.wifi-row{flex-direction:row;text-align:left;justify-content:space-between}.wifi-row>div{width:auto;flex:1}.wifi-qr{width:144px;height:144px}.tv .wifi-qr{width:152px;height:152px}}
+@media(max-width:800px){.hero-inner{padding:16px 12px}.hero-content{padding:14px}.hero h1{font-size:32px}.hero-description{font-size:15px}.wifi-list{grid-template-columns:1fr}.wifi-row{flex-direction:row;text-align:left;justify-content:space-between}.wifi-row>div{width:auto;flex:1}.wifi-card .card-body{padding:16px}.wifi-qr{width:135px;height:135px}.qr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv .wifi-list{grid-template-columns:repeat(3,minmax(0,1fr))}.tv .wifi-row{flex-direction:column;text-align:center}.tv .wifi-qr{width:128px;height:128px}.tv .wifi-network{font-size:16px}.tv .wifi-password{font-size:13px}}
+@media(max-width:360px){.wifi-row{gap:7px;padding:10px}.wifi-qr{width:105px;height:105px}.wifi-network{font-size:16px}}
+
 </style>
 </head>
 
@@ -669,12 +651,14 @@ footer {
         <div>
           <div class="brand-title">Les Ozabris</div>
           <div class="brand-subtitle">
-            Cottages de Prestige · La Réunion
+            La Réunion · Art de vivre
           </div>
         </div>
       </div>
 
       <nav class="top-nav">
+        <a id="navWifi" href="#wifi">📶 Wi-Fi</a>
+        <a id="navPractical" href="#pratique">Infos pratiques</a>
         <a id="navHome" href="index.html">
           ← Accueil
         </a>
@@ -710,6 +694,76 @@ footer {
 </header>
 
 <main>
+  <section class="wifi-section">
+<article class="guide-card wifi-card" id="wifi">
+
+        <div class="card-body">
+
+          <h3 id="wifiTitle">
+            📶 Connexion Wi-Fi
+          </h3>
+
+          <p id="wifiDescription">Scannez le QR code du réseau disponible avec l’appareil photo de votre téléphone.</p>
+
+          <div class="wifi-list">
+
+            <div class="wifi-row">
+              <div>
+                <div class="wifi-network">SFR_JR</div>
+                <div class="wifi-password">02311760</div>
+              <button
+                class="action-button gold"
+                type="button"
+                data-copy="02311760"
+                aria-label="Copier le mot de passe SFR_JR">
+                Copier
+              </button>
+              </div>
+              
+              <img class="wifi-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAAERklEQVR4nO3dQY7bOAAAwTjI/7+8e4lyEECwSFEOdtF1GXjGYwsNHgiJoj7//Ij4+bcP4L+iUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFDo1+wNn80PHq27+tz+Pvt8/Zz771fN1ok1olChUKFQoVChUKFQodB0HnXR9eijecxo/jSbT83+b+Tp8d41olChUKFQoVChUKFQoRDPoy6jecfsvJG+1vmSzqdWj3ekEYUKhQqFCoUKhQqFCoWW51G7nl7n0/NVb2lEoUKhQqFCoUKhQqFCoa/Noy6j80/315/bz9E6qG/tf9WIQoVChUKFQoVChUKFQsvzqN15y+q8Z7Z+fPdzdjWiUKFQoVChUKFQoVChEM+jdu+Du8zWl6++vh/Xqfv2RhpRqFCoUKhQqFCoUKhQaDqPOn3d7O3Pe+s6XyMKFQoVChUKFQoVChUKffR+N93v6TJbz3TqfrtTxzfTiEKFQoVChUKFQoVChULHr+uN5iez80an9ie4/99onrW6XqsRhQqFCoUKhQqFCoUKhbb34dR1Savnn+50fjVbN/X0/r5GFCoUKhQqFCoUKhQqFHq878F9fvJ0f4LdfThX52+r9/81olChUKFQoVChUKFQodB0fdSfN95e7z4fb/V+vKffo++faUShQqFCoUKhQqFCoUKhY/tw7j5P+Fv7cLY+6ksKhQqFCoUKhQqFCoWm86jVecxsfvJ0/8zdednucVwaUahQqFCoUKhQqFCoUIj3PRg5dV1QX98/79T8bqYRhQqFCoUKhQqFCoUKhXh91PADfv/c3Y/89Dxs9bj0OBpRqFCoUKhQqFCoUKhQaHsfztX/09/frZ4ve2sfhkYUKhQqFCoUKhQqFCoUevyc4t3n2O3Ox2b7LIyO6+nzYxpRqFCoUKhQqFCoUKhQaHkeNZrH7K5LWr2+dnq/BJ3PNaJQoVChUKFQoVChUKHQ8nU9/f3IW8/zW9X5qJcUChUKFQoVChUKFQo9Xmc+/YLfP089n2X2+W99fyMKFQoVChUKFQoVChUK8f5Rq0brl7617vz0/LARhQqFCoUKhQqFCoUKhbafUzwye17w7u9n33N567xUIwoVChUKFQoVChUKFQptrzO/Wz3/o/uMz77v/pyXtzSiUKFQoVChUKFQoVCh0LHn682s3k/3dF+D0ftGf+9+vUMKhQqFCoUKhQqFCoW+No+6rF4f3L0ON5o/7e6n3ohChUKFQoVChUKFQoVCj/fhXH2/7oug569m+3Pu7it114hChUKFQoVChUKFQoVCPI86vW+5nmda/V49b9W+By8pFCoUKhQqFCoUKhR6ff+o/4tGFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFPoXqL7BWrQJRy8AAAAASUVORK5CYII=" width="152" height="152" alt="QR Wi-Fi SFR_JR">
+            </div>
+
+            <div class="wifi-row">
+              <div>
+                <div class="wifi-network">SFR_JR_GZ</div>
+                <div class="wifi-password">02311760</div>
+              <button
+                class="action-button gold"
+                type="button"
+                data-copy="02311760"
+                aria-label="Copier le mot de passe SFR_JR_GZ">
+                Copier
+              </button>
+              </div>
+              
+              <img class="wifi-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAAEQElEQVR4nO3dwarbOBiA0ab0/V95ZpWNQej8sn2Hod/ZlN7YSfjQQtiK/PnnV8Tv//oL/F8UChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQr92R3wOXzj77qrz+X/q/fdvX76vmq3TqwRhQqFCoUKhQqFCoUKhbbzqC9dj76ax1znPdf50Or81efu5lN3v+9VIwoVChUKFQoVChUKFQrxPOprd51o93edT+0+/3r+7vjd99ppRKFCoUKhQqFCoUKhQqHxPGpqdX1Jrztd3T3/VCMKFQoVChUKFQoVChUKvT6P0nVRq/tzu/N+SiMKFQoVChUKFQoVChUKjedRd+cvu+tJut5puo7qrkYUKhQqFCoUKhQqFCoU4nnU6e/grvOi3f9Pz1+d95RGFCoUKhQqFCoUKhQqFPq8fX9MrztN9znYzb+e1ohChUKFQoVChUKFQoVCvH+U3o+7+ul1TLt9pU7XqTeiUKFQoVChUKFQoVCh0O31UXfvy63eV7/H6edPP7cRhQqFCoUKhQqFCoUKhbbzqNP5ye54PW533tP7ba40olChUKFQoVChUKFQodB2fZRev7k7T9p5+nOnGlGoUKhQqFCoUKhQqFBofD1Krzvt3kdf/1z+Vfp8GtWIQoVChUKFQoVChUKFQvx7vbv7Z+r1J/0933Sd1l2NKFQoVChUKFQoVChUKHQ8j1LT/TN1fdTu71P9Xu8hhUKFQoVChUKFQoVCx7/X0/2eVq9fTedPO09fr2pEoUKhQqFCoUKhQqFCofE+nDq/me439dY68un+niuNKFQoVChUKFQoVChUKDR+Lsxq/jG9/jPdJ/N63Or9dt/rVCMKFQoVChUKFQoVChUK8b4H0/0Rvk6vM93dP/N0v82VRhQqFCoUKhQqFCoUKhS6fV9v+pyY63G7z1mdd3q/8HRfhkYUKhQqFCoUKhQqFCoUur3vwe71u7+/270+XXfePOplhUKFQoVChUKFQoVCvD7qdB/Nneu85vT5e7v5lx6/0ohChUKFQoVChUKFQoVC23nUW/sx6fxmul+Brm+fvm8jChUKFQoVChUKFQoVCj12PepLn8dyuj/5U88tnmpEoUKhQqFCoUKhQqFCofE+nNP7ZNO/r+7z7ehz/9qH82WFQoVChUKFQoVChULjedTU9Hl6+vpu/frq/7ru/aoRhQqFCoUKhQqFCoUKhV6fR33p9ae3rl/pfgwrjShUKFQoVChUKFQoVCh0/Hy96fHT3+Gd7tN5uh/DTiMKFQoVChUKFQoVChUKjZ8LM3V3fvPUvufX+3pTjShUKFQoVChUKFQoVCg03s/8b9WIQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQv8C/zbCW6rwI3EAAAAASUVORK5CYII=" width="152" height="152" alt="QR Wi-Fi SFR_JR_GZ">
+            </div>
+
+            <div class="wifi-row">
+              <div>
+                <div class="wifi-network">LeGrandZabris</div>
+                <div class="wifi-password">Reunion974*</div>
+              <button
+                class="action-button gold"
+                type="button"
+                data-copy="Reunion974*"
+                aria-label="Copier le mot de passe LeGrandZabris">
+                Copier
+              </button>
+              </div>
+              
+              <img class="wifi-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAAAAADObDPFAAAEUUlEQVR4nO3dwWobMRRA0aT0/3+5XRRvBoTOk5WUwD07O/ZMuGghZM3M55+PiF//+x/4KQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhQqFCoUKhX7vPvB5eODnvqvVcXb7s6bfu/X/PjWiUKFQoVChUKFQoVCh0HYe9aL70Z/zmNfrP4vXet7V/Gh1vNP/d6URhQqFCoUKhQqFCoUKhXge9fLuutJqXrSaZ+n3dud9ml6n2IhChUKFQoVChUKFQoVC43nULc950Wod6/l69XvhV9+/oRGFCoUKhQqFCoUKhQqFvnwetVpH0nnR7nPfpRGFCoUKhQqFCoUKhQqFxvOo2+s+Oh+a/p43/dxOIwoVChUKFQoVChUKFQrxPOp0/Uf3O+32k5+ua93SiEKFQoVChUKFQoVChULbedSt9RydLz0/r8f7WLy+pRGFCoUKhQqFCoUKhQqF+P5R0/sITOc3u/Os5mF6Pd671+01olChUKFQoVChUKFQodDn6X2W3v3e7njT+x2cXs+n88RGFCoUKhQqFCoUKhQqFNrOo6bX1X083l8db/U53R9163uqEYUKhQqFCoUKhQqFCoV4PWp5gMfr0/sYvHt+3ce++/5KIwoVChUKFQoVChUKFQq9fT/z3X6l6fym+0f9cIVChUKFQoVChUKFQuPnFJ/en2C173x6/J3p8/jaZ35ZoVChUKFQoVChUKHQtecUT+8HNT3vrf1XpxpRqFCoUKhQqFCoUKhQ6Nr+qOn+o9Pr+PS4098B2x91SaFQoVChUKFQoVCh0Ph3vZfV72LT9aDpfvCd3fFO18kaUahQqFCoUKhQqFCoUIjve/Byel3c7rhK91VN17d2GlGoUKhQqFCoUKhQqFDo+Hq9r1o3mt5fajovOp3/NaJQoVChUKFQoVChUKHQeJ/58/4Gu+e/7OYpu/f1+rrpefpd74sUChUKFQoVChUKFQqN72c+XW9aHW/3vdPr89R0HasRhQqFCoUKhQqFCoUKhbbrUdPnDT9913OEb10vuNKIQoVChUKFQoVChUKFQsfX6+3o73B6fl0Pu/UcmKdGFCoUKhQqFCoUKhQqFLp2H86X6bxr+vzj6fFWx929/9SIQoVChUKFQoVChUKFQm8/X+9lus9Kn9+ibu+7empEoUKhQqFCoUKhQqFCofE86l27+dRqvnO6z2l3fWHrUZcVChUKFQoVChUKFQp9+zzqRdendvdb2M27Vud9Hn+nEYUKhQqFCoUKhQqFCoXG9z3YHnDzeT3e9Pl7+v7q761HXVIoVChUKFQoVChUKMTrUafX7U3vfz59Ht/u/dX39XwvjShUKFQoVChUKFQoVCi0XY/KP40oVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQoVChUKFQo9BffLb9oSn8TQwAAAABJRU5ErkJggg==" width="152" height="152" alt="QR Wi-Fi LeGrandZabris">
+            </div>
+
+          </div>
+          <div class="card-actions wifi-nav">
+            <a id="wifiHome" class="action-button gold" href="index.html">← Accueil</a>
+            <a id="wifiNext" class="action-button" href="#pratique">Infos pratiques ↓</a>
+          </div>
+
+        </div>
+      </article>
+  </section>
 
   <section class="live-strip">
 
@@ -751,7 +805,7 @@ footer {
 
   </section>
 
-  <section class="section">
+  <section class="section" id="pratique">
 
     <div class="section-heading">
       <div class="section-kicker" id="essentialKicker">
@@ -792,144 +846,16 @@ footer {
 
     <div class="guide-grid">
 
-      <!-- WIFI -->
 
-      <article class="guide-card">
-        <img
-          class="card-image"
-          src="images/banian.jpeg"
-          alt="Nature tropicale de La Réunion"
-          loading="lazy">
 
-        <div class="card-body">
-          <div class="card-tag" id="wifiTag">
-            Connexion & confort
-          </div>
 
-          <h3 id="wifiTitle">
-            📶 Connexion Wi-Fi
-          </h3>
-
-          <p id="wifiDescription">
-            Choisissez un réseau disponible
-            et saisissez son mot de passe.
-          </p>
-
-          <div class="wifi-list">
-
-            <div class="wifi-row">
-              <div>
-                <div class="wifi-network">SFR_JR</div>
-                <div class="wifi-password">02311760</div>
-              </div>
-              <button
-                class="action-button gold"
-                type="button"
-                data-copy="02311760"
-                aria-label="Copier le mot de passe SFR_JR">
-                Copier
-              </button>
-            </div>
-
-            <div class="wifi-row">
-              <div>
-                <div class="wifi-network">SFR_JR_GZ</div>
-                <div class="wifi-password">02311760</div>
-              </div>
-              <button
-                class="action-button gold"
-                type="button"
-                data-copy="02311760"
-                aria-label="Copier le mot de passe SFR_JR_GZ">
-                Copier
-              </button>
-            </div>
-
-            <div class="wifi-row">
-              <div>
-                <div class="wifi-network">LeGrandZabris</div>
-                <div class="wifi-password">Reunion974*</div>
-              </div>
-              <button
-                class="action-button gold"
-                type="button"
-                data-copy="Reunion974*"
-                aria-label="Copier le mot de passe LeGrandZabris">
-                Copier
-              </button>
-            </div>
-
-          </div>
-
-          <div class="wifi-note" id="wifiNote">
-            Sélectionnez le réseau accessible
-            depuis votre hébergement.
-          </div>
-
-          <div class="card-actions">
-            <button
-              id="wifiDetails"
-              class="action-button"
-              type="button"
-              data-open="wifi">
-              Voir les informations
-            </button>
-          </div>
-
-        </div>
-      </article>
-
-      <!-- SANIBROYEUR -->
-
-      <article class="guide-card">
-        <img
-          class="card-image"
-          src="images/casehaut.jpeg"
-          alt="Habitat réunionnais"
-          loading="lazy">
-
-        <div class="card-body">
-          <div class="card-tag" id="sanTag">
-            Équipements sanitaires
-          </div>
-
-          <h3 id="sanTitle">
-            🚽 Notice Sanibroyeur
-          </h3>
-
-          <p id="sanDescription">
-            Consultez les instructions importantes
-            pour préserver le bon fonctionnement
-            des installations sanitaires.
-          </p>
-
-          <div class="card-actions">
-            <button
-              class="action-button"
-              type="button"
-              data-open="san">
-              <span class="details-label">
-                Voir les consignes
-              </span>
-            </button>
-
-            <a
-              id="sanLink"
-              class="action-button gold"
-              target="_blank"
-              rel="noopener noreferrer">
-              📄 Ouvrir la notice
-            </a>
-          </div>
-        </div>
-      </article>
 
       <!-- TRI -->
 
       <article class="guide-card">
         <img
           class="card-image"
-          src="images/champscanne.jpeg"
+          src="images/fond/champscanne.jpeg"
           alt="Paysage réunionnais"
           loading="lazy">
 
@@ -974,7 +900,7 @@ footer {
       <article class="guide-card">
         <img
           class="card-image"
-          src="images/flamboyant.jpeg"
+          src="images/fond/flamboyant.jpeg"
           alt="Flamboyant de La Réunion"
           loading="lazy">
 
@@ -1025,11 +951,6 @@ footer {
       <div class="qr-item">
         <h3 id="qrGuideTitle">Guide du cottage</h3>
         <div class="qr-holder" id="qrGuide"></div>
-      </div>
-
-      <div class="qr-item">
-        <h3 id="qrSanTitle">Notice Sanibroyeur</h3>
-        <div class="qr-holder" id="qrSan"></div>
       </div>
 
       <div class="qr-item">
@@ -1111,74 +1032,12 @@ footer {
   </div>
 </div>
 
-<!-- ADMIN -->
-
-<div
-  id="adminModal"
-  class="admin-modal"
-  role="dialog"
-  aria-modal="true"
-  aria-hidden="true"
-  aria-labelledby="adminModalTitle">
-
-  <div class="admin-box">
-
-    <h2 id="adminModalTitle">
-      🔒 Accès administrateur
-    </h2>
-
-    <p id="adminModalText">
-      Saisissez votre code PIN.
-    </p>
-
-    <input
-      id="adminPin"
-      type="password"
-      inputmode="numeric"
-      maxlength="6"
-      autocomplete="off"
-      placeholder="PIN"
-      aria-label="Code administrateur">
-
-    <div
-      id="adminError"
-      class="admin-error"
-      role="status">
-    </div>
-
-    <div class="admin-actions">
-      <button
-        id="cancelAdmin"
-        class="action-button gold"
-        type="button">
-        Annuler
-      </button>
-
-      <button
-        id="confirmAdmin"
-        class="action-button"
-        type="button">
-        Valider
-      </button>
-    </div>
-
-  </div>
-</div>
-
 <script>
 (function () {
   'use strict';
 
-  const ADMIN_PIN = '140769';
-
   const VOYAGEURS_API =
-    'https://script.google.com/macros/s/' +
-    'AKfycbx8IpsGljXVcaPPMIU54K9aCsQqdIK_KzsvelChbG4dMUpeVSHaAnKu2Ww8CAsl-2Qq' +
-    '/exec';
-
-  const SAN_URL =
-    'https://1drv.ms/b/c/b302293c3a107d46/' +
-    'IQDKMy1gsI-VT57f-TffvFLZAYGZgWF8Su3TW7D9aAyesKE';
+    'https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
 
   const TRI_URL =
     'https://1drv.ms/b/c/b302293c3a107d46/' +
@@ -1207,7 +1066,10 @@ footer {
 
   const $ = id => document.getElementById(id);
 
-  let lang = 'fr';
+  let lang = ['fr','en','de'].includes(params.get('lang')) ? params.get('lang') : 'fr';
+  if (isTV) document.documentElement.classList.add('tv');
+  let guestTimer = null;
+  let guestBusy = false;
   let guest = null;
   let weather = null;
   let lastFocus = null;
@@ -1220,6 +1082,7 @@ footer {
       heroDescription:
         'Toutes les informations essentielles pour profiter pleinement de votre séjour.',
       navHome: '← Accueil',
+      navWifi: '📶 Wi-Fi', navPractical: 'Infos pratiques', wifiHome: '← Accueil', wifiNext: 'Infos pratiques ↓',
       navConseils: '🌴 Nos conseils',
       clockLabel: 'Heure locale',
       weatherLabel: 'Météo · La Saline-les-Hauts',
@@ -1238,13 +1101,10 @@ footer {
       wifiTag: 'Connexion & confort',
       wifiTitle: '📶 Connexion Wi-Fi',
       wifiDescription:
-        'Choisissez un réseau disponible et saisissez son mot de passe.',
+        'Scannez le QR code du réseau disponible avec l’appareil photo de votre téléphone.',
       wifiNote:
         'Sélectionnez le réseau accessible depuis votre hébergement.',
-      sanTag: 'Équipements sanitaires',
-      sanTitle: '🚽 Notice Sanibroyeur',
-      sanDescription:
-        "Consultez les instructions importantes pour préserver le bon fonctionnement des installations sanitaires.",
+
       triTag: "Respect de l'environnement",
       triTitle: '♻️ Gestion des déchets & Tri',
       triDescription:
@@ -1257,7 +1117,7 @@ footer {
       qrDescription:
         'Scannez ces QR codes pour consulter les informations où que vous soyez.',
       qrGuideTitle: 'Guide du cottage',
-      qrSanTitle: 'Notice Sanibroyeur',
+
       qrTriTitle: 'Tri des déchets',
       bottomHome: "← Retour à l'accueil",
       bottomConseils: '🌴 Nos bonnes adresses',
@@ -1270,11 +1130,11 @@ footer {
       qrHelp: 'Scannez ce QR code pour ouvrir le document sur votre téléphone.',
       copy: 'Copier',
       copied: 'Copié !',
-      adminTitle: '🔒 Accès administrateur',
-      adminText: 'Saisissez votre code PIN.',
-      cancel: 'Annuler',
-      confirm: 'Valider',
-      wrongPin: 'Code incorrect',
+
+
+
+
+
       wifiDetail:
         'Réseau 1 : SFR_JR\nMot de passe : 02311760\n\nRéseau 2 : SFR_JR_GZ\nMot de passe : 02311760\n\nRéseau 3 : LeGrandZabris\nMot de passe : Reunion974*\n\nSaisissez manuellement le nom du réseau et son mot de passe.',
       weatherClear: 'Ensoleillé',
@@ -1291,6 +1151,7 @@ footer {
       heroDescription:
         'Everything you need to make the most of your stay.',
       navHome: '← Home',
+      navWifi: '📶 Wi-Fi', navPractical: 'Useful information', wifiHome: '← Home', wifiNext: 'Useful information ↓',
       navConseils: '🌴 Our tips',
       clockLabel: 'Local time',
       weatherLabel: 'Weather · La Saline-les-Hauts',
@@ -1309,13 +1170,10 @@ footer {
       wifiTag: 'Connection & comfort',
       wifiTitle: '📶 Wi-Fi connection',
       wifiDescription:
-        'Choose an available network and enter its password.',
+        'Scan the QR code of an available network with your phone camera.',
       wifiNote:
         'Select the network available in your cottage.',
-      sanTag: 'Bathroom facilities',
-      sanTitle: '🚽 Sanibroyeur instructions',
-      sanDescription:
-        'Read the important instructions to ensure the proper operation of the sanitary equipment.',
+
       triTag: 'Protecting nature',
       triTitle: '♻️ Waste management & recycling',
       triDescription:
@@ -1328,7 +1186,7 @@ footer {
       qrDescription:
         'Scan these QR codes to access information wherever you are.',
       qrGuideTitle: 'Cottage guide',
-      qrSanTitle: 'Sanibroyeur instructions',
+
       qrTriTitle: 'Waste sorting',
       bottomHome: '← Back to home',
       bottomConseils: '🌴 Local recommendations',
@@ -1341,11 +1199,11 @@ footer {
       qrHelp: 'Scan this QR code to open the document on your phone.',
       copy: 'Copy',
       copied: 'Copied!',
-      adminTitle: '🔒 Administrator access',
-      adminText: 'Enter your PIN code.',
-      cancel: 'Cancel',
-      confirm: 'Confirm',
-      wrongPin: 'Incorrect code',
+
+
+
+
+
       wifiDetail:
         'Network 1: SFR_JR\nPassword: 02311760\n\nNetwork 2: SFR_JR_GZ\nPassword: 02311760\n\nNetwork 3: LeGrandZabris\nPassword: Reunion974*\n\nEnter the network name and password manually.',
       weatherClear: 'Sunny',
@@ -1362,6 +1220,7 @@ footer {
       heroDescription:
         'Alle wichtigen Informationen für einen angenehmen Aufenthalt.',
       navHome: '← Startseite',
+      navWifi: '📶 WLAN', navPractical: 'Nützliche Informationen', wifiHome: '← Startseite', wifiNext: 'Nützliche Informationen ↓',
       navConseils: '🌴 Unsere Tipps',
       clockLabel: 'Ortszeit',
       weatherLabel: 'Wetter · La Saline-les-Hauts',
@@ -1380,13 +1239,10 @@ footer {
       wifiTag: 'Verbindung & Komfort',
       wifiTitle: '📶 WLAN-Verbindung',
       wifiDescription:
-        'Wählen Sie ein verfügbares Netzwerk und geben Sie das Passwort ein.',
+        'Scannen Sie den QR-Code eines verfügbaren Netzwerks mit Ihrer Smartphone-Kamera.',
       wifiNote:
         'Wählen Sie das in Ihrer Unterkunft verfügbare Netzwerk.',
-      sanTag: 'Sanitäre Einrichtungen',
-      sanTitle: '🚽 Sanibroyeur-Anleitung',
-      sanDescription:
-        'Bitte beachten Sie die wichtigen Hinweise für den ordnungsgemäßen Betrieb.',
+
       triTag: 'Umweltschutz',
       triTitle: '♻️ Mülltrennung & Recycling',
       triDescription:
@@ -1399,7 +1255,7 @@ footer {
       qrDescription:
         'Scannen Sie die QR-Codes, um die Informationen unterwegs zu öffnen.',
       qrGuideTitle: 'Unterkunftsführer',
-      qrSanTitle: 'Sanibroyeur-Anleitung',
+
       qrTriTitle: 'Mülltrennung',
       bottomHome: '← Zur Startseite',
       bottomConseils: '🌴 Unsere Empfehlungen',
@@ -1412,11 +1268,11 @@ footer {
       qrHelp: 'Scannen Sie diesen QR-Code, um das Dokument auf Ihrem Smartphone zu öffnen.',
       copy: 'Kopieren',
       copied: 'Kopiert!',
-      adminTitle: '🔒 Administratorzugang',
-      adminText: 'Geben Sie Ihren PIN-Code ein.',
-      cancel: 'Abbrechen',
-      confirm: 'Bestätigen',
-      wrongPin: 'Falscher Code',
+
+
+
+
+
       wifiDetail:
         'Netzwerk 1: SFR_JR\nPasswort: 02311760\n\nNetzwerk 2: SFR_JR_GZ\nPasswort: 02311760\n\nNetzwerk 3: LeGrandZabris\nPasswort: Reunion974*\n\nGeben Sie den Netzwerknamen und das Passwort manuell ein.',
       weatherClear: 'Sonnig',
@@ -1444,7 +1300,7 @@ footer {
 
   function getSuffix(withTV) {
     return '?gite=' + encodeURIComponent(gite) +
-      (withTV && isTV ? '&tv=1' : '');
+      (withTV && isTV ? '&tv=1' : '') + (!withTV || !isTV ? '&lang=' + encodeURIComponent(lang) : '');
   }
 
   function configureLinks() {
@@ -1453,11 +1309,11 @@ footer {
 
     $('navHome').href = home;
     $('bottomHome').href = home;
+    $('wifiHome').href = home;
 
     $('navConseils').href = conseils;
     $('bottomConseils').href = conseils;
 
-    $('sanLink').href = SAN_URL;
     $('triLink').href = TRI_URL;
 
     if (isTV) {
@@ -1471,7 +1327,6 @@ footer {
       ).href;
 
     createQr('qrGuide', guidePhoneURL, 126);
-    createQr('qrSan', SAN_URL, 126);
     createQr('qrTri', TRI_URL, 126);
   }
 
@@ -1595,123 +1450,43 @@ footer {
     }
   }
 
-  function normalize(value) {
-    return String(value || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]/g, '');
+  function guestLanguage(value) {
+    const v = String(value || '').toLowerCase().trim();
+    if (/^(de|allemand|german)/.test(v)) return 'de';
+    if (/^(en|anglais|english)/.test(v)) return 'en';
+    return 'fr';
   }
-
-  function sameCottage(value) {
-    const name = normalize(value);
-
-    return gite === 'grandzabris'
-      ? name.includes('grand')
-      : name.includes('ptit') || name.includes('petit');
+  function clearGuest() {
+    clearTimeout(guestTimer); guestTimer = null;
+    guest = null; lang = 'fr'; translatePage();
   }
-
-  function parseDate(value) {
-    if (!value) return null;
-
-    const match = String(value).match(
-      /^(\d{4})-(\d{2})-(\d{2})/
-    );
-
-    if (match) {
-      return new Date(
-        Number(match[1]),
-        Number(match[2]) - 1,
-        Number(match[3])
-      );
-    }
-
-    const date = new Date(value);
-    return isNaN(date.getTime()) ? null : date;
-  }
-
-  function todayReunion() {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Indian/Reunion',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).formatToParts(new Date());
-
-    const values = {};
-
-    parts.forEach(function (part) {
-      values[part.type] = part.value;
-    });
-
-    return new Date(
-      Number(values.year),
-      Number(values.month) - 1,
-      Number(values.day)
-    );
-  }
-
   async function loadGuest() {
+    if (!isTV || guestBusy) return;
+    guestBusy = true;
     try {
-      const response = await fetch(
-        VOYAGEURS_API + '?t=' + Date.now(),
-        { cache: 'no-store' }
-      );
-
-      if (!response.ok) return;
-
+      const response = await fetch(VOYAGEURS_API + '?type=tv&gite=' + encodeURIComponent(gite) + '&t=' + Date.now(), {cache:'no-store'});
+      if (!response.ok) throw Error('API');
       const data = await response.json();
-
-      const travellers =
-        Array.isArray(data)
-          ? data
-          : Array.isArray(data.rows)
-            ? data.rows
-            : Array.isArray(data.data)
-              ? data.data
-              : [];
-
-      const today = todayReunion();
-
-      const active = travellers.filter(function (item) {
-        if (!sameCottage(item.cottage)) return false;
-
-        const arrival =
-          parseDate(item.dateArrivee || item.arrivee);
-
-        const departure =
-          parseDate(item.dateDepart || item.depart);
-
-        return arrival && departure &&
-          arrival <= today &&
-          today <= departure;
-      });
-
-      if (!active.length) return;
-
-      guest = active[active.length - 1];
-
-      const guestLang = String(guest.langue || 'fr')
-        .toLowerCase()
-        .trim()
-        .substring(0,2);
-
-      if (texts[guestLang]) lang = guestLang;
-
+      const end = Date.parse(data.expirationTV);
+      if (data.actif !== true || data.conflit === true || data.cottage !== gite || !Number.isFinite(end) || end <= Date.now()) {
+        clearGuest(); return;
+      }
+      guest = data; lang = guestLanguage(data.langue);
+      clearTimeout(guestTimer);
+      guestTimer = setTimeout(clearGuest, Math.min(end - Date.now() + 50, 2147483647));
       translatePage();
-
-    } catch (_) {
-      // Le guide fonctionne même sans API voyageurs.
-    }
+    } catch (_) { clearGuest(); }
+    finally { guestBusy = false; }
   }
 
   function translatePage() {
     document.documentElement.lang = lang;
+    createQr('qrGuide', new URL('guide.html' + getSuffix(false), location.href).href, 126);
 
     const ids = [
       'heroEyebrow',
       'heroDescription',
-      'navHome',
+      'navHome', 'navWifi', 'navPractical', 'wifiHome', 'wifiNext',
       'navConseils',
       'clockLabel',
       'weatherLabel',
@@ -1725,9 +1500,6 @@ footer {
       'wifiTitle',
       'wifiDescription',
       'wifiNote',
-      'sanTag',
-      'sanTitle',
-      'sanDescription',
       'triTag',
       'triTitle',
       'triDescription',
@@ -1737,7 +1509,6 @@ footer {
       'qrTitle',
       'qrDescription',
       'qrGuideTitle',
-      'qrSanTitle',
       'qrTriTitle',
       'bottomHome',
       'bottomConseils',
@@ -1786,18 +1557,13 @@ footer {
       element.textContent = t('instructions');
     });
 
-    setText('wifiDetails', t('details'));
 
-    setText('sanLink', t('openDocument'));
+
     setText('triLink', t('openDocument'));
 
     setText('closeDetail', t('close'));
     setText('detailLink', t('openDocument'));
 
-    setText('adminModalTitle', t('adminTitle'));
-    setText('adminModalText', t('adminText'));
-    setText('cancelAdmin', t('cancel'));
-    setText('confirmAdmin', t('confirm'));
 
     updateClock();
     renderWeather();
@@ -1810,12 +1576,6 @@ footer {
       image: '',
       url: ''
     },
-    san: {
-      titleKey: 'sanTitle',
-      textKey: 'sanDescription',
-      image: '',
-      url: SAN_URL
-    },
     tri: {
       titleKey: 'triTitle',
       textKey: 'triDescription',
@@ -1825,7 +1585,7 @@ footer {
     rules: {
       titleKey: 'rulesTitle',
       textKey: 'rulesDescription',
-      image: 'images/flamboyant.jpeg',
+      image: 'images/fond/flamboyant.jpeg',
       url: ''
     }
   };
@@ -1936,158 +1696,72 @@ footer {
     });
   });
 
-  function openAdmin() {
-    lastFocus = document.activeElement;
+  $('adminButton').addEventListener('click', function () {
+    location.href = 'admin.html?gite=' + encodeURIComponent(gite);
+  });
 
-    $('adminPin').value = '';
-    $('adminError').textContent = '';
-
-    $('adminModal').classList.add('open');
-    $('adminModal').setAttribute(
-      'aria-hidden', 'false'
-    );
-
-    $('adminPin').focus();
+  /* Navigation TV: priorité aux contrôles visibles, accès au retour et à la barre. */
+  const arrows = ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+  const legacyKeys = {19:'ArrowUp',20:'ArrowDown',21:'ArrowLeft',22:'ArrowRight',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown'};
+  let beforeBar = null;
+  function visible(el) { return el && !el.disabled && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; }
+  function focusOn(el) {
+    if (!visible(el)) return;
+    el.focus({preventScroll:true});
+    if (!el.closest('#ozabris-tv-bar')) el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
   }
-
-  function closeAdmin() {
-    $('adminModal').classList.remove('open');
-    $('adminModal').setAttribute(
-      'aria-hidden', 'true'
-    );
-
-    if (lastFocus && document.contains(lastFocus)) {
-      lastFocus.focus();
-    }
+  function controls(root) { return Array.from(root.querySelectorAll('a[href],button')).filter(visible); }
+  function adjustBar() {
+    const bar = $('ozabris-tv-bar');
+    if (bar) document.documentElement.style.setProperty('--guide-bar-space', Math.ceil(bar.getBoundingClientRect().height + 12) + 'px');
   }
-
-  function confirmAdmin() {
-    if ($('adminPin').value.trim() === ADMIN_PIN) {
-      location.href =
-        'admin.html?gite=' + encodeURIComponent(gite);
+  document.addEventListener('keydown', function(event) {
+    const key = legacyKeys[event.keyCode] || event.key;
+    const open = $('detailOverlay').classList.contains('open');
+    const back = ['Escape','Backspace','GoBack','BrowserBack','Back'].includes(key) || [4,461,10009].includes(event.keyCode);
+    if (back && (open || isTV)) {
+      event.preventDefault(); event.stopPropagation();
+      if (open) closeDetail(); else location.href = $('navHome').href;
       return;
     }
-
-    setText('adminError', t('wrongPin'));
-    $('adminPin').value = '';
-    $('adminPin').focus();
+    if (!isTV) return;
+    const bar = $('ozabris-tv-bar');
+    const current = document.activeElement;
+    const inBar = bar && bar.contains(current);
+    const list = open ? controls($('detailOverlay')) : controls(document).filter(el => !bar || !bar.contains(el));
+    if (!list.length) return;
+    const ok = ['Enter','Select','OK',' '].includes(key) || event.keyCode === 23;
+    if (inBar && !open) {
+      if (key === 'ArrowUp') { event.preventDefault(); event.stopPropagation(); focusOn(visible(beforeBar) ? beforeBar : $('navHome')); }
+      else if (key === 'ArrowDown') { event.preventDefault(); event.stopPropagation(); }
+      return; // Left/Right/OK are handled by the existing entertainment bar.
+    }
+    if (ok) {
+      event.preventDefault(); event.stopPropagation();
+      if (!event.repeat) { if (list.includes(current)) current.click(); else focusOn(list[0]); }
+      return;
+    }
+    if (!arrows.includes(key)) return;
+    event.preventDefault(); event.stopPropagation();
+    if (!list.includes(current)) { focusOn(open ? $('closeDetail') : $('navHome')); return; }
+    const a=current.getBoundingClientRect(), ax=(a.left+a.right)/2, ay=(a.top+a.bottom)/2;
+    let next=null, score=Infinity;
+    list.forEach(el=>{
+      if (el===current) return;
+      const b=el.getBoundingClientRect(), dx=(b.left+b.right)/2-ax, dy=(b.top+b.bottom)/2-ay;
+      const horizontal=key==='ArrowLeft'||key==='ArrowRight', primary=key==='ArrowLeft'?-dx:key==='ArrowRight'?dx:key==='ArrowUp'?-dy:dy, secondary=Math.abs(horizontal?dy:dx);
+      if (primary<=5 || (horizontal && (Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top))<=0)) return;
+      const cost=primary+secondary*3;
+      if (cost<score) { score=cost; next=el; }
+    });
+    if (next) focusOn(next);
+    else if (!open && key==='ArrowDown' && bar) { beforeBar=current; focusOn(controls(bar)[0]); }
+  },true);
+  if (isTV) {
+    window.addEventListener('resize',adjustBar);
+    window.addEventListener('load',()=>{adjustBar(); if (!document.activeElement || document.activeElement===document.body) focusOn($('navHome'));});
+    new MutationObserver(adjustBar).observe(document.body,{childList:true});
   }
-
-  $('adminButton').addEventListener(
-    'click', openAdmin
-  );
-
-  $('cancelAdmin').addEventListener(
-    'click', closeAdmin
-  );
-
-  $('confirmAdmin').addEventListener(
-    'click', confirmAdmin
-  );
-
-  $('adminPin').addEventListener(
-    'keydown',
-    function (event) {
-      if (event.key === 'Enter') {
-        confirmAdmin();
-      }
-    }
-  );
-
-  $('adminModal').addEventListener(
-    'click',
-    function (event) {
-      if (event.target === $('adminModal')) {
-        closeAdmin();
-      }
-    }
-  );
-
-  /*
-   * NAVIGATION TÉLÉCOMMANDE
-   *
-   * Flèches : déplacement entre commandes.
-   * OK / Entrée : ouverture.
-   * Retour / Échap : fermeture.
-   */
-
-  document.addEventListener(
-    'keydown',
-    function (event) {
-      const detailOpen =
-        $('detailOverlay').classList.contains('open');
-
-      const adminOpen =
-        $('adminModal').classList.contains('open');
-
-      if (detailOpen || adminOpen) {
-        if (
-          event.key === 'Escape' ||
-          event.key === 'Backspace'
-        ) {
-          if (
-            event.key === 'Backspace' &&
-            event.target.tagName === 'INPUT'
-          ) {
-            return;
-          }
-
-          event.preventDefault();
-
-          if (detailOpen) closeDetail();
-          if (adminOpen) closeAdmin();
-        }
-
-        return;
-      }
-
-      const arrows = [
-        'ArrowUp',
-        'ArrowDown',
-        'ArrowLeft',
-        'ArrowRight'
-      ];
-
-      if (!arrows.includes(event.key)) return;
-
-      const controls = Array.from(
-        document.querySelectorAll(
-          '.top-nav a, ' +
-          '.top-nav button:not(.hidden), ' +
-          '.card-actions a, ' +
-          '.card-actions button, ' +
-          '.wifi-row button, ' +
-          '.bottom-nav a'
-        )
-      ).filter(function (element) {
-        return element.getClientRects().length > 0;
-      });
-
-      if (!controls.length) return;
-
-      const current = controls.indexOf(
-        document.activeElement
-      );
-
-      if (current < 0) {
-        event.preventDefault();
-        controls[0].focus();
-        return;
-      }
-
-      const step =
-        event.key === 'ArrowLeft' ||
-        event.key === 'ArrowUp'
-          ? -1 : 1;
-
-      const next =
-        (current + step + controls.length) %
-        controls.length;
-
-      event.preventDefault();
-      controls[next].focus();
-    }
-  );
 
   /*
    * INITIALISATION
@@ -2105,6 +1779,7 @@ footer {
   loadGuest();
 
   setInterval(updateClock, 30000);
+  if (isTV) { setInterval(loadGuest, 30000); document.addEventListener('visibilitychange',()=>{ if (!document.hidden) loadGuest(); }); }
 
 })();
 </script>
