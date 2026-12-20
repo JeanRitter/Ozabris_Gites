@@ -126,6 +126,62 @@ html.mobile-light #eclairage{margin-bottom:0}
 .hero-inner{padding:14px 12px 25px}.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.menu a{padding:10px;font-size:13px}.features{grid-template-columns:1fr}.brand img{width:62px;height:62px}.brand strong{font-size:24px}.welcome{padding:15px}.heading h2,.dark h2{font-size:29px}.photo-strip img{flex-basis:220px;width:220px}.guest-qr{flex-direction:column;text-align:center}.lighting-panel{padding:18px}.lighting-panel h2{font-size:29px}.light-controls button{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.feature img{transition:none}html{scroll-behavior:auto}.track.ready{animation:none}}
+
+/* V3.6 : QR accueil compact et vue eclairage TV dediee */
+.light-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.light-tv-back{flex-shrink:0;color:var(--navy);background:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:10px 15px;text-decoration:none;font-weight:bold}
+.light-status-grid.has-led #lightLedStatus{grid-column:1/-1}
+.tv .welcome.has-guest-qr{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:18px;text-align:center;padding:16px 18px}
+.tv .welcome.has-guest-qr .welcome-content{min-width:0}
+.tv .welcome.has-guest-qr h1{font-size:clamp(25px,3.8vw,42px);line-height:1.13}
+.tv .welcome.has-guest-qr .welcome-content p{margin:10px 0}
+.tv .welcome.has-guest-qr .guest-qr{display:flex;flex-direction:column;gap:8px;align-self:stretch;justify-content:center;max-width:none;width:100%;margin:0;padding:10px;text-align:center}
+.tv .guest-qr-image{padding:5px;width:max-content;margin:auto}
+.tv .guest-qr-image img{width:128px;height:128px;image-rendering:pixelated}
+.tv .welcome.has-guest-qr .guest-qr strong{font-size:15px;line-height:1.2}
+.tv .welcome.has-guest-qr .guest-qr p{font-size:12px;line-height:1.3;margin:6px 0}
+.tv .welcome.has-guest-qr .guest-qr a{font-size:12px;padding:7px 8px;margin:2px 0}
+.tv #lightBack{display:none!important}
+.tv.tv-light-view{overflow:hidden}
+.tv.tv-light-view body{overflow:hidden}
+.tv.tv-light-view #eclairage{
+ position:fixed;inset:0 0 var(--light-bar-space,100px);z-index:500;overflow:hidden;
+ margin:0;padding:clamp(6px,1.4vh,16px) clamp(8px,2vw,30px);
+ background:var(--cream);display:flex;align-items:flex-start;justify-content:center
+}
+.tv #eclairage .lighting-panel{
+ width:100%;max-width:1180px;margin:auto;padding:clamp(10px,2vh,24px);
+ transform:scale(var(--light-fit,1));transform-origin:top center;
+ font-size:clamp(13px,2.35vh,22px);border-radius:16px
+}
+.tv.tv-light-view #eclairage.light-scroll-fallback{overflow:auto}
+.tv #eclairage .light-heading{gap:10px}
+.tv #eclairage .lighting-panel h2{font-size:clamp(23px,4vh,39px);line-height:1.1;margin:0}
+.tv #eclairage .light-heading .light-tv-back{font-size:clamp(13px,2.4vh,22px);padding:clamp(7px,1.2vh,12px) 13px}
+.tv #eclairage .light-intro{margin:7px 0 10px;line-height:1.3;font-size:clamp(12px,2.15vh,20px)}
+.tv #eclairage .light-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,2vw,22px)}
+.tv #eclairage .light-layout.has-light-qr{grid-template-columns:minmax(0,1fr) clamp(150px,30vh,230px)}
+.tv #eclairage .light-main p{margin:5px 0;line-height:1.25}
+.tv #eclairage .light-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.tv #eclairage .light-status-grid.has-led{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tv #eclairage .light-status-grid.has-led #lightLedStatus{grid-column:auto}
+.tv #eclairage .light-status{padding:clamp(6px,1.2vh,13px);border-radius:9px;min-width:0}
+.tv #eclairage .light-status strong{font-size:clamp(16px,3.1vh,30px);margin-top:4px;overflow-wrap:anywhere}
+.tv #eclairage .light-controls{gap:7px;margin:10px 0 5px}
+.tv #eclairage .light-controls button{
+ min-height:clamp(34px,6.6vh,65px);padding:clamp(7px,1.1vh,13px);
+ font-size:clamp(13px,2.3vh,22px);border-radius:9px;line-height:1.13
+}
+.tv #eclairage .light-controls button small{font-size:clamp(11px,1.9vh,18px);line-height:1.12;margin-top:3px}
+.tv #eclairage .light-durations{gap:7px}
+.tv #eclairage .extension{margin:2px 0;font-size:clamp(13px,2.3vh,22px)}
+.tv #eclairage .light-feedback{min-height:1.1em;margin:5px 0 0;font-size:clamp(12px,2vh,19px)}
+.tv #eclairage .light-qr-panel{margin:4px 0 0;padding:10px 7px;border-radius:12px}
+.tv #eclairage .light-qr-panel strong{font-size:clamp(13px,2.4vh,21px);line-height:1.2}
+.tv #eclairage .light-qr-panel p{font-size:clamp(11px,1.95vh,17px);margin:7px 0;line-height:1.25}
+.tv #eclairage .light-qr-box{padding:5px;margin:9px auto}
+.tv #eclairage .light-qr-box img{width:clamp(116px,24vh,185px);height:auto;image-rendering:pixelated}
+.tv #eclairage #lightTimer{font-size:clamp(12px,2.05vh,20px)}
 </style>
 <script>
 if(new URLSearchParams(location.search).get('tv')==='1'){
@@ -146,12 +202,14 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <button id="adminButton" type="button">⚙ Admin</button>
 </nav>
 </div>
-<div class="welcome">
+<div class="welcome" id="welcomePanel">
+<div class="welcome-content">
 <small data-i18n="welcomeSmall">VOTRE PARENTHÈSE À LA RÉUNION</small>
 <h1 id="welcomeTitle">Bienvenue aux Ozabris</h1>
 <p data-i18n="welcomeText">Un séjour placé sous le signe de la douceur, de la découverte et de l'art de vivre réunionnais.</p>
 <a class="guide-link" href="guide.html" data-i18n="guideButton">🏡 Guide du gîte</a>
 <a class="conseils-link secondary" href="conseils.html" data-i18n="adviceButton">🌴 Nos conseils</a>
+</div>
 <div id="guestQrPanel" class="guest-qr" hidden>
 <div id="guestQr" class="guest-qr-image"></div>
 <div><strong id="guestQrTitle">Vos conseils personnalisés</strong>
@@ -160,7 +218,7 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 </div>
 </div>
 <div id="lightSetup" class="light-setup" hidden>
-<h2>Configuration éclairage Grandzabris</h2>
+<h2 id="lightSetupTitle">Configuration éclairage</h2>
 <p>Réservé au propriétaire. Saisissez la clé TV sur cet appareil uniquement.</p>
 <button id="pairLight" type="button">Enregistrer la clé TV</button>
 <button id="forgetLight" type="button">Oublier la clé</button>
@@ -176,7 +234,7 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <a class="conseils-link" href="conseils.html"><span>🌴</span><div><b data-i18n="menuAdvice">Nos conseils</b><small data-i18n="menuAdviceSub">Bonnes adresses</small></div></a>
 <a href="#pratique"><span>ℹ️</span><div><b data-i18n="menuPractical">Infos pratiques</b><small data-i18n="menuPracticalSub">Les essentiels</small></div></a>
 <a href="#qr-codes"><span>📱</span><div><b>QR codes</b><small data-i18n="menuQrSub">Votre guide sur mobile</small></div></a>
-<a href="#eclairage" id="lightMenu" hidden><span>🌙</span><div><b data-i18n="menuLight">Éclairage extérieur</b><small data-i18n="menuLightSub">Terrasse et passerelle</small></div></a>
+<a href="#eclairage" id="lightMenu" hidden><span>🌙</span><div><b data-i18n="menuLight">Éclairage extérieur</b><small id="lightMenuSub" data-i18n="menuLightSub">Terrasse et passerelle</small></div></a>
 </div>
 </nav>
 </div>
@@ -197,8 +255,9 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 </section>
 <section id="eclairage" hidden>
 <div class="lighting-panel">
-<h2 data-i18n="lightTitle">Éclairage extérieur</h2>
-<p data-i18n="lightIntro">Choisissez l’ambiance de votre soirée. L’éclairage automatique de la terrasse et de la passerelle se termine à 22h30.</p>
+<div class="light-heading"><h2 data-i18n="lightTitle">Éclairage extérieur</h2>
+<a id="lightTVBack" class="light-tv-back" href="#sommaire" data-i18n="lightBackTV" hidden>← Sommaire</a></div>
+<p class="light-intro" id="lightIntro" data-i18n="lightIntro">Choisissez l’ambiance de votre soirée. L’éclairage automatique de la terrasse et de la passerelle se termine à 22h30.</p>
 <div id="lightLoginPanel" class="light-login" hidden>
 <h3 data-i18n="lightLoginTitle">Accès réservé à votre séjour</h3>
 <form id="lightLoginForm">
@@ -211,14 +270,15 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <div class="light-main">
 <div id="lightAuthenticated">
 <p><span data-i18n="lightCurrentMode">Mode actuel</span> : <span class="light-mode" id="lightMode">—</span></p>
-<div class="light-status-grid">
+<div class="light-status-grid" id="lightStatuses">
 <div class="light-status"><span data-i18n="lightTerrace">Terrasse</span><strong id="lightTerraceState">—</strong></div>
 <div class="light-status"><span data-i18n="lightBridge">Passerelle</span><strong id="lightBridgeState">—</strong></div>
+<div class="light-status" id="lightLedStatus" hidden><span data-i18n="lightLed">LED allée</span><strong id="lightLedState">—</strong></div>
 </div>
 <p id="lightTimer" hidden></p>
 <div class="light-controls" id="lightControls">
 <button type="button" data-light-command="auto" aria-pressed="false"><span data-i18n="lightAuto">☀️ Automatique</span><small data-i18n="lightAutoSub">Revenir aux horaires habituels</small></button>
-<button type="button" data-light-command="etoiles" aria-pressed="false"><span data-i18n="lightStars">✨ Ciel étoilé</span><small data-i18n="lightStarsSub">Éteindre la terrasse et la passerelle</small></button>
+<button type="button" data-light-command="etoiles" aria-pressed="false"><span data-i18n="lightStars">✨ Ciel étoilé</span><small id="lightStarsSub" data-i18n="lightStarsSub">Éteindre la terrasse et la passerelle</small></button>
 <div class="extension"><strong data-i18n="lightExtend">🌙 Prolonger la soirée sur la terrasse</strong></div>
 <div class="light-durations">
 <button type="button" data-light-command="30" data-i18n="light30">30 min</button>
@@ -276,8 +336,8 @@ if(new URLSearchParams(location.search).get('tv')==='1'){
 <script>
 (function(){
 'use strict';
-/* LES OZABRIS - ACCUEIL V3.5.1 - 20 DECEMBRE 2026
-   API V2.4, accueil V3.3, barre permanente V3.2.
+/* LES OZABRIS - ACCUEIL V3.6 - 20 DECEMBRE 2026
+   API V2.7, eclairage des deux gites, barre permanente V3.2.
    La cle TV est configuree localement sur la TV, jamais dans le code ni l'URL.
 */
 const $=id=>document.getElementById(id);
@@ -323,7 +383,7 @@ clear:'Ciel dégagé',storm:'Orages',rain:'Pluie',cloud:'Ciel variable',humidity
 noticeTitle:'🌺 Nouveau conseil de Jean !',noticePlural:'🌺 Nouvelles recommandations !',noticeMessage:'Découvrez nos nouvelles recommandations :',
 menuLight:'Éclairage extérieur',menuLightSub:'Terrasse et passerelle',lightTitle:'Éclairage extérieur',
 lightIntro:'Choisissez l’ambiance de votre soirée. L’éclairage automatique de la terrasse et de la passerelle se termine à 22h30.',
-lightCurrentMode:'Mode actuel',lightTerrace:'Terrasse',lightBridge:'Passerelle',lightAuto:'☀️ Automatique',lightAutoSub:'Revenir aux horaires habituels',
+lightCurrentMode:'Mode actuel',lightTerrace:'Terrasse',lightBridge:'Passerelle',lightLed:'LED allée',lightBackTV:'← Sommaire',lightIntroPz:'Éclairage automatique jusqu’à 22h30. Ensuite, la LED de l’allée réagit à la présence.',lightMenuSubPz:'Terrasse, passerelle et LED',lightStarsSubPz:'Éteindre les trois éclairages',lightAuto:'☀️ Automatique',lightAutoSub:'Revenir aux horaires habituels',
 lightStars:'✨ Ciel étoilé',lightStarsSub:'Éteindre la terrasse et la passerelle',lightExtend:'🌙 Prolonger la soirée sur la terrasse',
 light30:'30 min',light60:'1 h',light120:'2 h',lightRefresh:'↻ Actualiser l’état',lightOn:'Allumée',lightOff:'Éteinte',lightUnavailable:'Indisponible',
 lightModeAuto:'Automatique',lightModeStars:'Ciel étoilé',lightModeExtend:'Soirée prolongée',lightUntil:'Prolongation jusqu’à',lightBusy:'Communication avec Home Assistant…',
@@ -345,7 +405,7 @@ qrTitle:'Take your guide with you',qrText:'Scan these QR codes with your phone.'
 clear:'Clear sky',storm:'Thunderstorms',rain:'Rain',cloud:'Partly cloudy',humidity:'Humidity',wind:'Wind',weatherError:'Weather temporarily unavailable',
 noticeTitle:'🌺 A new recommendation from Jean!',noticePlural:'🌺 New recommendations!',noticeMessage:'Discover our new recommendations:',
 menuLight:'Outdoor lighting',menuLightSub:'Terrace and walkway',lightTitle:'Outdoor lighting',lightIntro:'Choose your evening atmosphere. Automatic terrace and walkway lighting ends at 10:30 pm.',
-lightCurrentMode:'Current mode',lightTerrace:'Terrace',lightBridge:'Walkway',lightAuto:'☀️ Automatic',lightAutoSub:'Return to the normal schedule',
+lightCurrentMode:'Current mode',lightTerrace:'Terrace',lightBridge:'Walkway',lightLed:'Path light',lightBackTV:'← Menu',lightIntroPz:'Automatic lighting ends at 10:30 pm. The path light then responds to motion.',lightMenuSubPz:'Terrace, walkway and path light',lightStarsSubPz:'Turn off all three lights',lightAuto:'☀️ Automatic',lightAutoSub:'Return to the normal schedule',
 lightStars:'✨ Stargazing',lightStarsSub:'Turn off the terrace and walkway',lightExtend:'🌙 Extend your evening on the terrace',light30:'30 min',light60:'1 hr',light120:'2 hrs',
 lightRefresh:'↻ Refresh status',lightOn:'On',lightOff:'Off',lightUnavailable:'Unavailable',lightModeAuto:'Automatic',lightModeStars:'Stargazing',lightModeExtend:'Extended evening',
 lightUntil:'Extended until',lightBusy:'Connecting to Home Assistant…',lightSent:'Command sent. Checking the lights…',lightFail:'Status not confirmed. Refresh before trying again.',
@@ -366,7 +426,7 @@ qrTitle:'Ihr Reiseführer für unterwegs',qrText:'Scannen Sie diese QR-Codes mit
 clear:'Klarer Himmel',storm:'Gewitter',rain:'Regen',cloud:'Teilweise bewölkt',humidity:'Luftfeuchtigkeit',wind:'Wind',weatherError:'Wetter vorübergehend nicht verfügbar',
 noticeTitle:'🌺 Eine neue Empfehlung von Jean!',noticePlural:'🌺 Neue Empfehlungen!',noticeMessage:'Entdecken Sie unsere neuen Empfehlungen:',
 menuLight:'Außenbeleuchtung',menuLightSub:'Terrasse und Steg',lightTitle:'Außenbeleuchtung',lightIntro:'Wählen Sie die Atmosphäre Ihres Abends. Die automatische Beleuchtung endet um 22:30 Uhr.',
-lightCurrentMode:'Aktueller Modus',lightTerrace:'Terrasse',lightBridge:'Steg',lightAuto:'☀️ Automatisch',lightAutoSub:'Zum normalen Zeitplan zurückkehren',
+lightCurrentMode:'Aktueller Modus',lightTerrace:'Terrasse',lightBridge:'Steg',lightLed:'Weglicht',lightBackTV:'← Menü',lightIntroPz:'Die automatische Beleuchtung endet um 22:30 Uhr. Danach reagiert das Weglicht auf Bewegung.',lightMenuSubPz:'Terrasse, Steg und Weglicht',lightStarsSubPz:'Alle drei Lichter ausschalten',lightAuto:'☀️ Automatisch',lightAutoSub:'Zum normalen Zeitplan zurückkehren',
 lightStars:'✨ Sternenhimmel',lightStarsSub:'Terrasse und Steg ausschalten',lightExtend:'🌙 Den Abend auf der Terrasse verlängern',light30:'30 Min.',light60:'1 Std.',light120:'2 Std.',
 lightRefresh:'↻ Status aktualisieren',lightOn:'An',lightOff:'Aus',lightUnavailable:'Nicht verfügbar',lightModeAuto:'Automatisch',lightModeStars:'Sternenhimmel',lightModeExtend:'Verlängerter Abend',
 lightUntil:'Verlängert bis',lightBusy:'Verbindung mit Home Assistant…',lightSent:'Befehl gesendet. Beleuchtung wird überprüft…',lightFail:'Status nicht bestätigt. Bitte vor einem neuen Versuch aktualisieren.',
@@ -376,13 +436,18 @@ lightLoginTitle:'Zugang für Ihren Aufenthalt',lightPinLabel:'Sechsstellige PIN'
 };
 let language='fr',currentGuest=null,guestScope=null,guestBusy=false,adviceBusy=false;
 let previousStates=null,expirationTimer=null,weatherData=null;
-const lightingTV=tv&&gite==='grandzabris';
-const lightingMobile=!tv&&gite==='grandzabris'&&params.get('controle')==='1';
+const explicitGite=params.get('gite')===gite;
+const giteLabel=gite==='grandzabris'?'Grandzabris':'Ptitzabris';
+const isPz=gite==='ptitzabris';
+const lightingTV=tv&&explicitGite;
+const lightingMobile=!tv&&explicitGite&&params.get('controle')==='1';
 const lightingSetup=lightingTV&&params.get('config_eclairage')==='1';
-const LIGHT_QR_BASE="https://bij974-pixel.github.io/Ozabris_Gites/index.html?gite=grandzabris&controle=1";
-const LIGHT_QR_IMAGES={"fr":"data:image/png;base64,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","en":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmCAIAAABApqqNAAAGkUlEQVR42u3d0XHrNhAF0DijDlJEikj9KSJFpAamAE34oPXeBSSf822TBMU7wOwsia/run4DpvzuFoDIgcgBIgciB4gciByIHCByIHKAyIHIASIHIgciB4gciBwgciBygMiByIHIASIH7+rRdaA//vxr4zD+/efv0Ciej7zyN3vPVfstVs5e+6+94zrtGTPLgYUliBwgciBywK1H7tBdFZ5ntcpVrf6Wu8LT6ni1SuPK2XM1zNOeMbMcWFiCyAEiByIHfNtj8mRdvX9duroKJ695b4fn5H3+jGfMLAcWliBygMiByAEvevycoU5WpVZ0dSfWjly7G13VUbMcIHIgcoDIgcgB/+MHVSxXqn+1bsDcdyNrf5Mbxfk9qGY5QORA5EDkAJGDNzdasZysU3V1J+b2o6mNovY3k6PI3cPTnjGzHFhYAiIHIgciBwQEK5bnvwvc1dOYG+nk9eR6PnPX/I7vm5vlQORA5ACRA5EDbn1d1/VDhrq363JFbg+drv/qup7c2c1ygMiByIHIASIHb66tx/JT38Luejc5t4fO3l9wZey1v/nUyqdZDkQORA4QORA54Fawx7Lr3eS9Z3/HDsbJ43QdOVef7Kp4d90fsxxYWILIASIHIgfcCvZYPsvtYX1+X99pdbPzf8HcLu0rcvfZLAcWliBygMiByAG32iqWKxWnya7L09657hpX1z3MVUdztb7TvjtqlgMLS0DkQORA5ICA43osJ/fCzo099+b4abuZ18Y1ecdy30o1y4GFJSByIHIgckDAI3fo3B46uRpmroI6WWXtqhmu/M1kdbSrojtZnzTLgYUliBwgciBywIvadt7ZW5GbPHKXXG12bw/hyl3NVVBPe1bNcmBhCSIHiByIHPCi4Hcsn9U6GFfO9Y67tOTqeF2/zt77U1PrCzXLgYUlIHIgcoDIwTGC37HMVYpq9cnJfsXJPb67zj7Zr5h7i39v1dcsBxaWIHKAyIHIAd/W9lb4itO+YznptHeuc3d+cqRd91nFEiwsAZEDkQNEDo7xOO2C9tbfatez8l+T3YArdyP3X5NPQtfzM1kDN8uBhSWIHCByIHLArY/tsZz8tmRtFDmfcX9y9eTcccxyYGEJIgeIHIgc8G2jFcuarlrf+W80d8ntszNZacxd4d5nwywHFpYgcoDIgcgBt4IVy1wv4md8KfH870a+4/3pGkXuqTPLgYUliBwgciBywK3N37Hc26FX20F78iuIe7+9ubLbe23n9K77nOOtcLCwBEQORA4QOdgkWLGc3LX5tO9Pdu10U6sHnlb96/rdu8be9XuZ5cDCEhA5EDkQOSBgtMey1sW3cpycyevJ9TR2VeRy1dHJce2taprlwMISRA4QORA54FZbxTJXp6pVNVeOU7ue2pFr97B29snOzMn3+r0VDogciBwgciBy8AOM9lh2vXN92i7SNV1n31v9m9ybuzaK3E5AZjmwsAREDkQORA4IaKtYTlbAJvd/qf3N3l7Nmp/c9zh5LrMcWFiCyAEiByIH3Aq+Fb5icifud6w07u1B7XJal+Pes5vlwMISRA4QORA54NbXdV2hQ09+2fL870/mrjlX482dPfck1J5DO++AhSUgciBygMjBMTbvvLNi75ckV66n61y1r1Z2/RanVX27qpFdIzXLgYUlIHIgciBywIhgj+WzvXtPd13zs719j13Xk7s/uXHlfq/a2c1yYGEJIgeIHIgc8G1tFcvTanS1K8yNffKuTnZUnt/leNo3BMxyYGEJIgeIHIgccGt0r/C9O6es/M1p32CcrPpOynWBnn9/zHIgciBygMiByAG3Nu8V3uW5ulWr9eU6D1fOdf478rWxn9bLOnnNZjmwsASRA0QORA540SN36FzNp6v2WKv+TVY1u/o5T6uOvuMuP2Y5sLAERA5EDkQOGPGYPNlknWrvLi0r55q8wr3f1axd896dibqeQ7McWFiCyAEiByIHvOjxqQPLfRdxbw3ztPvzrKszc7KeXBuFWQ4sLAGRA5EDkQMCPrZiWes8zH3rsmsUK9eT67qc3A1n7zvguYquWQ4sLEHkAJEDkQNujVYsJ3sIc9c8WSHMVUdz70HX7k+uN3JvvdQsBxaWIHKAyIHIAS8KViz37h6+963wXIfn5DV3/cqT92fvU2eWA5EDkQNEDkQO+Lav67rcBTDLgcgBIgciB4gciByIHCByIHKAyIHIASIHIgciB4gciBwgciBygMiByIHIASIHIgf8yn/1l9BVbtgB6gAAAABJRU5ErkJggg==","de":"data:image/png;base64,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"};
-const LIGHT_KEY='ozabris_tv_eclairage_grandzabris_v1';
-const LIGHT_SESSION='ozabris_mobile_eclairage_grandzabris_v1';
+const LIGHT_QR_BASE="https://bij974-pixel.github.io/Ozabris_Gites/index.html?gite="+gite+"&controle=1";
+const LIGHT_QR_IMAGES_BY_GITE={"grandzabris":{"fr":"data:image/png;base64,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","en":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmCAIAAABApqqNAAAGkUlEQVR42u3d0XHrNhAF0DijDlJEikj9KSJFpAamAE34oPXeBSSf822TBMU7wOwsia/run4DpvzuFoDIgcgBIgciB4gciByIHCByIHKAyIHIASIHIgciB4gciBwgciBygMiByIHIASIH7+rRdaA//vxr4zD+/efv0Ciej7zyN3vPVfstVs5e+6+94zrtGTPLgYUliBwgciBywK1H7tBdFZ5ntcpVrf6Wu8LT6ni1SuPK2XM1zNOeMbMcWFiCyAEiByIHfNtj8mRdvX9duroKJ695b4fn5H3+jGfMLAcWliBygMiByAEvevycoU5WpVZ0dSfWjly7G13VUbMcIHIgcoDIgcgB/+MHVSxXqn+1bsDcdyNrf5Mbxfk9qGY5QORA5EDkAJGDNzdasZysU3V1J+b2o6mNovY3k6PI3cPTnjGzHFhYAiIHIgciBwQEK5bnvwvc1dOYG+nk9eR6PnPX/I7vm5vlQORA5ACRA5EDbn1d1/VDhrq363JFbg+drv/qup7c2c1ygMiByIHIASIHb66tx/JT38Luejc5t4fO3l9wZey1v/nUyqdZDkQORA4QORA54Fawx7Lr3eS9Z3/HDsbJ43QdOVef7Kp4d90fsxxYWILIASIHIgfcCvZYPsvtYX1+X99pdbPzf8HcLu0rcvfZLAcWliBygMiByAG32iqWKxWnya7L09657hpX1z3MVUdztb7TvjtqlgMLS0DkQORA5ICA43osJ/fCzo099+b4abuZ18Y1ecdy30o1y4GFJSByIHIgckDAI3fo3B46uRpmroI6WWXtqhmu/M1kdbSrojtZnzTLgYUliBwgciBywIvadt7ZW5GbPHKXXG12bw/hyl3NVVBPe1bNcmBhCSIHiByIHPCi4Hcsn9U6GFfO9Y67tOTqeF2/zt77U1PrCzXLgYUlIHIgcoDIwTGC37HMVYpq9cnJfsXJPb67zj7Zr5h7i39v1dcsBxaWIHKAyIHIAd/W9lb4itO+YznptHeuc3d+cqRd91nFEiwsAZEDkQNEDo7xOO2C9tbfatez8l+T3YArdyP3X5NPQtfzM1kDN8uBhSWIHCByIHLArY/tsZz8tmRtFDmfcX9y9eTcccxyYGEJIgeIHIgc8G2jFcuarlrf+W80d8ntszNZacxd4d5nwywHFpYgcoDIgcgBt4IVy1wv4md8KfH870a+4/3pGkXuqTPLgYUliBwgciBywK3N37Hc26FX20F78iuIe7+9ubLbe23n9K77nOOtcLCwBEQORA4QOdgkWLGc3LX5tO9Pdu10U6sHnlb96/rdu8be9XuZ5cDCEhA5EDkQOSBgtMey1sW3cpycyevJ9TR2VeRy1dHJce2taprlwMISRA4QORA54FZbxTJXp6pVNVeOU7ue2pFr97B29snOzMn3+r0VDogciBwgciBy8AOM9lh2vXN92i7SNV1n31v9m9ybuzaK3E5AZjmwsAREDkQORA4IaKtYTlbAJvd/qf3N3l7Nmp/c9zh5LrMcWFiCyAEiByIH3Aq+Fb5icifud6w07u1B7XJal+Pes5vlwMISRA4QORA54NbXdV2hQ09+2fL870/mrjlX482dPfck1J5DO++AhSUgciBygMjBMTbvvLNi75ckV66n61y1r1Z2/RanVX27qpFdIzXLgYUlIHIgciBywIhgj+WzvXtPd13zs719j13Xk7s/uXHlfq/a2c1yYGEJIgeIHIgc8G1tFcvTanS1K8yNffKuTnZUnt/leNo3BMxyYGEJIgeIHIgccGt0r/C9O6es/M1p32CcrPpOynWBnn9/zHIgciBygMiByAG3Nu8V3uW5ulWr9eU6D1fOdf478rWxn9bLOnnNZjmwsASRA0QORA540SN36FzNp6v2WKv+TVY1u/o5T6uOvuMuP2Y5sLAERA5EDkQOGPGYPNlknWrvLi0r55q8wr3f1axd896dibqeQ7McWFiCyAEiByIHvOjxqQPLfRdxbw3ztPvzrKszc7KeXBuFWQ4sLAGRA5EDkQMCPrZiWes8zH3rsmsUK9eT67qc3A1n7zvguYquWQ4sLEHkAJEDkQNujVYsJ3sIc9c8WSHMVUdz70HX7k+uN3JvvdQsBxaWIHKAyIHIAS8KViz37h6+963wXIfn5DV3/cqT92fvU2eWA5EDkQNEDkQO+Lav67rcBTDLgcgBIgciB4gciByIHCByIHKAyIHIASIHIgciB4gciBwgciBygMiByIHIASIHIgf8yn/1l9BVbtgB6gAAAABJRU5ErkJggg==","de":"data:image/png;base64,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"},"ptitzabris":{"fr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAGIAQAAAABzOEqLAAAC5UlEQVR4nO2bzW7cMAyEZ4p9/1eeHoak5EML5LCsKtOAN9nAHyKZ4D9F4YfXr58CQwwxxBBDXEh8AID+XRRFAf4EBQLan2ha1XuJD4B65wIIWBYARAikCG1SOXMftxCWR+mBlQQERAGyXB5PnLmPKwlSoAhAgkCRgMXzD1f1akKwXmwyEPQ3omNV7yHCXuUbL6sUfkRgWKySyZn7uIWwPFIZ7DzijjhLFHd1OXMftxDcbRFtrqwkVERa4tirNsL5h3MOAIAoR1UIDUEqR8jnzH1cRpCCIDkJifTDWiIq9IPdq3ohwXrXoiolVES9Kzn0j9GPJoKR/8nhlLUFUTJxms7JB7sIv2oy9CB8BtN4CXR+2LuqVxKRf7hWFe4CWcsSxc3Ba+pXXyc+QL7otFlZtmIWFRFVk7FXTUREU0oZgBFxKfRGWp7/4H3cQoQs7B/s0VWVRVScNf7j+0Q1nrT3n8KZ2K2wqu6TD3YRBBni4JLGM7wa/eginG2ICI9Be3RlNSsvta7qlYS9tPtQabKE3Y4xY+HGVb2XyGyDFUGt4iGjbpI6ovEfXyecf1ROjnj/ZaaoUpKJdxuINe+zBVgR+Faou0VZp+7jLkJuzIqReFRJV6TvUJzWVb2RgHwhK7rxUX9RDjQoHj5zH7cQaa9yqkfkmorbM3RGlevQfdxCrN54CSDvfexn66efuY/LiKjnupClNE9ZZ6w0vXlVbyXIpRNZV7QPZ001kNP/6CKkLB0Snl5gOffM3/tX9Woi+xzMgdFtqj0rWOPPmwhypXtr4Cd7tO6tA5N/NBDP+cQ186P8Us2o6X/01kuihljtqKyUZDYy8z5t8ljnoxiawTwdhVVvn3piA/E4H7Viq5rmtUS2AuOh+7iSEJlj1NERQXwRlDL6D/ZxERES2I4cWBD6I9GxqvcQz/NRWzewzkA7W2SZsDP3cRdB0qZKeSinpkv26u/4j68Tz7NP3/kfQwwxxBBD3Ef8BhqTjA0mDZpQAAAAAElFTkSuQmCC","en":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAGIAQAAAABzOEqLAAAC+ElEQVR4nO1byW5jMQwjB/n/X+YcKMmvOUxRDKIatpJD32KikhXtMoUffv78FDCIQQxiEIM4EPECAPpaFAiBInwFCtRjRRNV9yJeALzPoLedEkX6iRAyyhW78nEKwvIALRNRBAGrRt5Aa8WufByJkL8CCAIi0m79JlVXIV7PGyq0gAq9oPAukD35OAUR8vCOiwKtGJYKUiZYMtmTj1MQkJRbrX981+I9+TgF8QLWb1/LZDnS4jPQbaTqXoTzD8W+a4VShEg5ypIvJv/4PML6UcEsKAgE/Yzl2mnv0kTV7YjI9khZFSQtT+7MpHL0nfk4BMHY/CqQcCmMCBK0zWql6koEVRfpQsKhh3CeTr6NqssRIQlJduIiqYfrKJm1UnUlYtWvkEEUlEm6ryJXT7HsyccpCNursFqU6yPpym2nMurFxLtdCLnYLtiTh3RoFQlJZB6/Mx+HIOgICgxRMOq7FoWTdDIM1sZ8HIBIe8X1qIxW2ihW8jH2qgVhwySFeggkJEZjkACj1NtK1ZUIZiO2OrPZPbeC6JGNjH40ISiIGdEKkH0FMzWEG+oa//FxBKvxlJ1yKgu8WbTKt2OvmhAiwQytQjLWmRwtcYlx8vMeBNN52FvIF3by9u6oztTOfJyDkEMobzwtmvAgrJCY3VRdiKhKCVg+AxVLLUfiUGviqx4EQYe6ktXDcoi4K0Qz/agGRMyLhnJE7lEDJXyMlmSnZE8+jkI4qJJkk7Q65iovvkoqG/NxDCKnGAiB9JyPZMvl6EqVouzMx0mIR+XEmYflwOgaApj67ucROZ+YjiL+yi+0XiB6IDOf+FFEzTMA2ZFyoT3nr7Qe91F1L+LL+ahMNhQyyX7UF7HtyccpiLfzUYr2kyd385a5YPLBTyPez0dFYJvJuChVKqiJr5oRMf0WRww8xssoK07+0Y7IXkgMm6wzOZGG/A5VNyLWoZz45EhDHpIaf97pP+K3b6VQnTx/BFjKqcVN+TgFQX2/5n//xyAGMYhBDOI8xF/B05n5EyqEQgAAAABJRU5ErkJggg==","de":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAGIAQAAAABzOEqLAAAC+klEQVR4nO1b2W4cMQwji/3/X2YfRMmeogeCYgzHVgIkk2SIWKvVRWoofPHjx1cBjWhEIxrRiAMRHwBgXIsQITC+QgAFarpj0anuRXwAxOsM+jtEkfEbgeGZvGNXO05BhD/SF5Q9IYCiCIZXJm/taceRCAGQJIAgIAICpT8jVpzqKsRn/oGqOHGUUBkfS091L8L+qMIBRmCEV5A+wfDJnnacgnB+isu/fI6b97TjFMQHGO99jZRFxPXU6C481b2ImD/k112jlSJEKrosxUXPH+8jon4QGQIUBILRXLFKO6O6LDrVvQjnq2kszwIOsdosYKSuPe04DSEnq3AHa/qDCBKMnLX6VPchzE4p8xLkSZx2zlzkl53qXsQ0D7qUj/BgVIwxoLPr+dsI84nR3jpIakh3FqNvaf5qEUKUlDlLhJQ9L0FQM727sx3HIPQbHhdkhIiiG845fmc7vj9iUpuSPYQcJ2IoVBhVftGp7kXErPForpIvUY4fdhN6Pl+EiMSkwZqQkBjCoADQVO/SU12J4JBqa+LIOHHGqmmk4+N9BFPoGDzJ4K6QhSMKScfH+4jSz5O8coikBuXeCrVisqkdRyFEicpZMF55CllBAFBVXja24xQELXV4g0FQDuwxJtILDmtPdTNCpQYGnQu5y6V7K+RO1t52fHtE9ldKQj1r+qwUwjph91fLEKELSorwMHulKPPhmtajFiDG/q43GDRFiSleAKXW7mrHKYjSP7JK4Jmy0gsphuxqxymI3IdL8SMZq4iT/I0lqdajXkcMfdBriKnd2jsRFS7lvV/yOiL59iRzTZSkGsjpD/bNnnacgqj6AFiRIkr3qF3Feat6TztOQTyej0LVj9KkkAVk6anuRTyfj8pLr795KMFIXotOdS/i+XwUYK0wh3H3WXZV84mrEUG4+xGDWOOlaUX1fL4aUdoUJqId3qtufnclv/vLQ4K10pATe9fzlfXD7/0ICtWT51OD5V3FRae6F0H9+57//R+NaEQjGtGI8xA/AQsCjgi2jxuWAAAAAElFTkSuQmCC"}};
+const LIGHT_QR_IMAGES=LIGHT_QR_IMAGES_BY_GITE[gite];
+const ADVICE_QR_IMAGES={"grandzabris":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACeklEQVR4nO2awW7DMAxDyaH//8vcQaLsDNihQLzai9qhS5N3IBRBFRVReOP19Q7cdNNNN930QvoFAIxjEfIxBOafry5W8gz6BSBiCcZ/Md8CQGlc3Un34TRJwCGnIIAEEcmdVzfUfTYth5ZO9k8peQZNEIBAEIpq7ur9x0r+LR31O3NZWUDmUAtTpu+j+1QakhxO/fIe4D66T6VfwMjfaE/qCOIlu3fSfSod/bd+tuDuBqcevPvvO2hmc60MbvgcAMxirugS4+Q+uo+mKZGR1nk6Yk03iMofz810H0hTyPSulkRVPqqeAF1PbqSlspIIeykfgGKd2E33gTRnF8lw8/aWMUbx+dVKHkTn8IQQCZWvF0Rf63nVPXTmb3QgjPZb6epVzYszfh/dR9OCIpPlSl3+PkKvnsfeSouUonw44zlcJ4G8DbvpPo+e+sFyNfY95e2pBPfRfTYtEFI+ZBiWE7aXvNArlfx32v1gjmHhTEe2g9P8arGSZ9CjgrhmTKYyb0DMUlYreQZd8bbZydoRkfeXvB8b6T6aZpWT+KUUxGxUIMluZzvdB9JZv7NDsZ23/ZlG353ft9D2lw7pmJfkGooH4MuVPIP282K6+a6vw1W6zOyk+1SaPzo/j004mZ/qEDfSfSpd+S1yfnSmWPsZKb5cyTPo6/xbVardAbL771vpy35sfNILmkTMDeUZyka6T6Wv+7HZDTKWTxA1pvdPbqSzfruMCLV/rAh4Jj+XK3kG/bp8y5mJu5XhfNT7EAvofLpTK5uxWth+/kb6sh9rU0+W+RkLQKuVPIOOeGf6xsP5abcqfZCTfiPdp9KX/vujSppuuummm37n9Q0nk0XGBamIIwAAAABJRU5ErkJggg==","ptitzabris":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACh0lEQVR4nO2byW4DMQxDySL//8vsgZLGPgbwJHZGabM4fgdCFWQtLoU3Hn/vwE033XTTTd9IvwCA/iwAFAXK3/rTsLuP7lPpFwDbEvSvAIEiBEBeIqy+j+7DaZKwR4v0O2xj1u5nlPw4/ZqXdCyhABEgxE8peSIdbi2QZC6/ouRX6fDvsmvEa4Vvc97dR/eptO19BQ3x+vFq3N1H96n0C8AUNeRDkqLs5ePuPrpPpZ1/+1RUODUgELXw3u1KHkQLEFSvFCgSlA0PKWLKZrpPpZ1eO9OGANsaolDhu+udJfSQfytKeIcTwu+uNtX2XkNnPph+TIlOBaPeyb/B7UqeQUdrKjpTqi+jWVXV5v1KnkFDkqLCqScEeSNrTHm9j+5T6XLpqwsoZt4dNQ+QLdp9dJ9KR/6NMDUiqkTgtrkV5c9Ouk+lXV9mFZmpn7NwXoWP2r9X0oIyCSegLHboVBDVudpN93n0lQ8KQ0LC9OjqELa9l9AcjkmfkEMGmJPLalrto/tUunLrSlAiOYm4nVTH74U0yarh/VZZOFmzzU8oeQitwbGdDzKeyonPh5Q8ghZFjfOc6M3CrZTrDspmuk+lbWVPdJz+1QGqvIPS8XspHdm2s3BWnVmlJzt+L6HTqJl3A8ha05aebkTso/tUOucNYswvPS+OeI6679P59xqao//WxQcXPhVQysv30X0qPd2Pla9p1uFpk1NVYe6j+1R6uh8b9c7Qgs0rEd0/WURH/GYNd6oLm6P5SA1vV/JEmhQh5oiYNW3r83IRPd9HVrzmvzbk0Ccvbu6j+3BaOVbwbEF5PyL6st7eUPdx9HQ/llnCl1Orxsm3K3kGPeXfX1XSdNNNN930O49/46k75PkmIrkAAAAASUVORK5CYII="};
+const LIGHT_KEY='ozabris_tv_eclairage_'+gite+'_v1';
+const LIGHT_SESSION='ozabris_mobile_eclairage_'+gite+'_v1';
 let mobileAuth=null,lightBusy=false,lightData=null,lightCooldownUntil=0,lightFeedbackCode='';
 let lightGeneration=0;
 function t(key){return translations[language][key]||translations.fr[key]||key}
@@ -401,7 +466,16 @@ function setLinks(){
  $('guestQrLink').href='conseils.html?gite='+gite;
  $('adminButton').onclick=()=>{location.href='admin.html?gite='+gite};
  $('triLink').href=TRI;
- setText('giteName',gite==='grandzabris'?'Grandzabris':'Ptitzabris');
+ setText('giteName',giteLabel);
+ setText('lightSetupTitle','Configuration éclairage '+giteLabel);
+ $('lightLedStatus').hidden=!isPz;
+ $('lightStatuses').classList.toggle('has-led',isPz);
+ if(isPz){
+  $('lightIntro').dataset.i18n='lightIntroPz';
+  $('lightMenuSub').dataset.i18n='lightMenuSubPz';
+  $('lightStarsSub').dataset.i18n='lightStarsSubPz';
+ }
+ $('lightTVBack').hidden=!lightingTV;
 }
 function mobileAdviceUrl(){return new URL('conseils.html?gite='+gite,location.href).href}
 function qr(id,url,size=116){
@@ -413,7 +487,10 @@ function initQR(){
  const base=location.href;
  qr('qrHome',new URL('index.html?gite='+gite,base).href);
  qr('qrGuide',new URL('guide.html?gite='+gite,base).href);
- qr('qrConseils',mobileAdviceUrl());qr('qrSanibroyeur',SAN);qr('qrTri',TRI);qr('guestQr',mobileAdviceUrl(),150);
+ qr('qrConseils',mobileAdviceUrl());qr('qrSanibroyeur',SAN);qr('qrTri',TRI);
+ const adviceQR=$('guestQr');
+ const img=document.createElement('img');img.src=ADVICE_QR_IMAGES[gite];img.alt='QR code';img.width=132;img.height=132;
+ adviceQR.replaceChildren(img);
 
 }
 function startPhotos(){
@@ -451,10 +528,10 @@ function applyGuest(guest){
  const nextScope=guestIdentity(guest),changed=guestScope!==nextScope;
  if(changed){closeNotice();previousStates=null;lightGeneration++;lightData=null;lightFeedbackCode=''}
  currentGuest=guest;guestScope=nextScope;language=guest?getLanguage(guest.langue):'fr';translatePage();
- if(!guest){setText('welcomeTitle',t('generalWelcome'));setText('stayText',t('generalStay'));$('guestQrPanel').hidden=true;clearGuestTimer();syncLighting();return changed}
+ if(!guest){setText('welcomeTitle',t('generalWelcome'));setText('stayText',t('generalStay'));$('guestQrPanel').hidden=true;$('welcomePanel').classList.remove('has-guest-qr');clearGuestTimer();syncLighting();return changed}
  const firstNames=extractFirstNames(guest),namesText=firstNames.join(' & ');let title=t('generalWelcome');
  if(firstNames.length){if(language==='de')title='Willkommen, '+namesText+' !';else if(language==='en')title='Welcome, '+namesText+' !';else if(firstNames.length>=2)title='Bienvenue à Zot, '+namesText+' !';else title='Bienvenue aou, '+namesText+' !'}
- setText('welcomeTitle',title);setText('stayText',t('personalStay'));setText('guestQrTitle',t('guestQrTitle')+(namesText?' — '+namesText:''));$('guestQrPanel').hidden=!tv;
+ setText('welcomeTitle',title);setText('stayText',t('personalStay'));setText('guestQrTitle',t('guestQrTitle'));$('guestQrPanel').hidden=!tv;$('welcomePanel').classList.toggle('has-guest-qr',tv);
  scheduleExpiration();syncLighting();if(changed&&lightingTV&&lightingAllowed())refreshLighting();return changed;
 }
 async function apiGet(type){
@@ -514,6 +591,23 @@ function mobileLogout(code=''){
  mobileAuth=null;storeMobileAuth(null);lightGeneration++;lightData=null;lightFeedbackCode=code;syncLighting();
 }
 function lightStateLabel(v){return v==='on'?t('lightOn'):v==='off'?t('lightOff'):v?t('lightUnavailable'):'—'}
+let lightFitFrame=0;
+function fitTVLighting(){
+ if(!lightingTV||!document.documentElement.classList.contains('tv-light-view')||lightFitFrame)return;
+ lightFitFrame=requestAnimationFrame(()=>{
+  lightFitFrame=0;
+  if(!document.documentElement.classList.contains('tv-light-view'))return;
+  const section=$('eclairage'),panel=section.querySelector('.lighting-panel'),style=getComputedStyle(section);
+  const height=section.clientHeight-parseFloat(style.paddingTop||0)-parseFloat(style.paddingBottom||0)-2;
+  const required=panel.offsetHeight;
+  if(height<=0||required<=0)return;
+  // La transformation ne modifie pas la hauteur naturelle mesuree.
+  const scale=Math.min(1,height/required);
+  const fallback=scale<0.7;
+  section.classList.toggle('light-scroll-fallback',fallback);
+  document.documentElement.style.setProperty('--light-fit',fallback?'1':String(scale));
+ });
+}
 function renderLighting(){
  const panel=$('eclairage');if(!panel)return;
  const allowed=lightingAllowed();
@@ -521,6 +615,7 @@ function renderLighting(){
  setText('lightMode',d?({'Automatique':t('lightModeAuto'),'Ciel étoilé':t('lightModeStars'),'Soirée prolongée':t('lightModeExtend')}[d.mode]||t('lightUnavailable')):'—');
  setText('lightTerraceState',lightStateLabel(d&&d.terrasse));
  setText('lightBridgeState',lightStateLabel(d&&d.passerelle));
+ if(isPz)setText('lightLedState',lightStateLabel(d&&d.led));
  const timer=$('lightTimer'),fin=Date.parse(d&&d.fin||'');
  timer.hidden=!(d&&d.minuterie==='active'&&Number.isFinite(fin)&&fin>Date.now());
  if(!timer.hidden)timer.textContent=t('lightUntil')+' '+new Intl.DateTimeFormat(language==='de'?'de-DE':language==='en'?'en-GB':'fr-FR',{timeZone:'Indian/Reunion',hour:'2-digit',minute:'2-digit'}).format(new Date(fin));
@@ -541,15 +636,16 @@ function renderLighting(){
  if(!feedback&&remaining>0&&allowed)feedback=t('lightThrottle')+' '+remaining+' s';
  if(!feedback&&lightingTV&&!allowed)feedback=t('lightNoGuest');
  setText('lightFeedback',feedback);
+ fitTVLighting();
 }
 function renderLightingQR(){
  const lang=LIGHT_QR_IMAGES[language]?language:'fr';
  const url=LIGHT_QR_BASE+'&lang='+lang+'#eclairage';
  const box=$('lightQr');box.textContent='';
- const a=document.createElement('a');a.href=url;
  const img=document.createElement('img');img.src=LIGHT_QR_IMAGES[lang];
- img.alt=t('lightPhone');img.width=200;img.height=200;
- a.appendChild(img);box.appendChild(a);
+ img.alt=t('lightPhone');img.width=200;img.height=200;img.dataset.url=url;
+ // Le QR est destine au telephone, pas a la navigation par telecommande.
+ box.appendChild(img);
 }
 function syncLighting(){
  if(lightingMobile){
@@ -560,13 +656,14 @@ function syncLighting(){
   $('lightMenu').hidden=!paired;
   $('eclairage').hidden=!paired;
   $('lightQrPanel').hidden=!(paired&&currentGuest);
+  $('lightLayout').classList.toggle('has-light-qr',paired&&!!currentGuest);
   if(paired&&currentGuest&&lastQrLanguage!==language){
    try{
     renderLightingQR();lastQrLanguage=language;
    }catch(error){
     // Une erreur d'affichage du QR ne doit jamais effacer un sejour valide.
     console.warn('QR eclairage indisponible',error);
-    $('lightQrPanel').hidden=true;
+    $('lightQrPanel').hidden=true;$('lightLayout').classList.remove('has-light-qr');
    }
   }
  }
@@ -602,10 +699,13 @@ async function postAndPoll(fields,statut){
 }
 async function lightRequest(commande){
  if(!lightingAllowed())throw Error('Access not available');
- const fields={gite:'grandzabris',commande};
- if(lightingTV){fields.action='eclairageGrandzabris';fields.tvkey=tvKey()}
- else{fields.action='eclairageGrandzabrisMobile';fields.session=mobileAuth.session}
- return postAndPoll(fields,'statutEclairage');
+ const fields={gite,commande};
+ const action=isPz?'eclairagePtitzabris':'eclairageGrandzabris';
+ if(lightingTV){fields.action=action;fields.tvkey=tvKey()}
+ else{fields.action=action+'Mobile';fields.session=mobileAuth.session}
+ const result=await postAndPoll(fields,'statutEclairage');
+ if(result.gite&&result.gite!==gite||result.commande&&result.commande!==commande)throw Error('Incorrect scope');
+ return result;
 }
 function handleLightError(r){
  if(r.code==='jour'){lightMessage('lightDay');return}
@@ -655,9 +755,9 @@ async function loginLighting(e){
  if(!/^\d{6}$/.test(pin)){lightMessage('lightPinWrong');return}
  lightBusy=true;lightMessage('lightBusy');
  try{
-  const r=await postAndPoll({action:'verifierVoyageur',gite:'grandzabris',pin},'statutVoyageur');
+  const r=await postAndPoll({action:'verifierVoyageur',gite,pin},'statutVoyageur');
   const guest=r.voyageur||{},expiry=Date.parse(guest.expirationTV);
-  if(r.etat!=='valide'||!/^[a-f0-9]{64}$/.test(r.session||'')||guest.gite!=='grandzabris'||guest.actifTV!==true||!Number.isFinite(expiry)||Date.now()>=expiry){lightMessage('lightPinWrong');return}
+  if(r.etat!=='valide'||!/^[a-f0-9]{64}$/.test(r.session||'')||guest.gite!==gite||guest.actifTV!==true||!Number.isFinite(expiry)||Date.now()>=expiry){lightMessage('lightPinWrong');return}
   mobileAuth={session:r.session,expiration:expiry,language:getLanguage(guest.langue)};storeMobileAuth(mobileAuth);
   language=mobileAuth.language;lightGeneration++;lightData=null;lightFeedbackCode='';translatePage();syncLighting();
  }catch(e){lightMessage('lightFail')}
@@ -672,14 +772,14 @@ function setupLighting(){
   $('lightSetup').hidden=!lightingSetup;
   if(lightingSetup){
    $('pairLight').onclick=()=>{
-    const k=window.prompt('Clé TV Grandzabris (32 caractères minimum) :','');
+    const k=window.prompt('Clé TV '+giteLabel+' (32 caractères minimum) :','');
     if(k===null)return;
     if(!validTVKey(k.trim())){setText('setupFeedback','Clé invalide : 32 caractères minimum.');return}
     try{localStorage.setItem(LIGHT_KEY,k.trim());setText('setupFeedback','Clé enregistrée sur cet appareil.')}catch(e){setText('setupFeedback','Stockage local indisponible.')}
     syncLighting();if(lightingAllowed())refreshLighting();
    };
    $('forgetLight').onclick=()=>{try{localStorage.removeItem(LIGHT_KEY)}catch(e){}lightGeneration++;lightData=null;setText('setupFeedback','Clé supprimée de cet appareil.');syncLighting()};
-   $('finishSetup').onclick=()=>{const u=new URL('index.html?gite=grandzabris&tv=1',location.href);location.replace(u.href)};
+   $('finishSetup').onclick=()=>{const u=new URL('index.html?gite='+gite+'&tv=1',location.href);location.replace(u.href)};
   }
  }else{
   document.documentElement.classList.add('mobile-light');
@@ -687,7 +787,7 @@ function setupLighting(){
   mobileAuth=readMobileAuth();if(mobileAuth)language=mobileAuth.language||language;
   $('lightLoginForm').addEventListener('submit',loginLighting);
   $('lightLogout').onclick=()=>mobileLogout();
-  $('lightBack').href='index.html?gite=grandzabris';
+  $('lightBack').href='index.html?gite='+gite;
   $('lightBack').dataset.i18n='lightGoHome';
  }
  syncLighting();
@@ -709,7 +809,9 @@ function tvKeys(){
  function visible(el){return !!(el&&!el.disabled&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none')}
  function focusOn(el,scroll=true){
   if(!visible(el))return;el.focus({preventScroll:true});
-  if(scroll&&!(tvBar&&tvBar.contains(el)))el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
+  const fitLight=currentZone===$('eclairage')&&document.documentElement.classList.contains('tv-light-view')
+      &&!$('eclairage').classList.contains('light-scroll-fallback');
+  if(scroll&&!fitLight&&!(tvBar&&tvBar.contains(el)))el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
   if(notice.hidden)lastFocus=el;
  }
  function zoneControls(zone){
@@ -725,8 +827,56 @@ function tvKeys(){
   if(currentZone===home)return visible(lastMenu)?lastMenu:menu.querySelector('a');
   return zoneControls(currentZone)[0];
  }
- function returnMenu(){currentZone=home;menu.scrollIntoView({block:'center',behavior:'auto'});focusOn(visible(lastMenu)?lastMenu:menu.querySelector('a'))}
- function enterZone(target){if(target.hidden)return;currentZone=target;target.scrollIntoView({block:'start',behavior:'auto'});focusOn(zoneControls(target)[0])}
+ function updateLightViewport(){
+  // Read actual entertainment bar position, not a hard-coded screen height.
+  const bar=$('ozabris-tv-bar');
+  let space=100;
+  if(bar&&bar.getClientRects().length){
+   const r=bar.getBoundingClientRect();
+   if(r.height>0&&r.top>0&&r.top<innerHeight)space=Math.ceil(innerHeight-r.top);
+  }
+  document.documentElement.style.setProperty('--light-bar-space',space+'px');
+  fitTVLighting();
+ }
+ function returnMenu(changeHistory=true){
+  const wasLight=document.documentElement.classList.contains('tv-light-view');
+  document.documentElement.classList.remove('tv-light-view');
+  document.documentElement.style.removeProperty('--light-fit');
+  $('eclairage').classList.remove('light-scroll-fallback');
+  currentZone=home;
+  if(wasLight&&changeHistory&&location.hash==='#eclairage'){
+   if(history.state&&history.state.ozabrisLight)history.back();
+   else{const u=new URL(location.href);u.hash='';history.replaceState(history.state,'',u.href)}
+  }
+  menu.scrollIntoView({block:'center',behavior:'auto'});
+  focusOn(visible(lastMenu)?lastMenu:menu.querySelector('a'));
+ }
+ function enterZone(target,changeHistory=true){
+  if(target.hidden)return;
+  currentZone=target;
+  if(target.id==='eclairage'){
+   updateLightViewport();
+   document.documentElement.classList.add('tv-light-view');
+   fitTVLighting();
+   if(changeHistory&&!(history.state&&history.state.ozabrisLight)){
+    const u=new URL(location.href);u.hash='';
+    if(location.hash==='#eclairage')history.replaceState(history.state,'',u.href);
+    u.hash='eclairage';history.pushState({ozabrisLight:true},'',u.href);
+   }
+   const auto=target.querySelector('[data-light-command="auto"]');
+   focusOn(visible(auto)?auto:$('lightTVBack'),false);
+   refreshLighting();
+  }else{
+   document.documentElement.classList.remove('tv-light-view');
+   target.scrollIntoView({block:'start',behavior:'auto'});focusOn(zoneControls(target)[0]);
+  }
+ }
+ window.addEventListener('resize',updateLightViewport);
+ if(tvBar&&typeof ResizeObserver!=='undefined')new ResizeObserver(updateLightViewport).observe(tvBar);
+ window.addEventListener('popstate',()=>{
+  if(location.hash!=='#eclairage'&&document.documentElement.classList.contains('tv-light-view'))returnMenu(false);
+  else if(location.hash==='#eclairage'&&!$('eclairage').hidden&&!document.documentElement.classList.contains('tv-light-view'))enterZone($('eclairage'),false);
+ });
  function enterBar(){
   if(!tvBar||!notice.hidden)return;const buttons=zoneControls(tvBar);if(!buttons.length)return;
   zoneBeforeBar=currentZone;focusBeforeBar=document.activeElement;
@@ -744,6 +894,10 @@ function tvKeys(){
    const index=list.indexOf(current),step=direction==='ArrowRight'?1:-1,next=index<0?0:(index+step+list.length)%list.length;focusOn(list[next],false);return;
   }
   if(!list.includes(current)){focusOn(firstControl()||list[0]);return}
+  if(notice.hidden&&currentZone===$('eclairage')&&direction==='ArrowUp'&&
+     current.matches('[data-light-command="auto"],[data-light-command="etoiles"]')){
+   focusOn($('lightTVBack'),false);return;
+  }
   const a=rectCenter(current);let best=null,bestScore=Infinity;const horizontal=direction==='ArrowLeft'||direction==='ArrowRight';
   list.forEach(el=>{
    if(el===current)return;const b=rectCenter(el),dx=b.x-a.x,dy=b.y-a.y;let primary,secondary;
@@ -761,8 +915,9 @@ function tvKeys(){
    e.preventDefault();e.stopPropagation();if(e.repeat)return;const list=controls(),el=document.activeElement;
    if(list.includes(el))el.click();else focusOn(firstControl()||list[0]);return;
   }
-  if(key==='Escape'||key==='BrowserBack'||key==='GoBack'||e.keyCode===461){
+  if(key==='Escape'||key==='BrowserBack'||key==='GoBack'||key==='Back'||key==='Backspace'||e.keyCode===461||e.keyCode===4||e.keyCode===10009){
    if(!notice.hidden){e.preventDefault();e.stopPropagation();closeNotice()}
+   else if(document.documentElement.classList.contains('tv-light-view')){e.preventDefault();e.stopPropagation();returnMenu()}
    else if(tvBar&&currentZone===tvBar){e.preventDefault();e.stopPropagation();leaveBar()}
    else if(currentZone!==home){e.preventDefault();e.stopPropagation();returnMenu()}
   }
