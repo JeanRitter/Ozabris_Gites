@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12263a">
+<title>Les conseils — Les Ozabris</title>
+<style>
+:root{
+ --bleu:#12263a;--bleu2:#25465f;
+ --or:#c5a880;--creme:#f6f1e8
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,Helvetica,sans-serif;color:var(--bleu);
+ background:linear-gradient(
+ rgba(246,241,232,.92),rgba(246,241,232,.95)
+ ),url("fond_page.png") center/cover fixed
+}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{
+ outline:4px solid #e9aa31;outline-offset:3px
+}
+header{
+ padding:22px 15px;text-align:center;
+ background:linear-gradient(135deg,var(--bleu),var(--bleu2));
+ border-bottom:5px solid var(--or);color:white
+}
+.logo{
+ width:95px;height:95px;border-radius:50%;
+ border:3px solid var(--or);object-fit:cover;background:white
+}
+h1{font-size:clamp(27px,4vw,42px);margin:12px 0 6px}
+header p{color:#e9dac5}
+nav{
+ display:flex;flex-wrap:wrap;gap:10px;
+ justify-content:center;margin-top:18px
+}
+nav a,nav button{
+ padding:12px 17px;background:#ffffff1a;
+ border:1px solid var(--or);border-radius:11px;
+ color:white;font-size:15px;font-weight:bold;
+ text-decoration:none;cursor:pointer
+}
+nav a:hover,nav button:hover{
+ background:var(--or);color:var(--bleu)
+}
+main{max-width:1350px;margin:auto;padding:28px 16px 45px}
+.intro{text-align:center;margin-bottom:27px}
+.intro h2{font-size:clamp(24px,3vw,34px)}
+.intro p{font-size:17px;line-height:1.5}
+.status{
+ max-width:850px;margin:15px auto;padding:15px;
+ background:white;border-radius:12px;text-align:center
+}
+.status:empty{display:none}
+.status.error{background:#fff0f0;color:#a13535}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:22px
+}
+.card{
+ display:flex;flex-direction:column;overflow:hidden;
+ background:white;border-radius:18px;
+ border:1px solid #c5a88080;
+ box-shadow:0 7px 22px #0002
+}
+.card-photo{
+ display:block;width:100%;padding:0;border:0;
+ background:#e8e2d9;cursor:pointer
+}
+.card-photo img{
+ width:100%;height:235px;display:block;object-fit:cover
+}
+.card-body{
+ padding:20px;display:flex;flex-direction:column;flex:1
+}
+.card h3{font-size:21px;margin:0 0 12px}
+.card p{
+ margin:0 0 18px;line-height:1.55;font-size:16px;
+ white-space:pre-line;flex:1
+}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.btn{
+ flex:1 1 auto;padding:12px 14px;border:0;
+ border-radius:10px;background:var(--bleu);color:white;
+ font-weight:bold;font-size:15px;text-align:center;
+ text-decoration:none;cursor:pointer
+}
+.btn.gold{background:var(--or);color:var(--bleu)}
+.qr-panel{
+ max-width:720px;margin:40px auto 0;padding:25px;
+ background:white;border:2px solid var(--or);
+ border-radius:18px;text-align:center
+}
+.qr-holder{
+ display:flex;justify-content:center;
+ margin:16px auto;min-height:160px
+}
+.qr-holder img,.qr-holder canvas{max-width:100%}
+footer{
+ background:var(--bleu);color:#e9dac5;
+ text-align:center;padding:24px 15px
+}
+.modal{
+ position:fixed;inset:0;z-index:9999;display:none;
+ justify-content:center;align-items:center;padding:14px;
+ background:rgba(9,19,30,.96)
+}
+.modal.open{display:flex}
+.modal-box{
+ width:min(1050px,100%);max-height:95vh;overflow:auto;
+ padding:20px;border-radius:18px;
+ background:white;text-align:center
+}
+.close{
+ position:sticky;top:0;float:right;
+ width:49px;height:49px;border:0;border-radius:50%;
+ background:var(--bleu);color:white;
+ font-size:27px;cursor:pointer
+}
+.modal-image{
+ display:block;max-width:100%;max-height:49vh;
+ margin:10px auto;object-fit:contain;border-radius:12px
+}
+.modal-description{white-space:pre-line;line-height:1.55}
+.modal-qr{
+ display:flex;justify-content:center;margin:14px auto
+}
+.modal-website{
+ display:inline-block;margin:10px auto;padding:14px 24px;
+ border-radius:10px;background:var(--or);
+ color:var(--bleu);font-weight:bold;text-decoration:none
+}
+.hidden{display:none!important}
+@media(min-width:1300px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .card-photo img{height:270px}
+}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ main{padding:20px 12px 35px}
+ .modal-box{padding:12px}
+}
+
+/* TELEVISION */
+.tv-layout{display:none}
+body.tv-mode{
+ height:100vh;height:100dvh;min-height:0;
+ overflow:hidden;
+ background:linear-gradient(
+ 135deg,#12263a,#25465f 65%,#12263a
+ );
+ color:var(--creme)
+}
+body.tv-mode header,
+body.tv-mode .intro,
+body.tv-mode #cards,
+body.tv-mode .qr-panel,
+body.tv-mode footer,
+body.tv-mode #status{display:none!important}
+body.tv-mode main{
+ width:100%;max-width:none;
+ height:100vh;height:100dvh;
+ min-height:0;padding:0;overflow:hidden
+}
+body.tv-mode .tv-layout{
+ height:100%;display:flex;flex-direction:column;
+ gap:8px;padding:9px 14px 11px;overflow:hidden
+}
+.tv-top{
+ display:flex;align-items:center;gap:15px;
+ flex:0 0 auto;min-height:42px;
+ padding:5px 10px 7px;border-bottom:2px solid var(--or)
+}
+.tv-home{
+ flex:0 0 auto;display:inline-flex;
+ align-items:center;justify-content:center;
+ min-height:48px;padding:9px 16px;
+ border:2px solid var(--creme);border-radius:10px;
+ background:var(--or);color:var(--bleu);
+ text-decoration:none;font-weight:bold;
+ font-size:clamp(14px,1.55vw,20px);
+ opacity:1!important;cursor:pointer!important
+}
+.tv-home:focus,.tv-home.tv-focused{
+ outline:5px solid #ffcc48!important;
+ outline-offset:3px!important;
+ background:#fff2c4!important;color:var(--bleu)!important
+}
+.tv-welcome{
+ flex:1;margin:0;text-align:center;color:#f7e5c5;
+ font-size:clamp(18px,2.5vw,33px);
+ line-height:1.15
+}
+.tv-summary{flex:0 0 auto;min-height:0}
+.tv-menu-title{
+ color:var(--creme);
+ font-size:clamp(13px,1.35vw,18px);
+ font-weight:bold;margin:0 0 4px
+}
+.tv-menu{
+ display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;
+ padding:2px 3px 7px;scroll-behavior:auto;
+ scrollbar-width:thin
+}
+.tv-item{
+ flex:0 0 auto;max-width:300px;min-width:135px;
+ min-height:47px;padding:7px 12px;border-radius:10px;
+ border:2px solid var(--or);
+ background:var(--creme);color:var(--bleu);
+ font-size:clamp(13px,1.25vw,18px);
+ font-weight:bold;cursor:pointer;
+ white-space:normal;text-align:center
+}
+.tv-item.selected{
+ background:var(--or);border-color:var(--creme)
+}
+.tv-item:focus{
+ outline:4px solid #ffcc48!important;
+ outline-offset:2px;background:#fff2c4
+}
+.tv-detail{
+ flex:1 1 0;min-height:0;
+ display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);
+ overflow:hidden;background:var(--creme);
+ border:3px solid var(--or);border-radius:15px
+}
+.tv-photo-wrap{
+ display:flex;align-items:center;justify-content:center;
+ min-width:0;min-height:0;overflow:hidden;
+ background:#e7dfd1;border-right:2px solid var(--or)
+}
+.tv-photo{
+ display:block;width:100%;height:100%;object-fit:contain
+}
+.tv-detail-body{
+ display:flex;flex-direction:column;
+ min-width:0;min-height:0;overflow:hidden;
+ padding:11px 15px;
+ background:var(--creme);color:var(--bleu)
+}
+.tv-detail h2{
+ flex:0 0 auto;font-size:clamp(18px,2vw,28px);
+ line-height:1.15;margin:0 0 7px
+}
+.tv-description{
+ flex:1 1 auto;min-height:0;
+ overflow-y:auto;overscroll-behavior:contain;
+ font-size:clamp(13px,1.35vw,19px);
+ line-height:1.38;white-space:pre-line;
+ padding-right:5px;color:var(--bleu2)
+}
+.tv-bottom{
+ flex:0 0 auto;display:flex;align-items:center;
+ gap:13px;margin-top:5px;padding:6px 8px;
+ border-top:2px solid var(--or);
+ background:#fffaf2;border-radius:9px
+}
+.tv-qr{
+ flex:0 0 auto;
+ width:clamp(110px,19vh,155px);
+ height:clamp(110px,19vh,155px);
+ background:white;padding:4px;
+ border:2px solid var(--or);border-radius:5px
+}
+.tv-qr img,.tv-qr canvas{
+ display:block!important;width:100%!important;
+ height:100%!important
+}
+.tv-qr-label{
+ color:var(--bleu);
+ font-size:clamp(12px,1.3vw,18px);
+ font-weight:bold;line-height:1.35
+}
+.tv-link{
+ font-size:clamp(12px,1.1vw,15px);
+ color:var(--bleu);font-weight:bold;
+ overflow-wrap:anywhere
+}
+.tv-status{
+ flex:0 0 auto;margin:0;text-align:center;
+ font-size:15px;color:var(--creme)
+}
+.tv-status:empty{display:none}
+@media(max-height:540px){
+ body.tv-mode .tv-layout{
+ gap:4px;padding:5px 9px 7px
+ }
+ body.tv-mode .tv-top{min-height:32px;padding:2px 5px 4px}
+ .tv-home{min-height:36px;padding:5px 10px}
+ .tv-item{min-height:37px;padding:4px 9px}
+ .tv-detail-body{padding:6px 10px}
+ .tv-bottom{margin-top:3px;padding:3px 5px}
+ .tv-qr{
+ width:clamp(94px,18vh,124px);
+ height:clamp(94px,18vh,124px)
+ }
+}
+/* Fiches enrichies — Conseils V2.4 */
+.advice-category{color:#8f7350;font-weight:bold;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.advice-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 12px}
+.advice-fact{background:#fffaf2;border:1px solid #c5a88080;border-radius:9px;padding:8px 10px;overflow-wrap:anywhere;line-height:1.28}
+.advice-fact span{display:block;color:#76664f;font-size:.83em}
+.advice-fact strong{display:block;color:#12263a;font-size:1em}
+.advice-body-text{white-space:pre-line}
+.photo-count{position:absolute;bottom:9px;right:9px;color:white;background:#12263ae8;border-radius:12px;padding:5px 10px;font-size:12px}
+.tv-photo-wrap{position:relative}
+.tv-links{display:flex;gap:7px;align-items:flex-start;justify-content:center;flex-wrap:nowrap;width:100%;margin:auto}
+.tv-qr-item{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;flex:1}
+.tv-qr-item .tv-qr{width:min(100%,clamp(72px,13vh,122px));height:auto;aspect-ratio:1}
+.tv-qr-item .tv-qr-label{margin:4px 0 0;font-size:clamp(10px,1vw,15px);overflow-wrap:anywhere}
+.tv-qr-item a{color:inherit;text-decoration:none}
+.tv-detail h2{margin-bottom:5px}
+.tv-description .advice-category{font-size:.84em}
+.tv-description .advice-facts{margin:3px 0 7px;gap:5px}
+.tv-description .advice-fact{padding:5px 8px}
+.modal-gallery{display:flex;justify-content:center;align-items:center;gap:10px;margin:6px 0 10px}
+.modal-gallery button{border:0;border-radius:9px;padding:9px 13px;background:var(--bleu);color:white;cursor:pointer}
+.modal-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:15px 0}
+.modal-link-item{display:flex;flex-direction:column;align-items:center;gap:6px;width:152px;text-align:center;color:var(--bleu);font-weight:bold;text-decoration:none;font-size:13px}
+.modal-link-item>div{border:1px solid var(--or);background:white;padding:5px}
+.card-body .advice-facts{font-size:13px}
+.card-body .advice-body-text{white-space:pre-line;line-height:1.55}.card-body .actions{margin-top:14px}
+@media(max-height:540px){.tv-qr-item .tv-qr{width:min(100%,clamp(67px,14vh,94px))}.tv-description .advice-fact{padding:3px 5px}}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<header>
+<img class="logo" src="images/logo.jpeg" alt="Les Ozabris">
+<h1 id="title">Nos bonnes adresses</h1>
+<p id="cottage"></p>
+<p id="welcome"></p>
+<nav>
+<a id="home" href="index.html">← Accueil</a>
+<a id="guide" href="guide.html">Guide du gîte</a>
+<a id="admin" href="admin.html">Administration</a>
+<button id="refresh" type="button">↻ Actualiser</button>
+</nav>
+</header>
+
+<main>
+<section class="intro">
+<h2 id="introTitle">Découvrez La Réunion</h2>
+<p id="introText">
+Nos coups de cœur pour profiter de votre séjour.
+</p>
+</section>
+
+<div id="status" class="status" role="status"
+ aria-live="polite">Chargement des recommandations…</div>
+
+<section id="tvLayout" class="tv-layout">
+<div class="tv-top">
+<a id="tvHome" class="tv-home" href="index.html">
+⌂ Retour à l’accueil
+</a>
+<h1 id="tvWelcome" class="tv-welcome">
+🌴 Nos recommandations 🌴
+</h1>
+</div>
+<div class="tv-summary">
+<h2 id="tvMenuTitle" class="tv-menu-title">
+Choisissez une recommandation :
+</h2>
+<div id="tvMenu" class="tv-menu"></div>
+</div>
+<article id="tvDetail" class="tv-detail hidden">
+<div class="tv-photo-wrap">
+<img id="tvPhoto" class="tv-photo" alt=""><span id="tvPhotoCount" class="photo-count hidden"></span>
+</div>
+<div class="tv-detail-body">
+<h2 id="tvDetailTitle"></h2>
+<div id="tvDescription" class="tv-description"></div>
+<div class="tv-bottom"><div id="tvQrLinks" class="tv-links"></div></div>
+</div>
+</article>
+<p id="tvStatus" class="tv-status"></p>
+</section>
+
+<section id="cards" class="grid"></section>
+
+<section class="qr-panel">
+<h2 id="pageQrTitle">
+Retrouvez nos conseils sur votre téléphone
+</h2>
+<p id="pageQrText">
+Scannez ce QR code pour ouvrir cette page.
+</p>
+<div id="pageQr" class="qr-holder"></div>
+</section>
+</main>
+
+<footer>Les Ozabris — La Réunion 🌴</footer>
+
+<div id="modal" class="modal" role="dialog"
+ aria-modal="true" aria-hidden="true">
+<div class="modal-box">
+<button id="closeModal" class="close" type="button">×</button>
+<img id="modalImage" class="modal-image" alt="">
+<h2 id="modalTitle"></h2>
+<div id="modalGallery" class="modal-gallery hidden"><button id="modalPrevious" type="button" aria-label="Photo précédente">←</button><span id="modalPhotoCount"></span><button id="modalNext" type="button" aria-label="Photo suivante">→</button></div>
+<div id="modalDescription" class="modal-description"></div>
+<div id="modalLinks" class="modal-links"></div>
+</div>
+</div>
+
+<script>
+/* Test uniquement : diagnostic visible meme si le script principal ne demarre pas. */
+(function(){
+ var enabled=/(?:^|[?&])debug=1(?:&|$)/.test(window.location.search);
+ var panel;
+ if(enabled){
+  panel=document.createElement('div');
+  panel.id='ozDiagnostic';
+  panel.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;max-width:90%;padding:7px 12px;border:1px solid #fff;background:#142639;color:#fff;font:14px Arial,sans-serif;pointer-events:none;white-space:normal;overflow-wrap:break-word';
+  document.body.appendChild(panel);
+ }
+ window.ozDiag=function(message){if(panel)panel.textContent='TEST V2.4.2 | '+message;};
+ window.ozDiag('Démarrage du navigateur…');
+ if(enabled)window.addEventListener('error',function(e){if(e.message)window.ozDiag('Erreur JavaScript : '+e.message);});
+})();
+</script>
+<script>
+(function(){
+'use strict';
+
+const API='https://script.google.com/macros/s/AKfycbxS9JcDvy7gGhPFXE3z1a4DVC3pvq-j2MTSbaxDuz3Z6z80AkS3GP5mNpZyibillwDVFg/exec';
+const VOYAGEURS_API='https://script.google.com/macros/s/AKfycbx8IpsGljXVcaPPMIU54K9aCsQqdIK_KzsvelChbG4dMUpeVSHaAnKu2Ww8CAsl-2Qq/exec';
+
+const diag=window.ozDiag||function(){};
+function queryParam(name){
+ const parts=location.search.substring(1).split('&');
+ for(let i=0;i<parts.length;i++){
+  const pair=parts[i].split('=');
+  try{if(decodeURIComponent(pair[0])===name)return decodeURIComponent(pair.slice(1).join('=').replace(/\+/g,' '));}catch(_){}
+ }
+ return '';
+}
+const gite=queryParam('gite')==='grandzabris'
+ ?'grandzabris':'ptitzabris';
+const isTV=queryParam('tv')==='1';
+const sejour=queryParam('sejour')||'';
+const $=id=>document.getElementById(id);
+const LOGO='images/logo.jpeg';
+
+const translations={
+fr:{
+title:'Nos bonnes adresses',
+home:'← Accueil',
+guide:'Guide du gîte',
+admin:'Administration',
+refresh:'↻ Actualiser',
+introTitle:'Découvrez La Réunion',
+introText:'Nos coups de cœur pour profiter de votre séjour.',
+loading:'Chargement des recommandations…',
+empty:'Aucune recommandation active actuellement.',
+error:'Impossible de récupérer les recommandations.',
+photo:'Voir la photo',
+website:'🌐 Visiter le site',
+qrTitle:'Retrouvez nos conseils sur votre téléphone',
+qrText:'Scannez ce QR code pour ouvrir cette page.',
+qrWebsite:'Scannez pour visiter le site sur votre téléphone',
+welcome:'Bienvenue',
+tvHeading:'🌴 Nos recommandations',
+tvFor:'pour',
+tvMenu:'Choisissez une recommandation :',
+tvHome:'⌂ Retour à l’accueil',
+tvQr:'Scannez pour découvrir cette adresse sur votre téléphone'
+},
+en:{
+title:'Our local recommendations',
+home:'← Home',
+guide:'Cottage guide',
+admin:'Administration',
+refresh:'↻ Refresh',
+introTitle:'Discover Réunion Island',
+introText:'Our favourite places and activities for your stay.',
+loading:'Loading recommendations…',
+empty:'No active recommendations currently.',
+error:'Unable to load recommendations.',
+photo:'View photo',
+website:'🌐 Visit website',
+qrTitle:'Take our recommendations with you',
+qrText:'Scan this QR code to open this page.',
+qrWebsite:'Scan to open the website on your phone',
+welcome:'Welcome',
+tvHeading:'🌴 Our recommendations',
+tvFor:'for',
+tvMenu:'Choose a recommendation:',
+tvHome:'⌂ Back to home',
+tvQr:'Scan to discover this place on your phone'
+},
+de:{
+title:'Unsere Empfehlungen',
+home:'← Startseite',
+guide:'Hausinformationen',
+admin:'Verwaltung',
+refresh:'↻ Aktualisieren',
+introTitle:'Entdecken Sie La Réunion',
+introText:'Unsere Lieblingsorte und Aktivitäten.',
+loading:'Empfehlungen werden geladen…',
+empty:'Derzeit keine aktiven Empfehlungen.',
+error:'Empfehlungen konnten nicht geladen werden.',
+photo:'Foto ansehen',
+website:'🌐 Website besuchen',
+qrTitle:'Empfehlungen auf Ihrem Smartphone',
+qrText:'Scannen Sie diesen QR-Code.',
+qrWebsite:'Scannen Sie, um die Website zu öffnen',
+welcome:'Willkommen',
+tvHeading:'🌴 Unsere Empfehlungen',
+tvFor:'für',
+tvMenu:'Wählen Sie eine Empfehlung:',
+tvHome:'⌂ Zur Startseite',
+tvQr:'Scannen Sie für weitere Informationen'
+}
+};
+
+let language='fr';
+let conseils=[];
+let loading=false;
+let lastFocus=null;
+let voyageurPrenom='';
+let tvSelected=0;
+let tvKey='';
+
+if(isTV)document.body.classList.add('tv-mode');
+
+function t(key){
+ return translations[language][key]||
+ translations.fr[key]||key;
+}
+function setText(id,value){$(id).textContent=value}
+function normalized(text){
+ const value=String(text||'').toLowerCase();
+ return (typeof value.normalize==='function'?value.normalize('NFD'):value).replace(/[\u0300-\u036f]/g,'');
+}
+function localImage(advice){
+ const title=normalized(advice.title);
+ if(title.includes('super u'))return 'images/super u.jpeg';
+ if(title.includes('vanille'))return 'images/vanille vallee.jpeg';
+ if(title.includes('vortex'))return 'images/vortex.jpeg';
+ if(title.includes('marche')&&title.includes('paul'))
+ return 'images/marche st paul.jpeg';
+ if(title.includes('ermitage')||title.includes('hermitage'))
+ return 'images/plage hermitage.jpeg';
+ if(title.includes('maido'))return 'images/maido.jpeg';
+ if(title.includes('anse des cascades'))
+ return 'images/ansedescascade.jpeg';
+ if(title.includes('volcan'))return 'images/volcan.jpeg';
+ if(title.includes('salazie'))return 'images/salazie.jpeg';
+ if(title.includes('papangue'))return 'images/papangue.jpeg';
+ return '';
+}
+function sourcesPhoto(advice){
+ const sources=[];
+ function add(url){
+ const s=String(url||'').trim();
+ if(s&&s!==LOGO&&!sources.includes(s))sources.push(s);
+ }
+ add(advice.coverUrl);
+ add(advice.photoDrive);
+ add(localImage(advice));
+ add(advice.imgLegacy);
+ add(advice.img);
+ sources.push(LOGO);
+ return sources;
+}
+function installerPhoto(el,advice){
+ const sources=sourcesPhoto(advice);
+ let i=0;
+ el.onerror=()=>{
+ i++;
+ if(i<sources.length)el.src=sources[i];
+ else{el.onerror=null;el.src=LOGO}
+ };
+ el.src=sources[0]||LOGO;
+}
+function validWebsite(value){
+ try{
+ const u=new URL(String(value||'').trim());
+ return ['http:','https:'].includes(u.protocol)?u.href:'';
+ }catch(_){return ''}
+}
+function createQr(container,url,size){
+ container.innerHTML='';
+ if(!url)return;
+ try{
+ if(typeof QRCode!=='undefined'){
+  new QRCode(container,{text:url,width:size,height:size,colorDark:'#12263a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  return;
+ }
+ }catch(_){container.innerHTML='';}
+ // Une panne de la bibliothèque QR ne doit jamais bloquer les conseils.
+ if(container.parentNode&&String(container.parentNode.tagName).toLowerCase()==='a'){
+  container.textContent='↗';return;
+ }
+ const a=document.createElement('a');a.href=url;a.textContent='Ouvrir sur le téléphone';a.target='_blank';a.rel='noopener noreferrer';container.appendChild(a);
+}
+
+/* Le QR renvoie toujours à la page mobile de production. */
+function pageUrl(){
+ const path=location.pathname.replace(/conseils-test\.html$/,'conseils.html');
+ return location.protocol+'//'+location.host+path+'?gite='+encodeURIComponent(gite)+(sejour?'&sejour='+encodeURIComponent(sejour):'');
+}
+
+function configureLinks(){
+ const suffix='?gite='+encodeURIComponent(gite)+
+ (isTV?'&tv=1':'');
+ $('home').href='index.html'+suffix;
+ $('guide').href='guide.html'+suffix;
+ $('admin').href='admin.html?gite='+gite;
+ $('tvHome').href='index.html'+suffix;
+ if(isTV)$('admin').classList.add('hidden');
+ createQr($('pageQr'),pageUrl(),160);
+}
+
+function updateTvHeading(){
+ setText('tvWelcome',t('tvHeading')+
+ (voyageurPrenom?' '+t('tvFor')+' '+voyageurPrenom:'')+
+ ' 🌴');
+}
+
+function translatePage(){
+ document.documentElement.lang=language;
+ ['title','home','guide','admin','refresh',
+ 'introTitle','introText'].forEach(id=>setText(id,t(id)));
+ setText('pageQrTitle',t('qrTitle'));
+ setText('pageQrText',t('qrText'));
+ setText('cottage',gite==='grandzabris'
+ ?'Grandzabris':'Ptitzabris');
+ setText('tvMenuTitle',t('tvMenu'));
+ setText('tvHome',t('tvHome'));
+ updateTvHeading();
+ if(conseils.length)renderConseils();
+}
+
+function dateValue(value){
+ if(!value)return null;
+ const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+ if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ const d=new Date(value);
+ return isNaN(d.getTime())?null:d;
+}
+
+function loadVoyageur(){
+ requestJson(VOYAGEURS_API+'?t='+Date.now()).then(function(data){
+ const voyageurs=Array.isArray(data)?data:
+ Array.isArray(data.rows)?data.rows:
+ Array.isArray(data.data)?data.data:[];
+ const now=new Date();
+ now.setHours(0,0,0,0);
+ const actifs=voyageurs.filter(v=>{
+ const cottage=normalized(v.cottage).replace(/\s+/g,'');
+ if(!cottage.includes(gite))return false;
+ const arrivee=dateValue(v.arrivee||v.dateArrivee);
+ const depart=dateValue(v.depart||v.dateDepart);
+ return arrivee&&depart&&arrivee<=now&&now<=depart;
+ });
+ if(!actifs.length)return;
+ const v=actifs[actifs.length-1];
+ const lang=String(v.langue||'fr')
+ .toLowerCase().substring(0,2);
+ language=translations[lang]?lang:'fr';
+ voyageurPrenom=String(v.prenom||'').trim();
+ translatePage();
+ if(voyageurPrenom){
+ setText('welcome',t('welcome')+' '+voyageurPrenom+' !');
+ }
+ }).catch(function(){});
+}
+
+function activeForGite(advice){
+ const target=String(advice.target||'both').toLowerCase();
+ if(target!=='both'&&target!==gite)return false;
+ return gite==='ptitzabris'
+ ?advice.activePtit===true
+ :advice.activeGrand===true;
+}
+
+/* Les nouveaux champs sont facultatifs : compatibilité avec tous les conseils historiques. */
+function richLinks(advice){
+ const list=[{label:advice.primaryLabel||advice.linkText||t('website'),url:advice.linkUrl}].concat(Array.isArray(advice.links)?advice.links:[]);
+ const seen=[];
+ return list.map(function(l){return {label:String((l&&l.label)||t('website')),url:validWebsite(l&&l.url)};}).filter(function(l){if(!l.url||seen.indexOf(l.url)!==-1)return false;seen.push(l.url);return true;}).slice(0,4);
+}
+function richPhotos(advice){
+ const extras=Array.isArray(advice.photos)?advice.photos:[];
+ return extras.map(p=>String(p||'').trim()).filter(p=>/^https:\/\/[^\s]+$/i.test(p)||/^images\/[\w .%()'À-ÿ-]+\.(?:png|jpe?g|webp|gif)$/i.test(p)).slice(0,2);
+}
+function richFacts(advice){
+ const facts=Array.isArray(advice.facts)?advice.facts:[];
+ const grid=document.createElement('div');grid.className='advice-facts';
+ facts.slice(0,4).forEach(f=>{if(!f||!f.label||!f.value)return;const d=document.createElement('div');d.className='advice-fact';
+ const label=document.createElement('span');label.textContent=String(f.label);
+ const val=document.createElement('strong');val.textContent=String(f.value);d.appendChild(label);d.appendChild(val);grid.appendChild(d);});
+ return grid;
+}
+function richCategory(advice){
+ const d=document.createElement('div');d.className='advice-category';d.textContent=String(advice.category||'');return d;
+}
+function richDescription(root,advice){
+ root.innerHTML='';
+ if(advice.category)root.appendChild(richCategory(advice));
+ const facts=richFacts(advice);if(facts.children.length)root.appendChild(facts);
+ const txt=document.createElement('div');txt.className='advice-body-text';txt.textContent=advice.text||'';root.appendChild(txt);
+}
+function richQrItems(root,advice,tv){
+ root.innerHTML='';
+ const links=richLinks(advice);
+ if(!links.length&&tv)links.push({url:pageUrl(),label:t('qrTitle')});
+ links.forEach(l=>{
+ const item=document.createElement('a');item.href=l.url;item.target='_blank';item.rel='noopener noreferrer';
+ item.className=tv?'tv-qr-item':'modal-link-item';item.setAttribute('aria-label',l.label);
+ const q=document.createElement('div');q.className=tv?'tv-qr':'';
+ const label=document.createElement('div');label.className=tv?'tv-qr-label':'';label.textContent=l.label;
+ item.appendChild(q);item.appendChild(label);root.appendChild(item);
+ if(typeof QRCode==='undefined'){q.textContent='↗';}else{try{createQr(q,l.url,tv?135:145);}catch(_){q.textContent='↗';}}
+ });
+}
+let tvPhotoTimer=null,modalAdvice=null,modalPhotoIndex=0;
+function richSetPhoto(el,advice,index){
+ const extra=richPhotos(advice);if(index===0||!extra[index-1]){installerPhoto(el,advice);return;}
+ el.onerror=()=>installerPhoto(el,advice);el.src=extra[index-1];
+}
+function richTvGallery(advice){
+ clearInterval(tvPhotoTimer);
+ const count=1+richPhotos(advice).length;let i=0;
+ const badge=$('tvPhotoCount');badge.classList.toggle('hidden',count<=1);
+ const update=()=>{richSetPhoto($('tvPhoto'),advice,i);badge.textContent=(i+1)+' / '+count;};
+ update();
+ if(count>1)tvPhotoTimer=setInterval(()=>{if(document.visibilityState==='visible'){i=(i+1)%count;update();}},8000);
+}
+function richModalGallery(){
+ if(!modalAdvice)return;const count=1+richPhotos(modalAdvice).length;
+ modalPhotoIndex=(modalPhotoIndex+count)%count;
+ $('modalGallery').classList.toggle('hidden',count<=1);
+ $('modalPhotoCount').textContent=(modalPhotoIndex+1)+' / '+count;
+ richSetPhoto($('modalImage'),modalAdvice,modalPhotoIndex);
+}
+
+function createCard(advice){
+ const card=document.createElement('article');
+ card.className='card';
+
+ const imageButton=document.createElement('button');
+ imageButton.type='button';
+ imageButton.className='card-photo';
+ imageButton.setAttribute(
+ 'aria-label',t('photo')+' : '+advice.title
+ );
+
+ const img=document.createElement('img');
+ img.alt=advice.title||'';
+ img.loading='lazy';
+ installerPhoto(img,advice);
+ imageButton.appendChild(img);
+ imageButton.addEventListener('click',()=>openModal(advice));
+
+ const body=document.createElement('div');
+ body.className='card-body';
+ const title=document.createElement('h3');
+ title.textContent=advice.title||'';
+ const description=document.createElement('div');
+ richDescription(description,advice);
+
+ const actions=document.createElement('div');
+ actions.className='actions';
+
+ const photoButton=document.createElement('button');
+ photoButton.type='button';
+ photoButton.className='btn gold';
+ photoButton.textContent=t('photo');
+ photoButton.addEventListener('click',()=>openModal(advice));
+ actions.appendChild(photoButton);
+
+ const links=richLinks(advice);
+ links.forEach(l=>{
+ const a=document.createElement('a');a.className='btn';a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=l.label;actions.appendChild(a);
+ });
+ body.appendChild(title);body.appendChild(description);body.appendChild(actions);
+ card.appendChild(imageButton);card.appendChild(body);
+ return card;
+}
+
+function adviceKey(a){
+ return String(a.index!==undefined?a.index:a.title||'');
+}
+
+function showTvAdvice(advice){
+ setText('tvDetailTitle',advice.title||'');
+ richDescription($('tvDescription'),advice);
+ $('tvDescription').scrollTop=0;
+ $('tvPhoto').alt=advice.title||'';
+ richTvGallery(advice);
+ richQrItems($('tvQrLinks'),advice,true);
+ $('tvDetail').classList.remove('hidden');
+}
+
+function selectTv(index,focus){
+ const actifs=conseils.filter(activeForGite);
+ if(!actifs.length)return;
+
+ tvSelected=(index+actifs.length)%actifs.length;
+ tvKey=adviceKey(actifs[tvSelected]);
+
+ const buttons=Array.from(
+ $('tvMenu').querySelectorAll('button')
+ );
+ buttons.forEach((button,i)=>{
+ button.classList.toggle('selected',i===tvSelected);
+ button.setAttribute('aria-pressed',String(i===tvSelected));
+ });
+
+ showTvAdvice(actifs[tvSelected]);
+
+ const button=buttons[tvSelected];
+ if(button){
+ const menu=$('tvMenu');
+ const left=button.offsetLeft-menu.offsetLeft;
+ const right=left+button.offsetWidth;
+ if(left<menu.scrollLeft)menu.scrollLeft=left;
+ else if(right>menu.scrollLeft+menu.clientWidth)
+ menu.scrollLeft=right-menu.clientWidth;
+ if(focus)button.focus({preventScroll:true});
+ }
+}
+
+function renderTv(actifs){
+ const menu=$('tvMenu');
+ menu.innerHTML='';
+ if(!actifs.length){
+ clearInterval(tvPhotoTimer);
+ $('tvDetail').classList.add('hidden');
+ setText('tvStatus',t('empty'));
+ return;
+ }
+ setText('tvStatus','');
+ actifs.forEach((advice,i)=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='tv-item';
+ button.textContent=advice.title||('Recommandation '+(i+1));
+ button.addEventListener('click',()=>selectTv(i,true));
+ menu.appendChild(button);
+ });
+ const previous=actifs.findIndex(
+ a=>adviceKey(a)===tvKey
+ );
+ selectTv(
+ previous>=0?previous:Math.min(tvSelected,actifs.length-1),
+ false
+ );
+}
+
+function renderConseils(){
+ const root=$('cards');
+ root.innerHTML='';
+ const actifs=conseils.filter(activeForGite);
+
+ if(!actifs.length){
+ setText('status',t('empty'));
+ $('status').className='status';
+ if(isTV)renderTv([]);
+ return;
+ }
+
+ setText('status','');
+ $('status').className='status';
+
+ if(isTV)renderTv(actifs);
+ else actifs.forEach(a=>root.appendChild(createCard(a)));
+}
+
+function requestJson(url){
+ // fetch is retained on modern browsers; XHR is a fallback for older TV WebViews.
+ if(typeof fetch==='function'){
+  return fetch(url,{cache:'no-store'}).then(function(response){
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return response.json();
+  });
+ }
+ return new Promise(function(resolve,reject){
+  const xhr=new XMLHttpRequest();xhr.open('GET',url,true);xhr.timeout=20000;
+  xhr.onload=function(){if(xhr.status<200||xhr.status>=300){reject(Error('HTTP '+xhr.status));return;}try{resolve(JSON.parse(xhr.responseText));}catch(e){reject(e);}};
+  xhr.onerror=function(){reject(Error('Connexion impossible'));};xhr.ontimeout=function(){reject(Error('Délai dépassé'));};xhr.send();
+ });
+}
+function loadConseils(){
+ if(loading)return;
+ loading=true;
+ if(!conseils.length){setText('status',t('loading'));if(isTV)setText('tvStatus',t('loading'));}
+ diag(gite+' : connexion aux conseils…');
+ const url=API+'?type=conseils&gite='+encodeURIComponent(gite)+(sejour?'&sejour='+encodeURIComponent(sejour):'')+'&t='+Date.now();
+ requestJson(url).then(function(data){
+  if(!Array.isArray(data))throw Error('Format incorrect');
+  conseils=data;
+  const count=conseils.filter(activeForGite).length;
+  try{
+   renderConseils();
+   diag(gite+' : '+data.length+' reçus, '+count+' actifs');
+  }catch(e){
+   // Garder le menu et les données plutôt que de les effacer en cas de panne d'affichage.
+   setText('status','Erreur d’affichage des recommandations.');
+   if(isTV)setText('tvStatus','Erreur d’affichage des recommandations.');
+   diag(gite+' : '+count+' actifs ; affichage : '+(e.message||e));
+   console.warn('Affichage conseils :',e);
+  }
+ },function(error){throw error;}).catch(function(e){
+  conseils=[];try{renderConseils();}catch(_){}
+  setText('status',t('error'));$('status').className='status error';
+  if(isTV)setText('tvStatus',t('error'));
+  diag(gite+' : erreur de chargement : '+(e.message||e));
+  console.warn('Conseils :',e);
+ }).then(function(){loading=false;},function(){loading=false;});
+}
+
+function openModal(advice){
+ lastFocus=document.activeElement;
+ modalAdvice=advice;modalPhotoIndex=0;
+ setText('modalTitle',advice.title||'');
+ richDescription($('modalDescription'),advice);
+ $('modalImage').alt=advice.title||'';
+ richModalGallery();
+ richQrItems($('modalLinks'),advice,false);
+ $('modal').classList.add('open');
+ $('modal').setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ $('closeModal').focus();
+}
+
+function closeModal(){
+ modalAdvice=null;
+ $('modal').classList.remove('open');
+ $('modal').setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+ if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+}
+
+/* NAVIGATION TV */
+function setupTvNavigation(){
+ if(!isTV)return;
+
+ const home=$('tvHome');
+ const menu=$('tvMenu');
+
+ function items(){
+ return Array.from(menu.querySelectorAll('button'));
+ }
+ function focusHome(){
+ home.focus({preventScroll:true});
+ }
+ function focusSelected(){
+ const buttons=items();
+ if(!buttons.length)return;
+ (buttons[tvSelected]||buttons[0])
+ .focus({preventScroll:true});
+ }
+ function goHome(){
+ location.assign(home.href);
+ }
+
+ home.tabIndex=0;
+
+ document.addEventListener('keydown',event=>{
+ if($('modal').classList.contains('open'))return;
+
+ const key=event.key;
+ const active=document.activeElement;
+ const buttons=items();
+ const inMenu=buttons.includes(active);
+
+ if(key==='Escape'||key==='Backspace'||
+ key==='BrowserBack'){
+ event.preventDefault();
+ goHome();
+ return;
+ }
+
+ if(active===home){
+ if(key==='Enter'||key===' '){
+ event.preventDefault();goHome();return;
+ }
+ if(key==='ArrowDown'||key==='ArrowRight'){
+ event.preventDefault();focusSelected();return;
+ }
+ return;
+ }
+
+ if(inMenu){
+ if(key==='ArrowUp'){
+ event.preventDefault();focusHome();return;
+ }
+ if(key==='ArrowLeft'||key==='ArrowRight'){
+ event.preventDefault();
+ selectTv(tvSelected+
+ (key==='ArrowLeft'?-1:1),true);
+ return;
+ }
+ if(key==='ArrowDown'){
+ event.preventDefault();
+ $('tvDescription').scrollTop+=100;
+ return;
+ }
+ if(key==='Enter'||key===' '){
+ event.preventDefault();
+ selectTv(tvSelected,true);
+ return;
+ }
+ }
+
+ if(['ArrowUp','ArrowLeft'].includes(key)){
+ event.preventDefault();focusHome();return;
+ }
+ if(['ArrowDown','ArrowRight'].includes(key)){
+ event.preventDefault();focusSelected();
+ }
+ });
+
+ home.addEventListener('click',event=>{
+ event.preventDefault();goHome();
+ });
+
+ setTimeout(()=>{
+ if(document.activeElement===document.body)
+ focusSelected();
+ },800);
+}
+
+$('modalPrevious').addEventListener('click',()=>{modalPhotoIndex--;richModalGallery();});
+$('modalNext').addEventListener('click',()=>{modalPhotoIndex++;richModalGallery();});
+$('closeModal').addEventListener('click',closeModal);
+$('modal').addEventListener('click',event=>{
+ if(event.target===$('modal'))closeModal();
+});
+
+document.addEventListener('keydown',event=>{
+ if($('modal').classList.contains('open')){
+ if(event.key==='Escape'||event.key==='Backspace'){
+ event.preventDefault();closeModal();
+ }
+ return;
+ }
+ if(isTV)return;
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
+ .includes(event.key))return;
+
+ const controls=Array.from(document.querySelectorAll(
+ 'nav a:not(.hidden),nav button,.card button,.card a'
+ ));
+ if(!controls.length)return;
+ const current=controls.indexOf(document.activeElement);
+ event.preventDefault();
+ if(current<0)controls[0].focus();
+ else{
+ const step=['ArrowLeft','ArrowUp'].includes(event.key)
+ ?-1:1;
+ controls[(current+step+controls.length)%
+ controls.length].focus();
+ }
+});
+
+$('refresh').addEventListener('click',loadConseils);
+
+// An optional feature or unavailable QR library must not block data loading.
+try{configureLinks();}catch(e){console.warn('Liens :',e);}
+try{translatePage();}catch(e){console.warn('Traduction :',e);}
+try{setupTvNavigation();}catch(e){console.warn('Navigation :',e);}
+loadConseils();
+loadVoyageur();
+
+/* Reverification reguliere, notamment pour les dates
+ de fin des conseils personnalises. */
+setInterval(()=>{
+ if(document.visibilityState==='visible')loadConseils();
+},60000);
+
+})();
+</script>
+<script src="ozabris-divertissements.js"></script>
+</body>
+</html>
